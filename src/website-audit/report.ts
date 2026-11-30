@@ -51,7 +51,9 @@ export async function buildReportAssets(input: {
   if (pagesForShots.length === 0) {
     pagesForShots.push({ url: input.websiteUrl, label: "Homepage" });
   }
-  const screenshots = await buildReportScreenshots(pagesForShots);
+  const screenshots = await buildReportScreenshots(pagesForShots, {
+    businessName: input.businessName,
+  });
   const reportHtml = buildReportHtml({ ...input, screenshots });
   const pdfBase64 = await buildReportPdfBase64({ ...input, screenshots });
   return { reportHtml, pdfBase64, screenshots };
@@ -87,10 +89,11 @@ export function buildReportHtml(input: {
   const renderShot = (s: ReportScreenshot) => {
     const labelClass = s.kind === "actual" ? "actual" : "suggested";
     const labelText = s.kind === "actual" ? "Actual" : "Suggested";
-    const media =
-      s.kind === "actual" && s.imageUrl
-        ? `<img src="${escapeHtml(s.imageUrl)}" alt="${escapeHtml(s.pageLabel)}" />`
-        : `<div class="suggested-mock"><div class="mock-nav"></div><div class="mock-hero">Illustrative concept for ${escapeHtml(s.pageLabel)} — clearer hierarchy, stronger CTA, improved spacing.</div><div class="mock-row"><i></i><i></i><i></i></div></div>`;
+    const media = s.imageUrl
+      ? `<img src="${escapeHtml(s.imageUrl)}" alt="${escapeHtml(labelText)} ${escapeHtml(s.pageLabel)}" />`
+      : s.kind === "suggested"
+        ? `<div class="suggested-mock"><div class="mock-nav"></div><div class="mock-hero">Illustrative concept for ${escapeHtml(s.pageLabel)} — clearer hierarchy, stronger CTA, improved spacing.</div><div class="mock-row"><i></i><i></i><i></i></div></div>`
+        : `<div class="shot-missing">Screenshot unavailable</div>`;
     return `<div class="shot"><div class="shot-label ${labelClass}">${labelText} · ${escapeHtml(s.pageLabel)}</div><div class="shot-frame ${s.device}">${media}</div><div class="shot-caption">${escapeHtml(s.caption)}</div></div>`;
   };
 
@@ -141,8 +144,9 @@ export function buildReportHtml(input: {
   .shot{border:1px solid #e2e8f0;border-radius:12px;overflow:hidden}
   .shot-label{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px}
   .shot-label.actual{background:#fee2e2;color:#991b1b} .shot-label.suggested{background:#ffedd5;color:#9a3412}
-  .shot-frame{height:170px;background:#0f172a;overflow:hidden}
-  .shot-frame img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .shot-frame{height:210px;background:#f1f5f9;overflow:hidden}
+  .shot-frame img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;background:#fff}
+  .shot-missing{height:100%;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:12px;background:#f8fafc}
   .shot-caption{padding:8px 10px;font-size:11.5px;color:#64748b;border-top:1px solid #e2e8f0}
   .suggested-mock{height:100%;padding:12px;background:linear-gradient(180deg,#fff7ed,#fff);display:flex;flex-direction:column;gap:8px}
   .mock-nav{height:14px;border-radius:4px;background:#0b1220}
@@ -436,16 +440,19 @@ export async function buildReportPdfBase64(input: {
           },
         );
         y -= 12;
-        const boxH = shot.device === "mobile" ? 150 : 120;
-        const boxW = shot.device === "mobile" ? 120 : 532;
+        const boxH = shot.device === "mobile" ? 180 : 150;
+        const boxW = shot.device === "mobile" ? 140 : 532;
+        // Light frame — never leave a solid black blank rectangle.
         page.drawRectangle({
           x: 40,
           y: y - boxH,
           width: boxW,
           height: boxH,
-          color: rgb(0.06, 0.09, 0.14),
+          color: rgb(0.95, 0.96, 0.98),
+          borderColor: LINE,
+          borderWidth: 1,
         });
-        if (shot.kind === "actual" && shot.imageBytes) {
+        if (shot.imageBytes) {
           try {
             const img =
               shot.mimeType === "image/png"
@@ -454,17 +461,27 @@ export async function buildReportPdfBase64(input: {
             const scale = Math.min(boxW / img.width, boxH / img.height);
             const w = img.width * scale;
             const h = img.height * scale;
-            page.drawImage(img, { x: 40, y: y - h, width: w, height: h });
-          } catch {
-            page.drawText("Screenshot unavailable", {
-              x: 50,
-              y: y - boxH / 2,
-              size: 10,
-              font,
-              color: rgb(1, 1, 1),
+            page.drawImage(img, {
+              x: 40 + (boxW - w) / 2,
+              y: y - h - (boxH - h) / 2,
+              width: w,
+              height: h,
             });
+          } catch {
+            page.drawText(
+              shot.kind === "suggested"
+                ? "Suggested preview unavailable"
+                : "Screenshot unavailable",
+              {
+                x: 50,
+                y: y - boxH / 2,
+                size: 10,
+                font,
+                color: MUTED,
+              },
+            );
           }
-        } else {
+        } else if (shot.kind === "suggested") {
           page.drawRectangle({
             x: 48,
             y: y - boxH + 12,
@@ -483,6 +500,14 @@ export async function buildReportPdfBase64(input: {
             page.drawText(line, { x: 56, y: ty, size: 9, font, color: ORANGE });
             ty -= 12;
           }
+        } else {
+          page.drawText("Screenshot unavailable", {
+            x: 50,
+            y: y - boxH / 2,
+            size: 10,
+            font,
+            color: MUTED,
+          });
         }
         y -= boxH + 8;
         for (const line of wrapText(shot.caption, 95).slice(0, 2)) {

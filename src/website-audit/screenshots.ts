@@ -1,3 +1,8 @@
+import {
+  capturePageScreenshotPng,
+  renderSuggestedMockupPng,
+} from "@/website-audit/suggested-mockups";
+
 export type ReportScreenshot = {
   id: string;
   device: "desktop" | "mobile";
@@ -7,7 +12,7 @@ export type ReportScreenshot = {
   caption: string;
   /** Remote screenshot URL when available (actual only). */
   imageUrl?: string;
-  /** Optional fetched bytes for PDF embedding. */
+  /** Optional fetched/rendered bytes for PDF / HTML embedding. */
   imageBytes?: Uint8Array;
   mimeType?: "image/jpeg" | "image/png";
 };
@@ -16,6 +21,14 @@ function thumUrl(pageUrl: string, device: "desktop" | "mobile") {
   const width = device === "mobile" ? 480 : 1400;
   const crop = device === "mobile" ? 900 : 900;
   return `https://image.thum.io/get/width/${width}/crop/${crop}/noanimate/${pageUrl}`;
+}
+
+function hostFromUrl(pageUrl: string) {
+  try {
+    return new URL(pageUrl).hostname.replace(/^www\./, "");
+  } catch {
+    return null;
+  }
 }
 
 async function fetchImageBytes(url: string): Promise<{
@@ -38,12 +51,18 @@ async function fetchImageBytes(url: string): Promise<{
   }
 }
 
+function toDataUri(bytes: Uint8Array, mimeType: "image/jpeg" | "image/png") {
+  return `data:${mimeType};base64,${Buffer.from(bytes).toString("base64")}`;
+}
+
 export async function buildReportScreenshots(
   pages: Array<{ url: string; label: string }>,
+  options?: { businessName?: string | null },
 ): Promise<ReportScreenshot[]> {
   const slots: ReportScreenshot[] = [];
-  const desktopPages = pages.slice(0, 4);
+  const desktopPages = pages.slice(0, 3);
   const mobilePages = pages.slice(0, 2);
+  const businessName = options?.businessName || null;
 
   for (const page of desktopPages) {
     slots.push({
@@ -86,18 +105,45 @@ export async function buildReportScreenshots(
   }
 
   const limited = slots.slice(0, 10);
-  const actuals = limited.filter((s) => s.kind === "actual" && s.imageUrl);
-  const fetched = await Promise.all(
-    actuals.map(async (slot) => {
-      const image = await fetchImageBytes(slot.imageUrl!);
-      return { id: slot.id, image };
-    }),
-  );
-  const byId = new Map(fetched.map((row) => [row.id, row.image]));
 
-  return limited.map((slot) => {
-    const image = byId.get(slot.id);
-    if (!image) return slot;
-    return { ...slot, imageBytes: image.bytes, mimeType: image.mimeType };
-  });
+  // Fill images sequentially to avoid hammering Chromium / thum.io.
+  const out: ReportScreenshot[] = [];
+  for (const slot of limited) {
+    if (slot.kind === "actual") {
+      let image =
+        (slot.imageUrl ? await fetchImageBytes(slot.imageUrl) : null) ||
+        (await capturePageScreenshotPng(slot.pageUrl, slot.device));
+      if (image) {
+        out.push({
+          ...slot,
+          imageBytes: image.bytes,
+          mimeType: image.mimeType,
+          imageUrl: toDataUri(image.bytes, image.mimeType),
+        });
+      } else {
+        out.push(slot);
+      }
+      continue;
+    }
+
+    const mock = await renderSuggestedMockupPng({
+      pageLabel: slot.pageLabel,
+      pageUrl: slot.pageUrl,
+      device: slot.device,
+      businessName,
+      websiteHost: hostFromUrl(slot.pageUrl),
+    });
+    if (mock) {
+      out.push({
+        ...slot,
+        imageBytes: mock.bytes,
+        mimeType: mock.mimeType,
+        imageUrl: toDataUri(mock.bytes, mock.mimeType),
+      });
+    } else {
+      out.push(slot);
+    }
+  }
+
+  return out;
 }
