@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Sparkles, ShieldCheck, Store } from "lucide-react";
+import { ArrowRight, CheckCircle2, Sparkles, ShieldCheck, Globe } from "lucide-react";
 import { Container, Section } from "@/components/ui";
 
 const bullets = [
-  "No hidden charges",
+  "Works on any website",
   "No commitment",
-  "Real developers, not automated reports",
+  "Actionable growth insights",
 ];
 
 const proof = [
@@ -29,14 +29,16 @@ export default function FreeAuditHighlight() {
           <div className="relative z-10">
             <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
               <Sparkles className="h-3.5 w-3.5" />
-              Free Shopify Growth Audit
+              Free Website Growth Audit
             </p>
             <h2 className="mt-3 text-2xl font-semibold text-heading sm:text-3xl">
-              Found a bug? Slow store? Poor mobile experience?
+              Slow site? Weak conversions? Unclear next steps?
             </h2>
             <p className="mt-3 max-w-3xl text-sm leading-7 text-hero-fg-muted sm:text-base">
-              We will audit your Shopify store and fix up to two high-impact
-              issues for free. Premium execution, zero obligation.
+              Get a free growth audit for any website — WordPress, Next.js,
+              React, Shopify, Angular, PHP, Wix, Squarespace, TinaCMS, or
+              custom. We surface speed, UX, SEO, and conversion opportunities
+              you can act on.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2">
@@ -69,7 +71,7 @@ export default function FreeAuditHighlight() {
                   className="flex items-center gap-2 text-xs font-medium text-hero-fg"
                 >
                   {index === 0 ? (
-                    <Store className="h-3.5 w-3.5 text-primary" />
+                    <Globe className="h-3.5 w-3.5 text-primary" />
                   ) : (
                     <ShieldCheck className="h-3.5 w-3.5 text-primary" />
                   )}
@@ -80,10 +82,10 @@ export default function FreeAuditHighlight() {
 
             <div className="mt-7">
               <Link
-                href="/free-shopify-audit"
+                href="/website-growth-audit"
                 className="btn-brand inline-flex items-center gap-2 rounded-[5px] px-6 py-3 text-sm font-semibold"
               >
-                Claim Your Free Store Fix
+                Run Free Website Audit
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

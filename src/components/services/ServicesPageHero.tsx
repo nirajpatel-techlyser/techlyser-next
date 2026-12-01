@@ -20,13 +20,13 @@ export default function ServicesPageHero() {
             Our Services
           </Badge>
           <h1 className="mt-6 font-heading text-4xl font-semibold tracking-tight text-hero-fg sm:text-5xl lg:text-[3.25rem]">
-            Digital solutions that{" "}
-            <span className="text-primary">grow your business</span>
+            Web design & development that{" "}
+            <span className="text-primary">grows your business</span>
           </h1>
           <p className="mt-6 text-lg leading-8 text-hero-fg-muted">
-            From Shopify storefronts and Next.js apps to WordPress, UI/UX,
-            performance, and SEO — explore how Techlyser helps ambitious brands
-            launch faster and convert better.
+            From WordPress and Next.js to React, Angular, PHP, Shopify, Wix,
+            Squarespace, and TinaCMS — explore how Techlyser helps ambitious
+            brands launch faster and convert better.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
@@ -36,10 +36,10 @@ export default function ServicesPageHero() {
               Start a Project
             </Link>
             <Link
-              href="/portfolio"
+              href="/platforms"
               className="bg-solid-white rounded-[5px] px-7 py-3.5 font-medium text-[#0a0a0a] transition hover:bg-slate-100"
             >
-              View Portfolio
+              View Platforms
             </Link>
           </div>
         </div>

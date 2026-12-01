@@ -2,18 +2,37 @@ import Image from "next/image";
 import Link from "next/link";
 import { getSiteSettings } from "@/lib/settings";
 import { siteConfig } from "@/lib/seo";
-import { shopifyLocations, shopifyIndiaHub } from "@/data/shopify-locations";
 import { services } from "@/data/services";
 
 const companyLinks = [
   { href: "/about", label: "About" },
   { href: "/portfolio", label: "Portfolio" },
-  { href: "/blog", label: "Blog" },
-  { href: "/resources", label: "Free Resources" },
+  { href: "/platforms", label: "Platforms" },
+  { href: "/blog", label: "Blogs" },
   { href: "/contact", label: "Contact" },
-  { href: "/free-shopify-audit", label: "Free Shopify Audit" },
   { href: "/website-growth-audit", label: "Website Growth Audit" },
 ];
+
+const platforms = [
+  { href: "/platforms#wordpress", label: "WordPress" },
+  { href: "/platforms#nextjs", label: "Next.js" },
+  { href: "/platforms#react", label: "React" },
+  { href: "/platforms#angular", label: "Angular" },
+  { href: "/platforms#php", label: "PHP" },
+  { href: "/services/shopify", label: "Shopify" },
+  { href: "/platforms#wix", label: "Wix" },
+  { href: "/platforms#squarespace", label: "Squarespace" },
+  { href: "/platforms#tinacms", label: "TinaCMS" },
+];
+
+const footerServiceOrder = [
+  "wordpress",
+  "nextjs",
+  "shopify",
+  "ui-ux",
+  "performance",
+  "seo",
+] as const;
 
 export default async function SiteFooter() {
   const settings = await getSiteSettings();
@@ -24,8 +43,12 @@ export default async function SiteFooter() {
     { href: settings.googleUrl, label: "Google" },
   ].filter((item) => item.href);
 
+  const orderedServices = footerServiceOrder
+    .map((slug) => services.find((service) => service.slug === slug))
+    .filter((service): service is (typeof services)[number] => Boolean(service));
+
   return (
-    <footer className="border-t border-white/10 bg-[#0b1220] text-slate-300">
+    <footer className="border-t border-white/10 bg-black text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -44,8 +67,9 @@ export default async function SiteFooter() {
               />
             </Link>
             <p className="mt-3 text-sm leading-7 text-slate-400">
-              Premium Shopify, Shopify Plus, Next.js, Headless Commerce,
-              WordPress, and AI automation agency based in India.
+              Indore-based web design & development agency. We build on
+              WordPress, Next.js, React, Angular, PHP, Shopify, Wix,
+              Squarespace, and TinaCMS.
             </p>
             <p className="mt-4 text-sm">
               <a
@@ -71,7 +95,7 @@ export default async function SiteFooter() {
               Services
             </p>
             <ul className="mt-4 space-y-2 text-sm">
-              {services.map((service) => (
+              {orderedServices.map((service) => (
                 <li key={service.slug}>
                   <Link
                     href={service.href}
@@ -99,29 +123,21 @@ export default async function SiteFooter() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href={shopifyIndiaHub.path}
-                  className="transition hover:text-primary"
-                >
-                  Shopify Developers India
-                </Link>
-              </li>
             </ul>
           </div>
 
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-white">
-              Shopify by city
+              Platforms
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
-              {shopifyLocations.map((location) => (
-                <li key={location.slug}>
+              {platforms.map((platform) => (
+                <li key={platform.label}>
                   <Link
-                    href={`/shopify-developers/${location.slug}`}
+                    href={platform.href}
                     className="transition hover:text-primary"
                   >
-                    {location.city}
+                    {platform.label}
                   </Link>
                 </li>
               ))}

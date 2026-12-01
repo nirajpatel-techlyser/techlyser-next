@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import ContactInfo from "./ContactInfo";
-import { Button, Card, Container, Section } from "@/components/ui";
+import { Button, Container, Section } from "@/components/ui";
 import {
   CONTACT_BUDGETS,
   CONTACT_SERVICES,
@@ -23,9 +23,9 @@ const emptyForm = {
 };
 
 const fieldClass =
-  "w-full rounded-xl border border-slate-300 bg-transparent px-4 py-3 text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-blue-600";
+  "w-full rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-white placeholder:text-slate-500 outline-none transition focus:border-primary";
 const fieldErrorClass =
-  "w-full rounded-xl border border-red-400 bg-transparent px-4 py-3 text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-red-500";
+  "w-full rounded-xl border border-red-400 bg-white/5 px-4 py-3 text-white placeholder:text-slate-500 outline-none transition focus:border-red-500";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState(emptyForm);
@@ -96,18 +96,24 @@ export default function ContactForm() {
   };
 
   return (
-    <Section>
+    <Section className="bg-surface-dark">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[2fr_1fr]">
-          <Card className="keep-light rounded-3xl p-8 lg:p-10">
-            <h2 className="text-3xl font-bold text-slate-900">Tell us about your project</h2>
-            <p className="mt-3 text-slate-600">
-              Fill out the form below and we&apos;ll get back to you within one business day.
+          <div className="rounded-3xl border border-white/10 bg-black p-8 text-white lg:p-10">
+            <h2 className="text-3xl font-bold text-white">
+              Tell us about your project
+            </h2>
+            <p className="mt-3 text-slate-400">
+              Fill out the form below and we&apos;ll get back to you within one
+              business day.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-10 space-y-6" noValidate>
               {/* Honeypot — leave empty */}
-              <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+              <div
+                className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+                aria-hidden="true"
+              >
                 <label htmlFor="website">Website</label>
                 <input
                   id="website"
@@ -122,8 +128,11 @@ export default function ContactForm() {
 
               <div className="grid gap-6 md:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700" htmlFor="name">
-                    Full Name <span className="text-red-600">*</span>
+                  <label
+                    className="mb-2 block text-sm font-medium text-slate-300"
+                    htmlFor="name"
+                  >
+                    Full Name <span className="text-red-500">*</span>
                   </label>
                   <input
                     id="name"
@@ -137,12 +146,17 @@ export default function ContactForm() {
                     maxLength={120}
                     className={errors.name ? fieldErrorClass : fieldClass}
                   />
-                  {errors.name ? <p className="mt-1 text-sm text-red-600">{errors.name}</p> : null}
+                  {errors.name ? (
+                    <p className="mt-1 text-sm text-red-400">{errors.name}</p>
+                  ) : null}
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700" htmlFor="email">
-                    Email Address <span className="text-red-600">*</span>
+                  <label
+                    className="mb-2 block text-sm font-medium text-slate-300"
+                    htmlFor="email"
+                  >
+                    Email Address <span className="text-red-500">*</span>
                   </label>
                   <input
                     id="email"
@@ -156,11 +170,16 @@ export default function ContactForm() {
                     maxLength={254}
                     className={errors.email ? fieldErrorClass : fieldClass}
                   />
-                  {errors.email ? <p className="mt-1 text-sm text-red-600">{errors.email}</p> : null}
+                  {errors.email ? (
+                    <p className="mt-1 text-sm text-red-400">{errors.email}</p>
+                  ) : null}
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700" htmlFor="phone">
+                  <label
+                    className="mb-2 block text-sm font-medium text-slate-300"
+                    htmlFor="phone"
+                  >
                     Phone Number
                   </label>
                   <input
@@ -174,11 +193,16 @@ export default function ContactForm() {
                     maxLength={20}
                     className={errors.phone ? fieldErrorClass : fieldClass}
                   />
-                  {errors.phone ? <p className="mt-1 text-sm text-red-600">{errors.phone}</p> : null}
+                  {errors.phone ? (
+                    <p className="mt-1 text-sm text-red-400">{errors.phone}</p>
+                  ) : null}
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700" htmlFor="company">
+                  <label
+                    className="mb-2 block text-sm font-medium text-slate-300"
+                    htmlFor="company"
+                  >
                     Company Name
                   </label>
                   <input
@@ -195,8 +219,11 @@ export default function ContactForm() {
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700" htmlFor="service">
-                    Service <span className="text-red-600">*</span>
+                  <label
+                    className="mb-2 block text-sm font-medium text-slate-300"
+                    htmlFor="service"
+                  >
+                    Service <span className="text-red-500">*</span>
                   </label>
                   <select
                     id="service"
@@ -204,23 +231,32 @@ export default function ContactForm() {
                     value={formData.service}
                     onChange={handleChange}
                     required
-                    className={errors.service ? fieldErrorClass : fieldClass}
+                    className={`${errors.service ? fieldErrorClass : fieldClass} [color-scheme:dark]`}
                   >
-                    <option value="">Select a Service</option>
+                    <option value="" className="bg-black text-white">
+                      Select a Service
+                    </option>
                     {CONTACT_SERVICES.map((service) => (
-                      <option key={service} value={service}>
+                      <option
+                        key={service}
+                        value={service}
+                        className="bg-black text-white"
+                      >
                         {service}
                       </option>
                     ))}
                   </select>
                   {errors.service ? (
-                    <p className="mt-1 text-sm text-red-600">{errors.service}</p>
+                    <p className="mt-1 text-sm text-red-400">{errors.service}</p>
                   ) : null}
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-slate-700" htmlFor="budget">
-                    Project Budget <span className="text-red-600">*</span>
+                  <label
+                    className="mb-2 block text-sm font-medium text-slate-300"
+                    htmlFor="budget"
+                  >
+                    Project Budget <span className="text-red-500">*</span>
                   </label>
                   <select
                     id="budget"
@@ -228,24 +264,33 @@ export default function ContactForm() {
                     value={formData.budget}
                     onChange={handleChange}
                     required
-                    className={errors.budget ? fieldErrorClass : fieldClass}
+                    className={`${errors.budget ? fieldErrorClass : fieldClass} [color-scheme:dark]`}
                   >
-                    <option value="">Select Budget</option>
+                    <option value="" className="bg-black text-white">
+                      Select Budget
+                    </option>
                     {CONTACT_BUDGETS.map((budget) => (
-                      <option key={budget} value={budget}>
+                      <option
+                        key={budget}
+                        value={budget}
+                        className="bg-black text-white"
+                      >
                         {budget}
                       </option>
                     ))}
                   </select>
                   {errors.budget ? (
-                    <p className="mt-1 text-sm text-red-600">{errors.budget}</p>
+                    <p className="mt-1 text-sm text-red-400">{errors.budget}</p>
                   ) : null}
                 </div>
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-slate-700" htmlFor="message">
-                  Project Details <span className="text-red-600">*</span>
+                <label
+                  className="mb-2 block text-sm font-medium text-slate-300"
+                  htmlFor="message"
+                >
+                  Project Details <span className="text-red-500">*</span>
                 </label>
                 <textarea
                   id="message"
@@ -260,7 +305,7 @@ export default function ContactForm() {
                   className={errors.message ? fieldErrorClass : fieldClass}
                 />
                 {errors.message ? (
-                  <p className="mt-1 text-sm text-red-600">{errors.message}</p>
+                  <p className="mt-1 text-sm text-red-400">{errors.message}</p>
                 ) : null}
               </div>
 
@@ -269,13 +314,13 @@ export default function ContactForm() {
               </Button>
 
               {status === "success" ? (
-                <p className="font-medium text-green-600">{statusMessage}</p>
+                <p className="font-medium text-emerald-400">{statusMessage}</p>
               ) : null}
               {status === "error" ? (
-                <p className="font-medium text-red-600">{statusMessage}</p>
+                <p className="font-medium text-red-400">{statusMessage}</p>
               ) : null}
             </form>
-          </Card>
+          </div>
 
           <ContactInfo />
         </div>

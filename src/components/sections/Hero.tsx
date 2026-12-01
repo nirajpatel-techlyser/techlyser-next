@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 import { Container, Section } from "@/components/ui";
-import ShopifyExpertsTypewriter from "@/components/sections/ShopifyExpertsTypewriter";
 import HeroVisual from "@/components/sections/HeroVisual";
 import HeroServicesBadge from "@/components/sections/HeroServicesBadge";
+import HeroRotatingWord from "@/components/sections/HeroRotatingWord";
 
 import { Star, BadgeCheck } from "lucide-react";
 
@@ -91,7 +91,7 @@ export default function Hero() {
                   <div className="min-w-0 flex-1">
                     <p className="text-on-light-muted text-sm italic leading-snug">
                       &ldquo;I was very impressed with TECHLYSER and their
-                      expertise in customizing my Shopify store.&rdquo;
+                      expertise in designing and building our website.&rdquo;
                     </p>
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                       <span className="text-on-light text-sm font-medium">
@@ -117,19 +117,26 @@ export default function Hero() {
             </div>
 
             <h1 className="mt-0.5 font-heading text-[1.45rem] font-semibold leading-[1.15] tracking-tight text-hero-fg sm:mt-4 sm:text-4xl lg:text-[2.65rem]">
-              Build a Shopify Store That{" "}
-              <span className="text-primary">Performs, Converts</span> & Scales.
+              Digital Experiences Built to{" "}
+              <span className="inline-grid align-baseline">
+                <span className="invisible col-start-1 row-start-1" aria-hidden>
+                  Convert
+                </span>
+                <HeroRotatingWord className="col-start-1 row-start-1" />
+              </span>
+              .
             </h1>
 
             <p className="mt-2 hidden max-w-xl text-sm font-normal leading-6 text-hero-fg-muted sm:mt-4 sm:block sm:text-base sm:leading-7">
-              Indore-based Shopify web design and development agency. We design,
-              develop, optimise and maintain Shopify stores that deliver
-              exceptional user experiences and measurable business growth.
+              We design, develop, and optimize high-performance websites and
+              digital experiences that help businesses grow, deliver better user
+              experiences, and stay ahead in a rapidly evolving digital
+              landscape.
             </p>
 
             <div className="mt-3 flex flex-col gap-2 sm:mt-6 sm:flex-row sm:gap-3">
               <Link
-                href="/free-shopify-audit"
+                href="/contact"
                 className="btn-brand rounded-[5px] px-5 py-2.5 text-center text-sm shadow-[0_12px_28px_-12px_rgba(255,0,0,0.55)] transition sm:px-7 sm:py-3.5"
               >
                 Book a Free Consultation
@@ -141,8 +148,6 @@ export default function Hero() {
                 View Our Work
               </Link>
             </div>
-
-            <ShopifyExpertsTypewriter />
           </div>
         </div>
       </Container>

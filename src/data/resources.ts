@@ -14,19 +14,12 @@ export type ResourceCluster = {
 
 /** Free Resources hub — pillar pages + published cluster articles. */
 export const resourceHero = {
-  title: "Free Shopify & Ecommerce Resources",
+  title: "Free Web Design & Growth Resources",
   description:
-    "Guides, checklists, and playbooks from Techlyser — built for Indian brands choosing Shopify, Shopify Plus, headless commerce, and growth partners.",
+    "Guides, checklists, and playbooks from Techlyser — built for brands choosing the right web stack, improving performance, and growing online.",
 };
 
 export const leadMagnets: ResourceLink[] = [
-  {
-    title: "Free Shopify Growth Audit",
-    description:
-      "We review performance, UX, conversion, accessibility, and SEO — then fix the first two high-impact issues where feasible.",
-    href: "/free-shopify-audit",
-    badge: "Lead magnet",
-  },
   {
     title: "Free Website Growth Audit",
     description:
@@ -35,11 +28,25 @@ export const leadMagnets: ResourceLink[] = [
     badge: "Lead magnet",
   },
   {
+    title: "Platforms we work with",
+    description:
+      "WordPress, Next.js, React, Angular, PHP, Shopify, Wix, Squarespace, TinaCMS — and how we help you choose.",
+    href: "/platforms",
+    badge: "Guide",
+  },
+  {
+    title: "Free Shopify Growth Audit",
+    description:
+      "We review performance, UX, conversion, accessibility, and SEO — then fix the first two high-impact issues where feasible.",
+    href: "/free-shopify-audit",
+    badge: "Shopify",
+  },
+  {
     title: "Shopify Developers India hub",
     description:
-      "Nationwide Shopify agency guide with city pages for Indore, Mumbai, Ahmedabad, Bangalore, Pune, Delhi, Hyderabad, Chennai, and Gujarat.",
+      "Nationwide Shopify developer pages for Indore, Mumbai, Ahmedabad, Bangalore, Pune, Delhi, Hyderabad, Chennai, and Gujarat.",
     href: "/shopify-developers-india",
-    badge: "Pillar",
+    badge: "SEO hub",
   },
 ];
 

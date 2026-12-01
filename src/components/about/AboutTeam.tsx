@@ -12,7 +12,7 @@ export default function AboutTeam() {
             caption="Meet Our Team"
             captionClassName="text-primary"
             title="The people behind your digital success"
-            description="A dedicated team of Shopify experts, developers and designers committed to delivering exceptional results."
+            description="A dedicated team of web designers, developers and strategists committed to delivering exceptional digital results."
           />
         </AnimatedSection>
 

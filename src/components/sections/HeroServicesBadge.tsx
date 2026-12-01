@@ -1,8 +1,25 @@
-import { FaShopify } from "react-icons/fa";
+import { FaShopify, FaWordpress, FaReact, FaAngular, FaPhp } from "react-icons/fa";
 import { SiNextdotjs } from "react-icons/si";
-import { PenTool } from "lucide-react";
 
 const items = [
+  {
+    label: "WordPress",
+    shortLabel: "WP",
+    Icon: FaWordpress,
+    color: "#21759b",
+  },
+  {
+    label: "Next.js",
+    shortLabel: "Next",
+    Icon: SiNextdotjs,
+    color: "#ffffff",
+  },
+  {
+    label: "React",
+    shortLabel: "React",
+    Icon: FaReact,
+    color: "#61dafb",
+  },
   {
     label: "Shopify",
     shortLabel: "Shopify",
@@ -10,16 +27,16 @@ const items = [
     color: "#95BF47",
   },
   {
-    label: "Next.js",
-    shortLabel: "Next.js",
-    Icon: SiNextdotjs,
-    color: "#ffffff",
+    label: "Angular",
+    shortLabel: "Angular",
+    Icon: FaAngular,
+    color: "#dd0031",
   },
   {
-    label: "Webdesign Agency",
-    shortLabel: "Web Design",
-    Icon: PenTool,
-    color: "#ff5400",
+    label: "PHP",
+    shortLabel: "PHP",
+    Icon: FaPhp,
+    color: "#777bb4",
   },
 ] as const;
 

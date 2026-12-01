@@ -4,14 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import { SiNextdotjs, SiShopify, SiWordpress } from "react-icons/si";
+import { SiAngular, SiNextdotjs, SiReact, SiWordpress } from "react-icons/si";
 import { aboutHero } from "@/data/about";
 import { Container, Section } from "@/components/ui";
 
 const techBadges = [
-  { name: "Shopify", icon: SiShopify },
-  { name: "Next.js", icon: SiNextdotjs },
   { name: "WordPress", icon: SiWordpress },
+  { name: "Next.js", icon: SiNextdotjs },
+  { name: "React", icon: SiReact },
+  { name: "Angular", icon: SiAngular },
 ] as const;
 
 export default function AboutHero() {
@@ -70,7 +71,7 @@ export default function AboutHero() {
               <div className="relative aspect-4/3">
                 <Image
                   src="/images/tech-hero.png"
-                  alt="Shopify, Next.js and WordPress development at Techlyser"
+                  alt="Web design and development at Techlyser across multiple platforms"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"

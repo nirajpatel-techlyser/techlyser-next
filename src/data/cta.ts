@@ -6,7 +6,7 @@ export const cta = {
   titleHighlight: "Today.",
 
   description:
-    "Whether you're launching a Shopify store, redesigning your website, or building a custom Next.js application, we're here to help turn your ideas into reality.",
+    "Whether you need a WordPress or Squarespace site, a Next.js / React / Angular app, a Shopify or Wix ecommerce experience, or a PHP / TinaCMS build — we turn ideas into high-performance digital products.",
 
   primaryButton: {
     text: "Get In Touch",

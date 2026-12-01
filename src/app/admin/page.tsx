@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { BlogStatus, CommentStatus } from "@prisma/client";
+import { BlogStatus } from "@prisma/client";
 import {
   Eye,
   FileText,
   FilePenLine,
   Globe2,
-  MessageSquare,
   PlusCircle,
   Sparkles,
 } from "lucide-react";
@@ -56,13 +55,6 @@ export default async function AdminDashboardPage({
     () => prisma.blog.aggregate({ _sum: { views: true } }),
     { _sum: { views: 0 } },
   );
-  const pendingComments = await safe(
-    "pendingComments",
-    () =>
-      prisma.blogComment.count({ where: { status: CommentStatus.PENDING } }),
-    0,
-  );
-
   const recent = await safe(
     "recent",
     () =>
@@ -197,13 +189,6 @@ export default async function AdminDashboardPage({
       tone: "bg-amber-50 text-amber-700",
       href: "/admin/blogs?status=DRAFT",
     },
-    {
-      label: "Pending Comments",
-      value: pendingComments,
-      icon: MessageSquare,
-      tone: "bg-rose-50 text-rose-700",
-      href: "/admin/comments",
-    },
   ];
 
   return (
@@ -225,13 +210,6 @@ export default async function AdminDashboardPage({
           >
             <Globe2 className="h-4 w-4" />
             {loadAnalytics ? "Hide visit analytics" : "Run visit analytics"}
-          </Link>
-          <Link
-            href="/admin/comments"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
-          >
-            <MessageSquare className="h-4 w-4" />
-            Comments
           </Link>
           <Link
             href="/admin/blogs/new"

@@ -10,10 +10,12 @@ import { faqItems, faqSectionMeta, type FaqItem } from "@/data/faq";
 interface FAQProps {
   items?: FaqItem[];
   category?: string;
+  variant?: "light" | "dark";
 }
 
-export default function FAQ({ items, category }: FAQProps) {
+export default function FAQ({ items, category, variant = "light" }: FAQProps) {
   const [openId, setOpenId] = useState<number | null>(null);
+  const isDark = variant === "dark";
 
   const data =
     items ??
@@ -26,40 +28,59 @@ export default function FAQ({ items, category }: FAQProps) {
   };
 
   return (
-    <Section id="faq" className="section-bg-grey">
+    <Section
+      id="faq"
+      className={isDark ? "bg-surface-dark text-white" : "section-bg-grey"}
+    >
       <Container>
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center lg:gap-10">
-          {/* Left Side */}
           <div className="max-w-3xl">
             <SectionHeading
               caption="FAQ"
+              captionClassName={isDark ? "text-white/70" : undefined}
               title={
                 <>
                   {faqSectionMeta.title}{" "}
-                  <span className="text-primary">
+                  <span className={isDark ? "text-white" : "text-primary"}>
                     {faqSectionMeta.titleHighlight}
                   </span>
                 </>
               }
+              titleClassName={isDark ? "!text-white" : undefined}
               description={faqSectionMeta.description}
+              descriptionClassName={isDark ? "!text-slate-400" : undefined}
               align="left"
             />
           </div>
 
-          {/* Right Side */}
-          <Button href="/portfolio" variant="outline" className="self-start text-sm">
+          <Button
+            href="/portfolio"
+            variant="outline"
+            className={`self-start text-sm ${
+              isDark
+                ? "border-white/20 bg-transparent text-white hover:bg-white/10"
+                : ""
+            }`}
+          >
             Views All Projects
             <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
           </Button>
         </div>
 
-        <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm sm:mt-10 sm:rounded-2xl lg:mt-14">
+        <div
+          className={`mt-6 overflow-hidden rounded-xl border shadow-sm sm:mt-10 sm:rounded-2xl lg:mt-14 ${
+            isDark
+              ? "border-white/10 bg-black"
+              : "border-slate-200 bg-white"
+          }`}
+        >
           {data.map((item) => (
             <FaqCard
               key={item.id}
               item={item}
               isOpen={openId === item.id}
               onToggle={() => toggleItem(item.id)}
+              variant={variant}
             />
           ))}
         </div>

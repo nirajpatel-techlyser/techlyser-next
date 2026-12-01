@@ -19,7 +19,7 @@ export default function AboutWhyChoose() {
             caption="Why Choose Us"
             captionClassName="text-primary"
             title="Built for growth, designed for impact"
-            description="We combine Shopify expertise, performance engineering and thoughtful design to help your business stand out online."
+            description="We combine multi-platform web expertise, performance engineering and thoughtful design to help your business stand out online."
           />
         </AnimatedSection>
 

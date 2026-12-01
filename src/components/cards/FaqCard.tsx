@@ -8,15 +8,28 @@ interface FaqCardProps {
   item: FaqItem;
   isOpen: boolean;
   onToggle: () => void;
+  variant?: "light" | "dark";
 }
 
-export default function FaqCard({ item, isOpen, onToggle }: FaqCardProps) {
+export default function FaqCard({
+  item,
+  isOpen,
+  onToggle,
+  variant = "light",
+}: FaqCardProps) {
   const Icon = item.icon;
+  const isDark = variant === "dark";
 
   return (
     <div
-      className={`keep-light border-b border-slate-200 transition-colors duration-300 last:border-b-0 ${
-        isOpen ? "bg-primary-soft" : "bg-white"
+      className={`border-b transition-colors duration-300 last:border-b-0 ${
+        isDark
+          ? isOpen
+            ? "border-white/10 bg-white/5"
+            : "border-white/10 bg-black"
+          : isOpen
+            ? "keep-light border-slate-200 bg-primary-soft"
+            : "keep-light border-slate-200 bg-white"
       }`}
     >
       <button
@@ -27,21 +40,33 @@ export default function FaqCard({ item, isOpen, onToggle }: FaqCardProps) {
       >
         <span
           className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition-colors duration-300 sm:h-10 sm:w-10 sm:rounded-lg ${
-            isOpen
-              ? "border-primary bg-primary-soft text-primary"
-              : "border-slate-200 text-slate-500"
+            isDark
+              ? isOpen
+                ? "border-primary bg-primary/15 text-primary"
+                : "border-white/15 text-slate-400"
+              : isOpen
+                ? "border-primary bg-primary-soft text-primary"
+                : "border-slate-200 text-slate-500"
           }`}
         >
           <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
         </span>
 
         <span className="min-w-0 flex-1">
-          <span className="block text-sm font-semibold leading-snug text-slate-900 sm:text-lg">
+          <span
+            className={`block text-sm font-semibold leading-snug sm:text-lg ${
+              isDark ? "text-white" : "text-slate-900"
+            }`}
+          >
             {item.question}
           </span>
 
           {isOpen && (
-            <p className="mt-2 text-xs leading-5 text-slate-600 sm:mt-3 sm:text-base sm:leading-7">
+            <p
+              className={`mt-2 text-xs leading-5 sm:mt-3 sm:text-base sm:leading-7 ${
+                isDark ? "text-slate-400" : "text-slate-600"
+              }`}
+            >
               {item.answer}
             </p>
           )}
@@ -49,7 +74,13 @@ export default function FaqCard({ item, isOpen, onToggle }: FaqCardProps) {
 
         <span
           className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors duration-300 sm:h-9 sm:w-9 ${
-            isOpen ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-500"
+            isDark
+              ? isOpen
+                ? "bg-primary text-white"
+                : "bg-white/10 text-slate-400"
+              : isOpen
+                ? "bg-blue-600 text-white"
+                : "bg-slate-100 text-slate-500"
           }`}
         >
           <ChevronDown

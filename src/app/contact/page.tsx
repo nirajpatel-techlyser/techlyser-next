@@ -9,9 +9,9 @@ import { buildPageMetadata, webPageJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact Shopify Developers",
+  title: "Contact Techlyser — Web Design & Development Agency",
   description:
-    "Contact Techlyser Web Solutions, an Indore-based Shopify web design and development agency. Free consultation and typically a response within 24 hours.",
+    "Contact Techlyser Web Solutions, an Indore-based web design and development agency. Free consultation and typically a response within 24 hours.",
   path: "/contact",
 });
 
@@ -22,7 +22,7 @@ export default function ContactPage() {
         data={webPageJsonLd({
           name: "Contact Techlyser",
           description:
-            "Contact Techlyser for Shopify, Next.js, and ecommerce projects in India.",
+            "Contact Techlyser for web design, WordPress, Next.js, React, Angular, PHP, and custom development projects in India.",
           path: "/contact",
           type: "ContactPage",
         })}
@@ -33,7 +33,7 @@ export default function ContactPage() {
         <ContactForm />
 
         <WhyChoose />
-        <FAQ />
+        <FAQ variant="dark" />
         <CTA />
       </div>
     </>

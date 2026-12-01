@@ -8,6 +8,8 @@ interface SectionHeadingProps {
   description?: string;
   align?: "left" | "center";
   captionClassName?: string;
+  titleClassName?: string;
+  descriptionClassName?: string;
   /** Semantic heading level — visual styles stay identical. Default h2. */
   as?: "h1" | "h2" | "h3";
 }
@@ -19,11 +21,13 @@ export default function SectionHeading({
   description,
   align = "center",
   captionClassName = "text-primary",
+  titleClassName = "",
+  descriptionClassName = "",
   as = "h2",
 }: SectionHeadingProps) {
   const HeadingTag = as;
   const headingClassName =
-    "mt-3 font-heading text-2xl font-semibold tracking-tight text-heading sm:mt-5 sm:text-4xl lg:text-5xl";
+    `mt-3 font-heading text-2xl font-semibold tracking-tight text-heading sm:mt-5 sm:text-4xl lg:text-5xl ${titleClassName}`.trim();
 
   return (
     <div
@@ -44,7 +48,9 @@ export default function SectionHeading({
       {title && <HeadingTag className={headingClassName}>{title}</HeadingTag>}
 
       {description && (
-        <p className="mt-3 text-sm font-normal leading-6 text-slate-600 sm:mt-5 sm:text-lg sm:leading-8">
+        <p
+          className={`mt-3 text-sm font-normal leading-6 text-slate-600 sm:mt-5 sm:text-lg sm:leading-8 ${descriptionClassName}`.trim()}
+        >
           {description}
         </p>
       )}

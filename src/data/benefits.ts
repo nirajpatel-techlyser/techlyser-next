@@ -21,7 +21,7 @@ export const benefits: Benefit[] = [
     id: 2,
     title: "Modern Technologies",
     description:
-      "Built with Shopify, Next.js, WordPress, and modern frontend best practices.",
+      "Built with WordPress, Next.js, React, Shopify, Angular, PHP, Wix, Squarespace, TinaCMS, and modern frontend best practices.",
     icon: Rocket,
   },
   {

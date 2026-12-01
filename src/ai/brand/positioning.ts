@@ -19,6 +19,8 @@ export const TECHLYSER_INTERNAL_URLS = [
   "/services/ui-ux",
   "/services/performance",
   "/services/seo",
+  "/platforms",
+  "/website-growth-audit",
   "/shopify-developers-india",
   "/free-shopify-audit",
   "/contact",

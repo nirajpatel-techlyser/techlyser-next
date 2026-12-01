@@ -22,26 +22,21 @@ export const navigation: NavigationItem[] = [
   },
   {
     id: 4,
-    label: "Blog",
+    label: "Blogs",
     href: "/blog",
   },
   {
     id: 5,
-    label: "Resources",
-    href: "/resources",
-  },
-  {
-    id: 6,
     label: "Website Audit",
     href: "/website-growth-audit",
   },
   {
-    id: 7,
+    id: 6,
     label: "About",
     href: "/about",
   },
   {
-    id: 8,
+    id: 7,
     label: "Contact",
     href: "/contact",
   },

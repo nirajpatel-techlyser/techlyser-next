@@ -8,14 +8,14 @@ import JsonLd from "@/components/seo/JsonLd";
 import { buildPageMetadata, collectionPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Shopify Portfolio & Case Studies India",
+  title: "Web Design & Development Portfolio | Techlyser",
   description:
-    "Explore Techlyser's Shopify and Next.js portfolio — conversion-focused storefronts, migrations, and digital products built for brands across India and worldwide.",
+    "Explore Techlyser's portfolio — websites, ecommerce experiences, and digital products across WordPress, Next.js, React, Shopify, and more.",
   path: "/portfolio",
   keywords: [
-    "Shopify portfolio India",
-    "Shopify case studies",
-    "ecommerce agency portfolio",
+    "web design portfolio India",
+    "web development case studies",
+    "ecommerce website portfolio",
     "Techlyser work",
   ],
 });
@@ -27,13 +27,13 @@ export default function PortfolioPage() {
         data={collectionPageJsonLd({
           name: "Portfolio — Techlyser",
           description:
-            "Selected Shopify and web projects by Techlyser Web Solutions.",
+            "Selected web design and development projects by Techlyser Web Solutions.",
           path: "/portfolio",
         })}
       />
       <div className="bg-surface-dark">
         <Navbar />
-        <Portfolio headingAs="h1" />
+        <Portfolio headingAs="h1" showFilters />
         <WhyChoose />
         <FAQ />
         <CTA />

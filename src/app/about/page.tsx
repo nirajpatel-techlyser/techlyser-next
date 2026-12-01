@@ -13,9 +13,9 @@ import { buildPageMetadata, webPageJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "About Techlyser — Indore Shopify Agency",
+  title: "About Techlyser — Indore Web Design & Development Agency",
   description:
-    "Meet Techlyser Web Solutions — an Indore-based Shopify web design and development agency helping brands launch, optimize, and scale high-performance digital experiences.",
+    "Meet Techlyser Web Solutions — an Indore-based web design and development agency for WordPress, Next.js, React, Angular, PHP, Shopify, Wix, Squarespace, and TinaCMS.",
   path: "/about",
 });
 
@@ -26,7 +26,7 @@ export default function AboutPage() {
         data={webPageJsonLd({
           name: "About Techlyser Web Solutions",
           description:
-            "Indore-based Shopify web design and development agency helping brands build conversion-focused digital experiences.",
+            "Indore-based web design and development agency helping brands build conversion-focused digital experiences across multiple platforms.",
           path: "/about",
           type: "AboutPage",
         })}

@@ -1,4 +1,5 @@
 import {
+  SiAngular,
   SiFigma,
   SiGit,
   SiMysql,
@@ -19,6 +20,7 @@ const iconMap = {
   shopify: SiShopify,
   nextjs: SiNextdotjs,
   react: SiReact,
+  angular: SiAngular,
   tailwind: SiTailwindcss,
   typescript: SiTypescript,
   nodejs: SiNodedotjs,

@@ -7,17 +7,21 @@ import {
   FaReact,
   FaWordpress,
   FaAngular,
-  FaSearchDollar,
   FaNodeJs,
 } from "react-icons/fa";
 import { SiNextdotjs, SiTypescript } from "react-icons/si";
-import { Gauge, ShoppingBag, TrendingUp } from "lucide-react";
+import { Gauge, LayoutTemplate, PenTool, TrendingUp } from "lucide-react";
 
 const shipItems = [
   {
-    Icon: ShoppingBag,
-    title: "Shopify Plus stores",
-    meta: "Theme + apps + checkout",
+    Icon: PenTool,
+    title: "Brand websites",
+    meta: "Design systems that convert",
+  },
+  {
+    Icon: LayoutTemplate,
+    title: "Custom web apps",
+    meta: "Next.js, React & more",
   },
   {
     Icon: Gauge,
@@ -25,29 +29,24 @@ const shipItems = [
     meta: "Core Web Vitals ready",
   },
   {
-    Icon: FaSearchDollar,
-    title: "SEO architecture",
-    meta: "Structure that ranks",
-  },
-  {
     Icon: TrendingUp,
     title: "Conversion UX",
-    meta: "Designed to sell",
+    meta: "Built to grow revenue",
   },
 ] as const;
 
-const products = [
+const showcaseCards = [
   {
-    name: "Bags",
-    src: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=240&h=240&q=80",
+    name: "Actizio",
+    src: "/images/portfolio/Actizio.jpg",
   },
   {
-    name: "Watches",
-    src: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=240&h=240&q=80",
+    name: "Mate Tea",
+    src: "/images/portfolio/matetea.jpg",
   },
   {
-    name: "Essentials",
-    src: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=240&h=240&q=80",
+    name: "Motherly",
+    src: "/images/portfolio/Motherlystore.jpg",
   },
 ];
 
@@ -133,10 +132,10 @@ const desktopIcons = [
 
 const mobileIcons = [
   {
-    label: "Shopify",
-    Icon: FaShopify,
-    color: "#95BF47",
-    bg: "rgba(149, 191, 71, 0.22)",
+    label: "WordPress",
+    Icon: FaWordpress,
+    color: "#21759B",
+    bg: "rgba(33, 117, 155, 0.22)",
     position: "left-0 top-1",
     delay: "0s",
     duration: "3.2s",
@@ -220,7 +219,7 @@ function BrowserChrome({ compact = false }: { compact?: boolean }) {
           compact ? "px-2 py-1 text-[9px]" : "px-3 py-1.5 text-[11px]"
         }`}
       >
-        techlyser.com/store
+        techlyser.com
       </div>
       {!compact && (
         <div className="hidden items-center gap-2 sm:flex">
@@ -263,15 +262,15 @@ function HeroVisualMobile() {
           <div className="p-2">
             <div className="mb-1.5 flex items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-1.5">
-                <span className="flex h-5 w-5 items-center justify-center rounded-[4px] bg-[#95bf47] text-white">
-                  <FaShopify className="h-2.5 w-2.5" />
+                <span className="flex h-5 w-5 items-center justify-center rounded-[4px] bg-primary text-white">
+                  <PenTool className="h-2.5 w-2.5" />
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-[10px] font-medium leading-tight text-hero-fg">
-                    Premium Storefront
+                    Premium Web Experience
                   </p>
                   <p className="text-[8px] leading-tight text-hero-fg-muted">
-                    Custom Shopify build
+                    Custom design & build
                   </p>
                 </div>
               </div>
@@ -285,21 +284,21 @@ function HeroVisualMobile() {
               </div>
             </div>
 
-            <div className="rounded-[5px] bg-gradient-to-br from-[#1a1a1a] to-[#111] p-1.5 ring-1 ring-white/10">
+            <div className="rounded-[5px] bg-linear-to-br from-[#1a1a1a] to-[#111] p-1.5 ring-1 ring-white/10">
               <div className="grid grid-cols-3 gap-1">
-                {products.map((item) => (
+                {showcaseCards.map((item) => (
                   <div
                     key={item.name}
-                    className="relative aspect-[2/1] overflow-hidden rounded-[4px] ring-1 ring-white/10"
+                    className="relative aspect-2/1 overflow-hidden rounded-[4px] ring-1 ring-white/10"
                   >
                     <Image
                       src={item.src}
-                      alt={item.name}
+                      alt={`${item.name} website`}
                       fill
                       sizes="110px"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-1 py-0.5">
+                    <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent px-1 py-0.5">
                       <span className="text-[8px] font-medium text-white">
                         {item.name}
                       </span>
@@ -336,15 +335,15 @@ function HeroVisualDesktop() {
             <div className="space-y-4 p-5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-[5px] bg-[#95bf47] text-white">
-                    <FaShopify className="h-4 w-4" />
+                  <span className="flex h-8 w-8 items-center justify-center rounded-[5px] bg-primary text-white">
+                    <PenTool className="h-4 w-4" />
                   </span>
                   <div>
                     <p className="text-xs font-medium text-hero-fg">
-                      Premium Storefront
+                      Premium Web Experience
                     </p>
                     <p className="text-[10px] text-hero-fg-muted">
-                      Custom Shopify build
+                      Custom design & development
                     </p>
                   </div>
                 </div>
@@ -353,27 +352,27 @@ function HeroVisualDesktop() {
                 </span>
               </div>
 
-              <div className="rounded-[5px] bg-gradient-to-br from-[#1a1a1a] to-[#111] p-4 ring-1 ring-white/10">
+              <div className="rounded-[5px] bg-linear-to-br from-[#1a1a1a] to-[#111] p-4 ring-1 ring-white/10">
                 <p className="text-[10px] uppercase tracking-[0.16em] text-hero-fg-muted">
-                  Featured collection
+                  Featured work
                 </p>
                 <p className="mt-1 font-heading text-lg font-semibold text-hero-fg">
-                  Conversion-ready catalog
+                  Conversion-ready websites
                 </p>
                 <div className="mt-3 grid grid-cols-3 gap-2">
-                  {products.map((item) => (
+                  {showcaseCards.map((item) => (
                     <div
                       key={item.name}
                       className="relative aspect-square overflow-hidden rounded-[5px] ring-1 ring-white/10"
                     >
                       <Image
                         src={item.src}
-                        alt={item.name}
+                        alt={`${item.name} website`}
                         fill
                         sizes="120px"
-                        className="object-cover"
+                        className="object-cover object-top"
                       />
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2 py-1.5">
+                      <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 to-transparent px-2 py-1.5">
                         <span className="text-[10px] font-medium text-white">
                           {item.name}
                         </span>
@@ -385,12 +384,12 @@ function HeroVisualDesktop() {
                   type="button"
                   className="btn-brand mt-4 w-full rounded-[5px] px-3 py-2 text-xs font-medium"
                 >
-                  Shop Now
+                  Explore Work
                 </button>
               </div>
             </div>
 
-            <div className="space-y-3 border-l border-white/10 bg-white/[0.03] p-5">
+            <div className="space-y-3 border-l border-white/10 bg-white/3 p-5">
               <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-primary">
                 What we ship
               </p>

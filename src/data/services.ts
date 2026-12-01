@@ -55,7 +55,7 @@ export const services: Service[] = [
     icon: ShoppingBag,
     title: "Shopify Development",
     description:
-      "High-converting Shopify stores designed for speed, scalability, and increased sales.",
+      "High-converting Shopify websites designed for speed, scalability, and measurable growth.",
     seoTitle: "Shopify Development India",
     seoDescription:
       "Custom Shopify development in India — themes, migrations, Shopify Plus, apps, speed, and SEO. Trusted Shopify developers for brands in Indore, Mumbai, Ahmedabad, Bangalore, and Gujarat.",
@@ -361,11 +361,11 @@ export const services: Service[] = [
       "Beautiful user interfaces focused on conversion and usability.",
     seoTitle: "UI UX Design Agency India",
     seoDescription:
-      "Conversion-focused UI/UX design for Shopify and web products. Techlyser designs interfaces that look refined and drive action.",
+      "Conversion-focused UI/UX design for websites and digital products. Techlyser designs interfaces that look refined and drive action.",
     keywords: [
       "UI UX design agency India",
+      "website UX design",
       "ecommerce UX design",
-      "Shopify UI design",
     ],
     href: "/services/ui-ux",
     coverImage: unsplash("photo-1561070791-2526d30994b5"),
@@ -460,10 +460,10 @@ export const services: Service[] = [
     description: "Improve Core Web Vitals, loading speed, and user experience.",
     seoTitle: "Core Web Vitals & Performance Optimization India",
     seoDescription:
-      "Fix LCP, CLS, and INP on Shopify and Next.js sites. Techlyser improves Core Web Vitals, speed, and conversion for Indian ecommerce brands.",
+      "Fix LCP, CLS, and INP on WordPress, Next.js, React, Shopify, and custom sites. Techlyser improves Core Web Vitals, speed, and conversion.",
     keywords: [
       "Core Web Vitals optimization",
-      "Shopify speed optimization India",
+      "website speed optimization India",
       "website performance agency",
     ],
     href: "/services/performance",
@@ -471,7 +471,7 @@ export const services: Service[] = [
     coverAlt: "Performance analytics dashboard on a monitor",
     heroHeadline: "Make every page feel instant — and measure the lift",
     intro:
-      "Slow sites lose sales and rankings. We audit, fix, and harden performance across Shopify, Next.js, and WordPress so Core Web Vitals stop being a bottleneck.",
+      "Slow sites lose leads and rankings. We audit, fix, and harden performance across WordPress, Next.js, React, Shopify, Angular, PHP, and more so Core Web Vitals stop being a bottleneck.",
     overview: [
       "We dig into real user metrics, Lighthouse profiles, and network waterfalls to find what actually hurts — then ship targeted fixes instead of generic “optimization” checklists.",
       "Expect improvements in LCP, INP, and CLS, plus clearer ownership of images, scripts, fonts, and third-party tags so gains last after launch.",
@@ -485,7 +485,7 @@ export const services: Service[] = [
       {
         title: "Platform-specific expertise",
         description:
-          "Shopify theme budgets, Next.js caching, and WordPress caching/CDN strategies done right.",
+          "WordPress, Next.js, React, Shopify, and custom stack caching/CDN strategies done right.",
       },
       {
         title: "Third-party discipline",
@@ -558,14 +558,14 @@ export const services: Service[] = [
     title: "SEO & Growth",
     description:
       "Technical SEO and performance strategies to increase visibility.",
-    seoTitle: "Ecommerce SEO Agency India",
+    seoTitle: "SEO & Growth Agency India",
     seoDescription:
-      "Technical SEO, content strategy, and ecommerce growth for Shopify brands in India. Schema, CWV, and search visibility from Techlyser.",
+      "Technical SEO, content strategy, and growth for websites across WordPress, Next.js, Shopify, and more. Schema, CWV, and search visibility from Techlyser.",
     keywords: [
-      "ecommerce SEO India",
-      "Shopify SEO agency",
+      "website SEO India",
+      "technical SEO agency",
       "AI search optimization",
-      "technical SEO India",
+      "SEO growth agency India",
     ],
     href: "/services/seo",
     coverImage: unsplash("photo-1553877522-43269d4ea984"),
@@ -575,7 +575,7 @@ export const services: Service[] = [
       "We connect crawlability, content architecture, and on-page excellence so your site can earn visibility — then keep improving with measurable growth loops.",
     overview: [
       "SEO is more than keywords. We fix the technical foundation, structure pages for intent, and align content with how your buyers actually search.",
-      "Whether you run Shopify, Next.js, or WordPress, we implement schema, internal linking, and performance habits that support sustainable organic growth.",
+      "Whether you run WordPress, Next.js, React, Shopify, Wix, Squarespace, or a custom stack, we implement schema, internal linking, and performance habits that support sustainable organic growth.",
     ],
     benefits: [
       {

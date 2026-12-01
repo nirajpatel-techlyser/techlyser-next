@@ -1,16 +1,16 @@
 import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
 
-import { Card, Button } from "@/components/ui";
+import { Button } from "@/components/ui";
 import { contactInfo } from "@/data/contact";
 
 export default function ContactInfo() {
   return (
-    <Card className="keep-light h-fit rounded-3xl p-8">
-      <h3 className="text-2xl font-bold text-slate-900">Get In Touch</h3>
+    <div className="h-fit rounded-3xl border border-white/10 bg-black p-8 text-white">
+      <h3 className="text-2xl font-bold text-white">Get In Touch</h3>
 
-      <p className="mt-3 text-slate-600">
-        We'd love to hear about your project. Reach out using any of the methods
-        below.
+      <p className="mt-3 text-slate-400">
+        We&apos;d love to hear about your project. Reach out using any of the
+        methods below.
       </p>
 
       <div className="mt-8 space-y-6">
@@ -18,8 +18,8 @@ export default function ContactInfo() {
           <Mail className="mt-1 h-5 w-5 text-primary" />
 
           <div>
-            <p className="font-semibold">Email</p>
-            <p className="text-slate-600">{contactInfo.email}</p>
+            <p className="font-semibold text-white">Email</p>
+            <p className="text-slate-400">{contactInfo.email}</p>
           </div>
         </div>
 
@@ -27,8 +27,8 @@ export default function ContactInfo() {
           <Phone className="mt-1 h-5 w-5 text-primary" />
 
           <div>
-            <p className="font-semibold">Phone</p>
-            <p className="text-slate-600">{contactInfo.phone}</p>
+            <p className="font-semibold text-white">Phone</p>
+            <p className="text-slate-400">{contactInfo.phone}</p>
           </div>
         </div>
 
@@ -36,8 +36,8 @@ export default function ContactInfo() {
           <MapPin className="mt-1 h-5 w-5 text-primary" />
 
           <div>
-            <p className="font-semibold">Location</p>
-            <p className="text-slate-600">{contactInfo.location}</p>
+            <p className="font-semibold text-white">Location</p>
+            <p className="text-slate-400">{contactInfo.location}</p>
           </div>
         </div>
 
@@ -45,8 +45,8 @@ export default function ContactInfo() {
           <Clock className="mt-1 h-5 w-5 text-primary" />
 
           <div>
-            <p className="font-semibold">Response Time</p>
-            <p className="text-slate-600">{contactInfo.response}</p>
+            <p className="font-semibold text-white">Response Time</p>
+            <p className="text-slate-400">{contactInfo.response}</p>
           </div>
         </div>
       </div>
@@ -54,11 +54,11 @@ export default function ContactInfo() {
       <Button
         href={contactInfo.whatsapp}
         variant="outline"
-        className="mt-10 w-full"
+        className="mt-10 w-full border-white/20 bg-transparent text-white hover:bg-white/10"
       >
         <MessageCircle className="mr-2 h-5 w-5" />
         Chat on WhatsApp
       </Button>
-    </Card>
+    </div>
   );
 }

@@ -104,21 +104,6 @@ export default function ComputeSaverPanel({ flags }: { flags: Flags }) {
 
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <h3 className="text-sm font-semibold text-slate-900">
-            Manual: Shopify store research
-          </h3>
-          <p className="mt-1 text-xs text-slate-500">
-            Lead research job — starts only from the Start research button.
-          </p>
-          <Link
-            href="/admin/lead-generation"
-            className="mt-3 inline-flex rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-800"
-          >
-            Open Shopify leads
-          </Link>
-        </div>
-
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <h3 className="text-sm font-semibold text-slate-900">
             Manual: DB ping / wake Neon
           </h3>
           <p className="mt-1 text-xs text-slate-500">

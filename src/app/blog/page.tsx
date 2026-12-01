@@ -17,14 +17,15 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Shopify & Ecommerce Blog India",
+  title: "Web Design, Development & Growth Blog | Techlyser",
   description:
-    "Practical Shopify, ecommerce SEO, Next.js, and growth insights from Techlyser — India's premium Shopify and web development agency.",
+    "Practical web design, WordPress, Next.js, React, SEO, and growth insights from Techlyser — India's web development agency.",
   path: "/blog",
   keywords: [
-    "Shopify blog India",
-    "ecommerce tips",
-    "Shopify SEO",
+    "web development blog India",
+    "WordPress tips",
+    "Next.js SEO",
+    "web design blog",
     "Techlyser blog",
   ],
 });
@@ -105,7 +106,7 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexProps) {
         data={collectionPageJsonLd({
           name: "Techlyser Blog",
           description:
-            "Shopify and ecommerce insights from Techlyser Web Solutions.",
+            "Web design, development, and growth insights from Techlyser Web Solutions.",
           path: "/blog",
         })}
       />
@@ -117,11 +118,11 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexProps) {
               Blog
             </p>
             <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 lg:text-5xl">
-              Shopify & ecommerce insights from Techlyser
+              Web design, development & growth insights
             </h1>
             <p className="mt-4 max-w-2xl text-slate-600">
-              Guides on Shopify development, migrations, performance, SEO, and
-              growth for brands across India.
+              Guides on WordPress, Next.js, React, performance, SEO, and growth
+              for brands across India.
             </p>
             <form action="/blog" method="get" className="mt-6 max-w-md">
               <label htmlFor="blog-search" className="sr-only">
@@ -132,7 +133,7 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexProps) {
                   id="blog-search"
                   name="q"
                   defaultValue={q || ""}
-                  placeholder="Search Shopify, SEO, Next.js…"
+                  placeholder="Search WordPress, Next.js, React, SEO…"
                   className="w-full rounded-[5px] border border-slate-200 px-4 py-2.5 text-sm text-slate-900 outline-none ring-primary focus:ring-2"
                 />
                 <button

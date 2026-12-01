@@ -10,7 +10,6 @@ import Portfolio from "@/components/sections/Portfolio";
 import FAQ from "@/components/sections/FAQ";
 import CTA from "@/components/sections/CTA";
 import VideoReviews from "@/components/sections/VideoReviews";
-import ShopifyLocationLinks from "@/components/seo/ShopifyLocationLinks";
 import JsonLd from "@/components/seo/JsonLd";
 import { faqItems } from "@/data/faq";
 import {
@@ -21,18 +20,18 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Shopify Web Design & Development Agency in Indore | Techlyser",
+  title: "Web Design & Development Agency in Indore | Techlyser",
   description:
-    "Techlyser Web Solutions is an Indore-based Shopify web design and development agency helping DTC and e-commerce brands build fast, responsive and conversion-focused online stores.",
+    "Techlyser Web Solutions is an Indore-based web design and development agency — WordPress, Next.js, React, Angular, PHP, Shopify, Wix, Squarespace, and TinaCMS — building fast, conversion-focused websites and apps.",
   path: "/",
 });
 
 export default function Home() {
   const jsonLd = [
     webPageJsonLd({
-      name: "Shopify Web Design & Development Agency in Indore | Techlyser",
+      name: "Web Design & Development Agency in Indore | Techlyser",
       description:
-        "Indore-based Shopify web design and development agency helping DTC and ecommerce brands build fast, conversion-focused online stores.",
+        "Indore-based web design and development agency helping brands build fast, conversion-focused websites and apps across WordPress, Next.js, React, and more.",
       path: "/",
     }),
     faqPageJsonLd(
@@ -42,25 +41,25 @@ export default function Home() {
       })),
     ),
     howToJsonLd({
-      name: "How to start a Shopify project with Techlyser",
+      name: "How to start a web project with Techlyser",
       description:
-        "A simple path from free audit to launch for ecommerce brands working with Techlyser in Indore.",
+        "A simple path from consultation to launch for brands working with Techlyser in Indore.",
       steps: [
         {
-          name: "Book a Free Shopify Growth Audit",
-          text: "Share your store URL and goals on the free audit page.",
+          name: "Book a free consultation",
+          text: "Share your site or goals — we advise on the right stack and scope.",
         },
         {
           name: "Review findings with our team",
-          text: "We walk through speed, conversion, UX, and SEO opportunities.",
+          text: "We walk through UX, performance, SEO, and conversion opportunities.",
         },
         {
           name: "Approve a fixed-scope plan",
-          text: "Get a clear timeline and quote for theme, migration, or Plus work.",
+          text: "Get a clear timeline and quote for design, build, migration, or optimization.",
         },
         {
           name: "Launch and optimize",
-          text: "We ship, QA, and continue CRO/performance improvements after go-live.",
+          text: "We ship, QA, and continue performance and CRO improvements after go-live.",
         },
       ],
     }),
@@ -81,7 +80,6 @@ export default function Home() {
         <Services />
 
         <Portfolio limit={4} />
-        <ShopifyLocationLinks variant="compact" />
         <FAQ />
         <CTA />
       </div>

@@ -1,7 +1,7 @@
 export const aboutHero = {
   title: "We Build Digital Experiences That Grow Businesses.",
   description:
-    "Techlyser Web Solutions is a team of passionate Shopify and Web Development experts helping businesses launch, optimize and scale their online presence with high-performance websites and custom solutions.",
+    "Techlyser Web Solutions is an Indore-based web design and development agency — WordPress, Next.js, React, Angular, PHP, Shopify, Wix, Squarespace, and TinaCMS — helping brands launch, optimize, and scale high-performance websites and apps.",
   primaryCta: { label: "Let's Talk", href: "/contact" },
   secondaryCta: { label: "View Our Work", href: "/portfolio" },
 };
@@ -10,17 +10,17 @@ export const aboutStory = {
   title: "Our Story",
   paragraphs: [
     "Techlyser Web Solutions started with a simple mission—to build websites that are not only visually stunning but also deliver measurable business results.",
-    "Over the years we've helped startups, entrepreneurs and established brands create modern Shopify stores, business websites and custom web applications.",
-    "Today we continue helping businesses across the globe with reliable development, long-term support and scalable digital solutions.",
+    "Over the years we've helped startups, entrepreneurs and established brands create modern business websites, ecommerce experiences, CMS-driven sites, and custom web applications across multiple platforms.",
+    "Today we continue helping businesses across the globe with reliable development, long-term support and scalable digital solutions — on the stack that fits their goals.",
   ],
 };
 
 export const aboutWhyChoose = [
   {
     icon: "rocket",
-    title: "Shopify Experts",
+    title: "Multi-Platform Agency",
     description:
-      "Custom Shopify stores, Shopify Plus, Liquid development and theme customization.",
+      "WordPress, Next.js, React, Angular, PHP, Shopify, Wix, Squarespace, TinaCMS — and more.",
   },
   {
     icon: "zap",
@@ -32,7 +32,7 @@ export const aboutWhyChoose = [
     icon: "palette",
     title: "UI/UX Focused",
     description:
-      "Clean interfaces designed to improve customer experience and increase sales.",
+      "Clean interfaces designed to improve customer experience and increase conversions.",
   },
   {
     icon: "handshake",
@@ -45,27 +45,27 @@ export const aboutWhyChoose = [
 export const aboutTeam = [
   {
     name: "Niraj Singh",
-    role: "Senior Shopify Expert",
+    role: "Senior Web & Ecommerce Expert",
     image: "/images/team/niraj.png",
     description:
-      "Niraj leads Shopify design and development projects with extensive experience in custom themes, Shopify Plus, Liquid development, store optimization, performance improvements and conversion-focused user experiences. He works closely with clients to transform business ideas into scalable eCommerce solutions.",
+      "Niraj leads web design and development projects with extensive experience across platforms, custom themes, performance improvements and conversion-focused user experiences. He works closely with clients to transform business ideas into scalable digital solutions.",
     skills: [
-      "Shopify",
-      "Shopify Plus",
-      "Liquid",
+      "Web Design",
+      "Ecommerce",
+      "WordPress",
       "Theme Development",
       "Custom Apps",
-      "Store Optimization",
+      "Website Optimization",
     ],
   },
   {
     name: "Devendra",
-    role: "Senior Shopify Developer",
+    role: "Senior Web Developer",
     image: "/images/team/devendra.png",
     description:
-      "Devendra specializes in Shopify development, custom functionality, API integrations and performance optimization. He focuses on creating reliable, scalable and user-friendly eCommerce experiences while maintaining clean and maintainable code.",
+      "Devendra specializes in web development, custom functionality, API integrations and performance optimization. He focuses on creating reliable, scalable and user-friendly digital experiences while maintaining clean and maintainable code.",
     skills: [
-      "Shopify Development",
+      "Web Development",
       "Theme Customization",
       "API Integration",
       "JavaScript",
@@ -91,20 +91,21 @@ export const aboutTeam = [
 
 export const aboutStats = [
   { value: 150, suffix: "+", label: "Projects Delivered" },
-  { value: 100, suffix: "+", label: "Shopify Stores" },
+  { value: 100, suffix: "+", label: "Websites Delivered" },
   { value: 8, suffix: "+", label: "Years Experience" },
   { value: 99, suffix: "%", label: "Client Satisfaction" },
 ] as const;
 
 export const aboutTechnologies = [
-  { name: "Shopify", icon: "shopify" },
+  { name: "WordPress", icon: "wordpress" },
   { name: "Next.js", icon: "nextjs" },
   { name: "React", icon: "react" },
-  { name: "Tailwind CSS", icon: "tailwind" },
+  { name: "Angular", icon: "angular" },
+  { name: "PHP", icon: "php" },
+  { name: "Shopify", icon: "shopify" },
   { name: "TypeScript", icon: "typescript" },
   { name: "Node.js", icon: "nodejs" },
-  { name: "WordPress", icon: "wordpress" },
-  { name: "PHP", icon: "php" },
+  { name: "Tailwind CSS", icon: "tailwind" },
   { name: "MySQL", icon: "mysql" },
   { name: "Git", icon: "git" },
   { name: "Figma", icon: "figma" },
@@ -114,21 +115,25 @@ export const aboutProcess = [
   {
     step: 1,
     title: "Discovery",
-    description: "Understand business goals.",
+    description:
+      "We start by understanding your business goals, audience, competitors, and current digital presence. Together we define the right platform, project scope, success metrics, and a clear timeline — so everyone knows what “done” looks like before design begins.",
   },
   {
     step: 2,
     title: "Design",
-    description: "Create modern UI/UX.",
+    description:
+      "Our team maps user journeys and crafts modern UI/UX that balances brand personality with conversion. You review wireframes and high-fidelity designs, give feedback, and we refine until the experience feels clear, premium, and ready to build.",
   },
   {
     step: 3,
     title: "Development",
-    description: "Build scalable solutions.",
+    description:
+      "We build on the stack that fits your project — WordPress, Next.js, React, Angular, PHP, Shopify, Wix, Squarespace, or TinaCMS. Clean code, responsive layouts, performance, SEO foundations, and staging reviews keep quality high before anything goes live.",
   },
   {
     step: 4,
     title: "Launch & Support",
-    description: "Deploy, optimize and provide long-term support.",
+    description:
+      "After QA and your final approval, we deploy carefully, monitor the launch, and hand over documentation. Then we stay available for post-launch support, improvements, and retainers so your website keeps performing as the business grows.",
   },
 ] as const;

@@ -8,11 +8,9 @@ import {
   Bot,
   CalendarRange,
   FileText,
-  History,
   LayoutDashboard,
   Users,
   LogOut,
-  MessageSquare,
   PenLine,
   PlusCircle,
   Search,
@@ -20,7 +18,6 @@ import {
   Share2,
   Sparkles,
   ClipboardCheck,
-  MapPin,
 } from "lucide-react";
 
 const navItems = [
@@ -34,18 +31,11 @@ const navItems = [
   { href: "/admin/blogs", label: "Blogs", icon: FileText },
   {
     href: "/admin/business-opportunities",
-    label: "Lead generation",
+    label: "Business opportunities",
     icon: Users,
   },
   { href: "/admin/website-audits", label: "Website audits", icon: ClipboardCheck },
-  {
-    href: "/admin/lead-generation",
-    label: "Shopify store leads",
-    icon: MapPin,
-  },
   { href: "/admin/social/accounts", label: "Social accounts", icon: Share2 },
-  { href: "/admin/social/history", label: "Social history", icon: History },
-  { href: "/admin/comments", label: "Comments", icon: MessageSquare },
   { href: "/admin/settings", label: "Settings", icon: Settings },
   { href: "/admin/blogs/new", label: "New Blog", icon: PlusCircle },
 ];

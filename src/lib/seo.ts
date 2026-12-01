@@ -26,9 +26,9 @@ export const siteConfig = {
     longitude: 75.8097,
   },
   defaultTitle:
-    "Shopify Web Design & Development Agency in Indore | Techlyser",
+    "Web Design & Development Agency in Indore | Techlyser",
   defaultDescription:
-    "Techlyser Web Solutions is an Indore-based Shopify web design and development agency helping DTC and e-commerce brands build fast, responsive and conversion-focused online stores.",
+    "Techlyser Web Solutions is an Indore-based web design and development agency — WordPress, Next.js, React, Angular, PHP, Shopify, Wix, Squarespace, and TinaCMS — building fast, conversion-focused websites and apps.",
   defaultOgImage: "/images/tech-hero.png",
 } as const;
 
@@ -195,19 +195,23 @@ export function organizationJsonLd(sameAs: string[] = []) {
       { "@type": "City", name: "Indore" },
     ],
     knowsAbout: [
-      "Shopify development",
-      "Shopify Plus",
-      "Headless commerce",
-      "Next.js",
+      "Web design and development",
       "WordPress",
-      "WooCommerce",
+      "Next.js",
+      "React",
+      "Angular",
+      "PHP",
+      "Shopify development",
+      "Wix",
+      "Squarespace",
+      "TinaCMS",
+      "Headless commerce",
       "Ecommerce SEO",
-      "AI automation",
       "Web performance",
       "Core Web Vitals",
     ],
     slogan:
-      "Build Shopify stores that perform, convert, and scale.",
+      "Web design & development for growth brands — on the platforms that fit your business.",
   };
 }
 
@@ -306,7 +310,7 @@ export function professionalServiceJsonLd(input: {
       "@type": "Place",
       name: input.areaName,
     },
-    serviceType: input.serviceType || "Shopify development",
+    serviceType: input.serviceType || "Web design and development",
     telephone: siteConfig.phone,
     email: siteConfig.email,
   };
@@ -437,9 +441,9 @@ export function serviceCatalogJsonLd(
     "@type": "CollectionPage",
     "@id": absoluteUrl("/services"),
     url: absoluteUrl("/services"),
-    name: "Web & Shopify Services",
+    name: "Web Design & Development Services",
     description:
-      "Shopify development, Next.js, WordPress, UI/UX, performance, and SEO services from Techlyser Web Solutions in Indore.",
+      "WordPress, Next.js, React, Angular, PHP, Shopify, UI/UX, performance, and SEO services from Techlyser Web Solutions in Indore.",
     isPartOf: { "@id": `${siteConfig.url}/#website` },
     about: { "@id": `${siteConfig.url}/#organization` },
     mainEntity: {

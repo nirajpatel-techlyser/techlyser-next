@@ -31,24 +31,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/contact", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/portfolio", priority: 0.85, changeFrequency: "weekly" as const },
     { path: "/services", priority: 0.9, changeFrequency: "weekly" as const },
-    {
-      path: "/free-shopify-audit",
-      priority: 0.9,
-      changeFrequency: "weekly" as const,
-    },
+    { path: "/platforms", priority: 0.85, changeFrequency: "monthly" as const },
     {
       path: "/website-growth-audit",
       priority: 0.9,
       changeFrequency: "weekly" as const,
     },
     {
+      path: "/free-shopify-audit",
+      priority: 0.75,
+      changeFrequency: "monthly" as const,
+    },
+    {
       path: "/resources",
-      priority: 0.9,
+      priority: 0.85,
       changeFrequency: "weekly" as const,
     },
     {
       path: shopifyIndiaHub.path,
-      priority: 0.95,
+      priority: 0.8,
       changeFrequency: "weekly" as const,
     },
   ].map((item) => ({
@@ -63,7 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/services/${slug}`,
       lastModified: now,
       changeFrequency: "weekly" as const,
-      priority: slug === "shopify" ? 0.92 : 0.78,
+      priority: slug === "shopify" ? 0.8 : 0.85,
     }),
   );
 
@@ -72,7 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/shopify-developers/${city}`,
       lastModified: now,
       changeFrequency: "weekly" as const,
-      priority: 0.86,
+      priority: 0.7,
     }));
 
   // Always return static + service + city URLs even if the DB is down.

@@ -669,7 +669,7 @@ export default function VideoReviews() {
                   <span className="text-primary">real results</span>
                 </span>
               }
-              description="Hear directly from founders and teams we’ve helped on Shopify — short video reviews from stores we’ve designed, built, and scaled."
+              description="Hear directly from founders and teams we’ve helped — short video reviews from websites and digital experiences we’ve designed, built, and scaled."
               align="left"
             />
           </div>

@@ -6,6 +6,7 @@ import {
   Shield,
   Code2,
   Headset,
+  Layers,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -30,60 +31,66 @@ export const faqSectionMeta = {
 export const faqItems: FaqItem[] = [
   {
     id: 1,
-    icon: Clock,
-    category: "shopify",
-    question: "How long does a Shopify project take from start to finish?",
+    icon: Layers,
+    category: "agency",
+    question: "What platforms and tech stacks do you work with?",
     answer:
-      "Most custom Shopify builds take 3–4 weeks from design approval to launch. Simpler projects like landing pages can go live in 8–10 days. Larger builds — multi-currency stores, custom apps, complex migrations — typically run 4–6 weeks. We give you a specific timeline after the scoping call so there are no surprises.",
+      "We're a full-stack web agency. We regularly build and maintain projects on WordPress, Next.js, React, Angular, PHP, Shopify, Wix, Squarespace, and TinaCMS. We'll recommend the stack that fits your goals, timeline, and budget — not force one platform.",
   },
   {
     id: 2,
-    icon: CreditCard,
-    category: "shopify",
-    question: "What does a custom Shopify store cost?",
+    icon: Clock,
+    category: "agency",
+    question: "How long does a typical web project take?",
     answer:
-      "Pricing depends on scope — a landing page starts from ₹15,000, a full custom Shopify theme from ₹50,000, and complex builds with custom apps or integrations from ₹1,00,000+. We always share a fixed-price quote after the scoping call, so you know the exact cost before we start — no hidden charges.",
+      "Most marketing sites and custom builds take 2–6 weeks depending on scope. Simpler landing pages can go live in about 1–2 weeks. Larger ecommerce builds, migrations, or complex apps typically run 4–8 weeks. You get a specific timeline after the scoping call.",
   },
   {
     id: 3,
-    icon: Rocket,
-    category: "shopify",
-    question: "Do you work with new brands launching their first store?",
+    icon: CreditCard,
+    category: "agency",
+    question: "How does pricing work?",
     answer:
-      "Absolutely. About 40% of our clients are launching for the first time. We guide you through everything — platform setup, domain, payment gateways, product uploads, and going live. You don't need any technical knowledge. We handle the entire build and hand you a store that's ready to sell on day one.",
+      "We quote fixed scope after a discovery call. Landing pages and smaller sites start lower; full custom themes, WordPress builds, Next.js apps, and complex ecommerce work scale with features and integrations. You always know the exact cost before we start — no hidden charges.",
   },
   {
     id: 4,
-    icon: ArrowLeftRight,
-    category: "shopify",
-    question:
-      "Can you migrate my existing store from WooCommerce or another platform?",
+    icon: Rocket,
+    category: "agency",
+    question: "Do you work with new brands launching for the first time?",
     answer:
-      "Yes — we've done migrations from WooCommerce, Magento, Wix, Squarespace, and custom-built sites. We migrate your products, customer data, order history, and URLs with zero downtime and zero SEO loss. Your store stays live throughout the process and we run rigorous QA before switching over.",
+      "Yes — many of our clients are launching their first website. We guide platform choice, design, content structure, payments (when ecommerce), and go-live. You don't need deep technical knowledge; we handle the build and hand you something ready to grow.",
   },
   {
     id: 5,
-    icon: Shield,
-    category: "shopify",
-    question: "Will you work on my live store without breaking it?",
+    icon: ArrowLeftRight,
+    category: "agency",
+    question: "Can you migrate my site from another platform?",
     answer:
-      "We always develop on a duplicate theme or a staging environment — never directly on your live store. Your customers keep shopping without interruption. Only once everything is tested, approved, and QA'd do we push live — usually in a single off-peak publish that takes under 5 minutes.",
+      "Yes. We've migrated from WordPress, WooCommerce, Magento, Wix, Squarespace, Shopify, and custom-built sites. We move content, products, URLs, and critical data carefully, plan redirects for SEO, and run QA before cutover so downtime stays minimal.",
   },
   {
     id: 6,
-    icon: Code2,
-    category: "shopify",
-    question:
-      "Do you build custom Shopify apps if I need features that don't exist?",
+    icon: Shield,
+    category: "agency",
+    question: "Will you work on my live site without breaking it?",
     answer:
-      "Yes. We build private Shopify apps for features the App Store doesn't offer — custom loyalty programs, subscription logic, wholesale pricing rules, multi-warehouse routing, custom checkout flows, and more. These are built using Shopify's official APIs and are fully maintained by our team.",
+      "We develop on staging, drafts, or duplicate environments — not by hacking away on production. Your visitors keep using the live site. We only publish after testing and your approval, usually in a short, planned deploy window.",
   },
   {
     id: 7,
-    icon: Headset,
-    category: "shopify",
-    question: "What support do I get after the store goes live?",
+    icon: Code2,
+    category: "agency",
+    question: "Which technologies should I choose for my project?",
     answer:
-      "Every project includes 30 days of free post-launch support — bug fixes, small tweaks, and questions. After that, we offer monthly maintenance retainers for ongoing updates, performance monitoring, and new feature development. Most clients stay on retainer — we become their long-term Shopify team.",
+      "It depends on your goals. WordPress and TinaCMS suit content-led sites; Next.js and React fit custom apps and high-performance marketing sites; Angular and PHP power complex web apps; Shopify, Wix, and Squarespace work well for ecommerce and faster launches. We recommend the stack that fits — not a one-size platform.",
+  },
+  {
+    id: 8,
+    icon: Headset,
+    category: "agency",
+    question: "What support do I get after launch?",
+    answer:
+      "Every project includes a window of free post-launch support for bugs, small tweaks, and questions. After that we offer monthly retainers for updates, performance monitoring, and new features — so you have a long-term web team when you need one.",
   },
 ];

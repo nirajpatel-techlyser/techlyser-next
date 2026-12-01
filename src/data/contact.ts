@@ -6,7 +6,7 @@ export const contactHero = {
   titleHighlight: "Something Great",
 
   description:
-    "Tell us about your business, your goals, or your next project. Whether it's Shopify, Next.js, WordPress, or UI/UX design, we're ready to help bring your ideas to life.",
+    "Tell us about your business, your goals, or your next project. Whether it's WordPress, Next.js, React, Angular, PHP, Shopify, Wix, Squarespace, TinaCMS, or UI/UX — we're ready to help.",
 
   stats: ["24hr Response", "Free Consultation", "Worldwide Clients"],
 };
@@ -24,9 +24,11 @@ export const contactInfo = {
 };
 
 export const services = [
-  "Shopify Development",
-  "Next.js Development",
   "WordPress Development",
+  "Next.js / React",
+  "Angular / PHP",
+  "Shopify Development",
+  "Wix / Squarespace / TinaCMS",
   "UI / UX Design",
   "Performance Optimization",
   "Technical SEO",

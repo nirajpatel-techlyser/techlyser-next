@@ -8,9 +8,9 @@ import { services } from "@/data/services";
 import { buildPageMetadata, serviceCatalogJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Web & Shopify Services",
+  title: "Web Design & Development Services | Techlyser",
   description:
-    "Explore Techlyser services — Shopify development, Next.js apps, WordPress, UI/UX design, performance optimization, and SEO from an Indore-based agency.",
+    "Explore Techlyser services — WordPress, Next.js, React, Shopify, UI/UX, performance, and SEO from an Indore-based web design and development agency.",
   path: "/services",
 });
 
