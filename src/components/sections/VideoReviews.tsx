@@ -660,19 +660,17 @@ export default function VideoReviews() {
         className="section-bg-grey video-reviews is-pending"
       >
         <Container>
-          <div className="max-w-3xl">
-            <SectionHeading
-              caption="CLIENT STORIES"
-              title={
-                <span id={`video-reviews-heading-${sectionId}`}>
-                  Real brands,{" "}
-                  <span className="text-primary">real results</span>
-                </span>
-              }
-              description="Hear directly from founders and teams we’ve helped — short video reviews from websites and digital experiences we’ve designed, built, and scaled."
-              align="left"
-            />
-          </div>
+          <SectionHeading
+            caption="CLIENT STORIES"
+            title={
+              <span id={`video-reviews-heading-${sectionId}`}>
+                Real brands,{" "}
+                <span className="text-primary">real results</span>
+              </span>
+            }
+            description="Hear directly from founders and teams we’ve helped — short video reviews from websites and digital experiences we’ve designed, built, and scaled."
+            align="center"
+          />
 
           <div
             className="video-reviews__mosaic"

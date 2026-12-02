@@ -14,7 +14,8 @@ const homepageOrder = [
 
 export default function Services() {
   const orderedServices = [...services].sort(
-    (a, b) => homepageOrder.indexOf(a.slug as (typeof homepageOrder)[number]) -
+    (a, b) =>
+      homepageOrder.indexOf(a.slug as (typeof homepageOrder)[number]) -
       homepageOrder.indexOf(b.slug as (typeof homepageOrder)[number]),
   );
 
@@ -23,7 +24,13 @@ export default function Services() {
       <Container className="defaultClass">
         <SectionHeading
           caption="OUR SERVICES"
-          title="Solutions That Help Your Business Grow"
+          title={
+            <>
+              Solutions That Help Your{" "}
+              <span className="text-primary">Business Grow</span>
+            </>
+          }
+          nowrap
           description="We design and develop high-performance websites and apps across WordPress, Next.js, React, Shopify, Angular, PHP, Wix, Squarespace, and TinaCMS — built to help businesses grow online."
         />
 

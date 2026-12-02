@@ -33,7 +33,7 @@ export default function ContactPage() {
         <ContactForm />
 
         <WhyChoose />
-        <FAQ variant="dark" />
+        <FAQ />
         <CTA />
       </div>
     </>

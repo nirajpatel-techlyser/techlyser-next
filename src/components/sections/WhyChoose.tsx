@@ -10,7 +10,13 @@ export default function WhyChoose() {
       <Container>
         <SectionHeading
           caption="WHY CHOOSE TECHLYSER"
-          title="More Than Just a Development Agency"
+          title={
+            <>
+              More Than Just a{" "}
+              <span className="text-primary">Development Agency</span>
+            </>
+          }
+          nowrap
           description="We build digital products that are fast, scalable, easy to maintain, and focused on helping your business grow."
         />
 

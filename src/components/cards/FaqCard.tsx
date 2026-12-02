@@ -64,7 +64,7 @@ export default function FaqCard({
           {isOpen && (
             <p
               className={`mt-2 text-xs leading-5 sm:mt-3 sm:text-base sm:leading-7 ${
-                isDark ? "text-slate-400" : "text-slate-600"
+                isDark ? "text-slate-300" : "text-slate-600"
               }`}
             >
               {item.answer}

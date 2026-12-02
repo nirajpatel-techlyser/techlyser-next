@@ -30,23 +30,13 @@ export default function Portfolio({
   return (
     <Section id="portolio" className="section-bg-grey portfolioClass">
       <Container className="portfolioClass">
-        <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
-          <div className="max-w-3xl">
-            <SectionHeading
-              caption="PORTFOLIO"
-              as={headingAs}
-              title="Featured work"
-              description="We help businesses grow with high-performance websites, custom web apps, and conversion-focused digital experiences across WordPress, Next.js, React, Shopify, and more. Explore projects we've delivered for brands across industries."
-              align="left"
-            />
-          </div>
-
-          {!showFilters ? (
-            <Button href="/portfolio" variant="outline">
-              Views All Projects
-            </Button>
-          ) : null}
-        </div>
+        <SectionHeading
+          caption="PORTFOLIO"
+          as={headingAs}
+          title="Featured work"
+          description="We help businesses grow with high-performance websites, custom web apps, and conversion-focused digital experiences across WordPress, Next.js, React, Shopify, and more. Explore projects we've delivered for brands across industries."
+          align="center"
+        />
 
         {showFilters ? (
           <div className="mt-10">
