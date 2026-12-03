@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Geist_Mono, Nunito, Roboto } from "next/font/google";
 import AnalyticsTracker from "@/components/shared/AnalyticsTracker";
-import MetaPixel from "@/components/shared/MetaPixel";
+import {
+  MetaPixelNoScript,
+  MetaPixelScript,
+} from "@/components/shared/MetaPixel";
 import FloatingContactButtons from "@/components/layout/FloatingContactButtons";
 import SiteFooter from "@/components/layout/SiteFooter";
 import JsonLd from "@/components/seo/JsonLd";
@@ -141,6 +144,7 @@ export default async function RootLayout({
       data-theme={theme}
       className={`${nunito.variable} ${roboto.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>{!isAdminRoute ? <MetaPixelScript /> : null}</head>
       <body
         className={`min-h-full flex flex-col font-sans ${
           isAdminRoute
@@ -148,11 +152,11 @@ export default async function RootLayout({
             : "bg-background text-foreground"
         }`}
       >
+        {!isAdminRoute ? <MetaPixelNoScript /> : null}
         {process.env.NEXT_PUBLIC_ENABLE_DB_ANALYTICS === "true" ||
         process.env.NEXT_PUBLIC_ENABLE_DB_ANALYTICS === "1" ? (
           <AnalyticsTracker />
         ) : null}
-        {!isAdminRoute ? <MetaPixel /> : null}
         {!isAdminRoute ? (
           <JsonLd
             data={[
