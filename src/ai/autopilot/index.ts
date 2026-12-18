@@ -1,8 +1,8 @@
 /**
  * Daily Autopilot — Growth Engine decision pipeline → write → SEO/GEO → quality → DRAFT
  *
- * Default: one blog DRAFT per day (never auto-publish unless AI_AUTOPILOT_PUBLISH=true
- * and quality check passes).
+ * One website post per day. Publishes on the site when AI_AUTOPILOT_PUBLISH=true
+ * and the quality check passes. Social posts stay manual.
  */
 
 export * from "./types";
