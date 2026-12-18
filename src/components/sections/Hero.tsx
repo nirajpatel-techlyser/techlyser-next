@@ -72,18 +72,18 @@ export default function Hero() {
       />
 
       <Container className="defaultClass relative z-10">
-        <div className="relative z-10 mx-auto grid max-w-360 items-center gap-3 px-4 py-1 sm:gap-8 sm:px-6 sm:py-6 lg:grid-cols-2 lg:gap-10 lg:px-8 lg:py-8">
+        <div className="relative z-10 mx-auto grid min-w-0 max-w-360 items-center gap-4 py-1 sm:gap-8 sm:py-6 lg:grid-cols-2 lg:gap-10 lg:py-8">
           {/* Mobile: social proof + tags sit above the hero image */}
-          <div className="relative z-10 order-1 max-w-2xl lg:hidden">
+          <div className="relative z-10 order-1 min-w-0 max-w-2xl lg:hidden">
             <HeroSocialProof />
           </div>
 
-          <div className="relative z-10 order-2 w-full self-start sm:pb-8 lg:order-2 lg:pb-6">
+          <div className="relative z-10 order-2 w-full min-w-0 self-start sm:pb-8 lg:order-2 lg:pb-6">
             <div className="relative">
               <HeroVisual />
 
               {/* Testimonial card — desktop/tablet only */}
-              <div className="absolute bottom-3 left-4 right-4 z-40 hidden sm:block">
+              <div className="absolute bottom-3 left-4 right-4 z-40 hidden lg:block">
                 <div className="keep-light bg-solid-white flex w-full items-start gap-4 rounded-[5px] border border-black/10 p-3.5 pr-6 shadow-[0_12px_40px_rgba(0,0,0,0.28)]">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-medium text-white">
                     LV
@@ -111,7 +111,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="relative z-10 order-3 max-w-2xl pt-0 lg:order-1">
+          <div className="relative z-10 order-3 min-w-0 max-w-2xl pt-0 lg:order-1">
             <div className="hidden lg:block">
               <HeroSocialProof />
             </div>
@@ -120,14 +120,15 @@ export default function Hero() {
               Digital Experiences Built to{" "}
               <span className="inline-grid align-baseline">
                 <span className="invisible col-start-1 row-start-1" aria-hidden>
-                  Convert
+                  Convert.
                 </span>
-                <HeroRotatingWord className="col-start-1 row-start-1" />
+                <span className="col-start-1 row-start-1">
+                  <HeroRotatingWord />.
+                </span>
               </span>
-              .
             </h1>
 
-            <p className="mt-2 hidden max-w-xl text-sm font-normal leading-6 text-hero-fg-muted sm:mt-4 sm:block sm:text-base sm:leading-7">
+            <p className="mt-3 max-w-xl text-sm font-normal leading-6 text-hero-fg-muted sm:mt-4 sm:text-base sm:leading-7">
               We design, develop, and optimize high-performance websites and
               digital experiences that help businesses grow, deliver better user
               experiences, and stay ahead in a rapidly evolving digital
@@ -137,13 +138,13 @@ export default function Hero() {
             <div className="mt-3 flex flex-col gap-2 sm:mt-6 sm:flex-row sm:gap-3">
               <Link
                 href="/contact"
-                className="btn-brand rounded-[5px] px-5 py-2.5 text-center text-sm shadow-[0_12px_28px_-12px_rgba(255,0,0,0.55)] transition sm:px-7 sm:py-3.5"
+                className="btn-brand w-full rounded-[5px] px-5 py-2.5 text-center text-sm shadow-[0_12px_28px_-12px_rgba(255,0,0,0.55)] transition sm:w-auto sm:px-7 sm:py-3.5"
               >
                 Book a Free Consultation
               </Link>
               <Link
                 href="/portfolio"
-                className="bg-solid-white rounded-[5px] px-5 py-2.5 text-center text-sm font-medium text-[#0a0a0a] transition hover:bg-slate-100 sm:px-7 sm:py-3.5"
+                className="bg-solid-white w-full rounded-[5px] px-5 py-2.5 text-center text-sm font-medium text-[#0a0a0a] transition hover:bg-slate-100 sm:w-auto sm:px-7 sm:py-3.5"
               >
                 View Our Work
               </Link>

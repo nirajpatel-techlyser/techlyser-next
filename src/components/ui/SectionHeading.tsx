@@ -10,8 +10,6 @@ interface SectionHeadingProps {
   captionClassName?: string;
   titleClassName?: string;
   descriptionClassName?: string;
-  /** Keep the heading on a single line (other than very small screens). */
-  nowrap?: boolean;
   /** Semantic heading level — visual styles stay identical. Default h2. */
   as?: "h1" | "h2" | "h3";
 }
@@ -25,16 +23,11 @@ export default function SectionHeading({
   captionClassName = "text-primary",
   titleClassName = "",
   descriptionClassName = "",
-  nowrap = false,
   as = "h2",
 }: SectionHeadingProps) {
   const HeadingTag = as;
   const headingClassName =
-    `mt-3 font-heading font-semibold tracking-tight text-heading sm:mt-5 ${
-      nowrap
-        ? "whitespace-nowrap text-xl sm:text-3xl lg:text-4xl xl:text-5xl"
-        : "text-2xl sm:text-4xl lg:text-5xl"
-    } ${titleClassName}`.trim();
+    `mt-3 text-balance font-heading text-2xl font-semibold tracking-tight text-heading sm:mt-5 sm:text-4xl lg:text-5xl ${titleClassName}`.trim();
 
   return (
     <div
@@ -46,7 +39,7 @@ export default function SectionHeading({
 
       {caption && (
         <p
-          className={`text-[11px] font-medium uppercase tracking-[0.28em] sm:text-sm sm:tracking-[0.3em] ${captionClassName}`}
+          className={`text-balance text-[11px] font-medium uppercase tracking-[0.16em] sm:text-sm sm:tracking-[0.22em] ${captionClassName}`}
         >
           {caption}
         </p>

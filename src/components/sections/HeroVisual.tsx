@@ -240,7 +240,7 @@ function BrowserChrome({ compact = false }: { compact?: boolean }) {
 /** Wide / horizontal mockup for phones */
 function HeroVisualMobile() {
   return (
-    <div className="relative mx-auto w-full lg:hidden">
+    <div className="relative mx-auto w-full min-w-0 overflow-x-clip lg:hidden">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15 blur-3xl"

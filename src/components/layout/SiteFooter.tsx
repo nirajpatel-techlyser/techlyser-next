@@ -49,7 +49,7 @@ export default async function SiteFooter() {
 
   return (
     <footer className="border-t border-white/10 bg-black text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pb-28 pt-14 sm:px-6 md:py-14 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link

@@ -260,7 +260,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   </Link>
                 ) : null}
               </div>
-              <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900">
+              <h1 className="mt-3 text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
                 {post.title}
               </h1>
               <p className="mt-3 text-slate-600">

@@ -30,7 +30,6 @@ export default function Services() {
               <span className="text-primary">Business Grow</span>
             </>
           }
-          nowrap
           description="We design and develop high-performance websites and apps across WordPress, Next.js, React, Shopify, Angular, PHP, Wix, Squarespace, and TinaCMS — built to help businesses grow online."
         />
 

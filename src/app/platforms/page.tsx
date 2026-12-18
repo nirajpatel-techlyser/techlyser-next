@@ -32,7 +32,7 @@ export default function PlatformsPage() {
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
               Platforms
             </p>
-            <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
+            <h1 className="mt-4 max-w-3xl text-balance font-heading text-3xl font-semibold tracking-tight sm:text-5xl">
               Built on the stack that fits your goals
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-hero-fg-muted">

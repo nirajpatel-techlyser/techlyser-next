@@ -19,7 +19,7 @@ export default function ServicesPageHero() {
           <Badge className="border border-white/10 bg-white/8 text-primary">
             Our Services
           </Badge>
-          <h1 className="mt-6 font-heading text-4xl font-semibold tracking-tight text-hero-fg sm:text-5xl lg:text-[3.25rem]">
+          <h1 className="mt-6 text-balance font-heading text-3xl font-semibold tracking-tight text-hero-fg sm:text-5xl lg:text-[3.25rem]">
             Web design & development that{" "}
             <span className="text-primary">grows your business</span>
           </h1>
@@ -31,13 +31,13 @@ export default function ServicesPageHero() {
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/contact"
-              className="btn-brand rounded-[5px] px-7 py-3.5 shadow-[0_12px_28px_-12px_rgba(255,0,0,0.55)]"
+              className="btn-brand w-full rounded-[5px] px-7 py-3.5 text-center shadow-[0_12px_28px_-12px_rgba(255,0,0,0.55)] sm:w-auto"
             >
               Start a Project
             </Link>
             <Link
               href="/platforms"
-              className="bg-solid-white rounded-[5px] px-7 py-3.5 font-medium text-[#0a0a0a] transition hover:bg-slate-100"
+              className="bg-solid-white w-full rounded-[5px] px-7 py-3.5 text-center font-medium text-[#0a0a0a] transition hover:bg-slate-100 sm:w-auto"
             >
               View Platforms
             </Link>

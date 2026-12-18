@@ -32,10 +32,10 @@ export default function AboutHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-primary">
+            <p className="text-balance text-xs font-semibold uppercase tracking-[0.16em] text-primary sm:text-sm sm:tracking-[0.22em]">
               About Techlyser Web Solutions
             </p>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-5 text-balance text-3xl font-bold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem]">
               {aboutHero.title}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
@@ -45,14 +45,14 @@ export default function AboutHero() {
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link
                 href={aboutHero.primaryCta.href}
-                className="btn-brand inline-flex items-center justify-center gap-2 rounded-[5px] px-7 py-4 text-sm font-medium shadow-[0_18px_40px_-18px_rgba(255,0,0,0.55)] transition hover:-translate-y-0.5"
+                className="btn-brand inline-flex w-full items-center justify-center gap-2 rounded-[5px] px-7 py-4 text-sm font-medium shadow-[0_18px_40px_-18px_rgba(255,0,0,0.55)] transition hover:-translate-y-0.5 sm:w-auto"
               >
                 {aboutHero.primaryCta.label}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
               <Link
                 href={aboutHero.secondaryCta.href}
-                className="inline-flex items-center justify-center rounded-[5px] border border-slate-200 bg-solid-white px-7 py-4 text-sm font-medium text-[#0a0a0a] shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50"
+                className="inline-flex w-full items-center justify-center rounded-[5px] border border-slate-200 bg-solid-white px-7 py-4 text-sm font-medium text-[#0a0a0a] shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 sm:w-auto"
               >
                 {aboutHero.secondaryCta.label}
               </Link>

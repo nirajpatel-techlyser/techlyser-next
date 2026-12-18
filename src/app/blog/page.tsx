@@ -117,7 +117,7 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexProps) {
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
               Blog
             </p>
-            <h1 className="mt-4 text-4xl font-bold tracking-tight text-slate-900 lg:text-5xl">
+            <h1 className="mt-4 text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
               Web design, development & growth insights
             </h1>
             <p className="mt-4 max-w-2xl text-slate-600">

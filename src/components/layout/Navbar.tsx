@@ -42,7 +42,7 @@ export default function Navbar() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-10 md:flex">
+        <nav className="hidden min-w-0 items-center gap-4 xl:flex xl:gap-6 2xl:gap-8">
           {navigation.map((item) => {
             const isActive =
               canHighlight && isNavActive(pathname, item.href);
@@ -51,7 +51,7 @@ export default function Navbar() {
               <Link
                 key={item.id}
                 href={item.href}
-                className={`relative text-sm font-medium transition hover:text-primary ${
+                className={`relative whitespace-nowrap text-sm font-medium transition hover:text-primary ${
                   isActive ? "text-primary" : "text-[var(--nav-link)]"
                 }`}
               >
@@ -63,7 +63,7 @@ export default function Navbar() {
 
         <Link
           href="/contact"
-          className="btn-brand hidden items-center gap-2 rounded-[5px] px-6 py-3 font-medium transition duration-300 md:flex"
+          className="btn-brand hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-[5px] px-4 py-2.5 text-sm font-medium transition duration-300 xl:flex xl:px-6 xl:py-3"
         >
           Start Project
           <ArrowRight size={18} />
@@ -71,7 +71,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="text-heading md:hidden"
+          className="text-heading xl:hidden"
           aria-label={isOpen ? "Close menu" : "Open menu"}
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -79,7 +79,7 @@ export default function Navbar() {
       </Container>
 
       {isOpen && (
-        <div className="border-t border-header-border bg-surface-dark md:hidden">
+        <div className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-header-border bg-surface-dark xl:hidden">
           <nav className="flex flex-col px-6 py-4">
             {navigation.map((item) => {
               const isActive =
@@ -105,7 +105,7 @@ export default function Navbar() {
           <Link
             href="/contact"
             onClick={() => setIsOpen(false)}
-            className="btn-brand mx-6 mb-6 flex items-center justify-center gap-2 rounded-[5px] px-6 py-3 font-medium transition"
+            className="btn-brand mx-6 mb-24 flex items-center justify-center gap-2 rounded-[5px] px-6 py-3 font-medium transition"
           >
             Start Project
             <ArrowRight size={18} />

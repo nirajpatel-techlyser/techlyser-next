@@ -16,7 +16,6 @@ export default function WhyChoose() {
               <span className="text-primary">Development Agency</span>
             </>
           }
-          nowrap
           description="We build digital products that are fast, scalable, easy to maintain, and focused on helping your business grow."
         />
 

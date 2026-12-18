@@ -35,31 +35,31 @@ export default async function CTA() {
   return (
     <Section className="bg-background">
       <Container>
-        <div className="relative overflow-hidden rounded-[20px] border border-[var(--border)] bg-background px-8 py-16 text-center lg:px-24 lg:py-20">
+        <div className="relative overflow-hidden rounded-[20px] border border-[var(--border)] bg-background px-5 py-10 text-center sm:px-8 sm:py-16 lg:px-24 lg:py-20">
           <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-primary/10" />
           <div className="absolute -left-16 -bottom-16 h-48 w-48 rounded-full bg-primary/5" />
 
           <div className="relative z-10 mx-auto max-w-4xl">
-            <p className="text-sm font-medium uppercase tracking-[0.35em] text-primary">
+            <p className="text-balance text-xs font-medium uppercase tracking-[0.18em] text-primary sm:text-sm sm:tracking-[0.28em]">
               {cta.badge}
             </p>
 
-            <h2 className="mt-6 text-4xl font-semibold tracking-tight text-heading lg:text-6xl">
+            <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-heading sm:mt-6 sm:text-4xl lg:text-6xl">
               {cta.title}{" "}
               <span className="text-primary">{cta.titleHighlight}</span>
             </h2>
 
-            <p className="mx-auto mt-8 max-w-2xl text-lg font-normal leading-8 text-[var(--foreground-muted)]">
+            <p className="mx-auto mt-4 max-w-2xl text-base font-normal leading-7 text-[var(--foreground-muted)] sm:mt-8 sm:text-lg sm:leading-8">
               {cta.description}
             </p>
 
-            <div className="mt-12 flex flex-col justify-center gap-4 sm:flex-row">
-              <Button variant="primary" href={cta.primaryButton.href}>
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-12 sm:flex-row sm:items-center">
+              <Button variant="primary" href={cta.primaryButton.href} className="w-full sm:w-auto">
                 {cta.primaryButton.text}
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
 
-              <Button href={whatsappHref} variant="bg_secondBtn">
+              <Button href={whatsappHref} variant="bg_secondBtn" className="w-full sm:w-auto">
                 <FaWhatsapp className="mr-2 h-5 w-5" />
                 {cta.secondaryButton.text}
               </Button>

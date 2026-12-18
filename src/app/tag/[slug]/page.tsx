@@ -90,7 +90,7 @@ export default async function TagPage({ params }: PageProps) {
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
               Tag
             </p>
-            <h1 className="mt-3 text-4xl font-bold text-slate-900">
+            <h1 className="mt-3 text-balance text-3xl font-bold text-slate-900 sm:text-4xl">
               #{data.tag}
             </h1>
             <p className="mt-3 max-w-2xl text-slate-600">
