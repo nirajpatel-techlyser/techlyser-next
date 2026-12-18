@@ -12,9 +12,12 @@ function flag(name: string, defaultEnabled = false) {
   return defaultEnabled;
 }
 
-/** Visitor pageview / Blog.views writes. Default OFF to save CU-hours. */
+/**
+ * Visitor pageviews are always stored.
+ * A stale ENABLE_DB_ANALYTICS=false on Vercel must not hide visitor counts.
+ */
 export function isDbAnalyticsEnabled() {
-  return flag("ENABLE_DB_ANALYTICS", false);
+  return true;
 }
 
 /**

@@ -15,7 +15,11 @@ function hasFlag(name: string) {
 
 async function main() {
   const dryRun = hasFlag("dry-run");
-  const report = await runDailyAutopilot({ dryRun });
+  const report = await runDailyAutopilot({
+    dryRun,
+    refreshMarket: false,
+    writerTimeoutMs: 540_000,
+  });
 
   if (report.skipped) {
     console.log(`\nSkipped: ${report.skipReason || "unknown"}\n`);

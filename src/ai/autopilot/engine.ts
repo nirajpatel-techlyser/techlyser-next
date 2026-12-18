@@ -233,7 +233,7 @@ export async function runDailyAutopilot(
         length: topic.length,
         contentIdeaId: topic.contentIdeaId,
       }),
-      240_000,
+      options.writerTimeoutMs ?? 240_000,
       "AI writer",
     );
     report.blogId = draft.blogId;

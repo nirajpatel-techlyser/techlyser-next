@@ -1,3 +1,4 @@
+import { Agent } from "undici";
 import { jsonrepair } from "jsonrepair";
 import type { WriterLlmPayload } from "../types";
 import {
@@ -14,6 +15,23 @@ import {
   type GeminiWriterMetaPayload,
 } from "./gemini-schema";
 import { coerceArticleMarkdown } from "./coerce-body";
+
+/** Gemini can think for several minutes before the first response byte. */
+const geminiAgent = new Agent({
+  headersTimeout: 600_000,
+  bodyTimeout: 600_000,
+  connectTimeout: 30_000,
+});
+
+function geminiFetch(url: string, body: string) {
+  return fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
+    signal: AbortSignal.timeout(45_000),
+    dispatcher: geminiAgent,
+  } as RequestInit & { dispatcher: Agent });
+}
 
 type ChatMessage = {
   role: "system" | "user" | "assistant";
@@ -43,10 +61,10 @@ function isGemini3Model(model: string): boolean {
 }
 
 /** Used only after the configured Gemini model stays overloaded or retired. */
-const GEMINI_FALLBACK_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite"];
+const GEMINI_FALLBACK_MODELS = ["gemini-3.5-flash-lite"];
 
 function isGeminiOverload(error: Error) {
-  return /high demand|unavailable|no longer available|resource.?exhausted|try again later/i.test(
+  return /high demand|unavailable|no longer available|resource.?exhausted|try again later|timed out|timeout|aborted/i.test(
     error.message,
   );
 }
@@ -169,10 +187,9 @@ async function callGeminiPlain(input: {
     generationConfig.thinkingConfig = { thinkingBudget: 0 };
   }
 
-  const response = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
+  const response = await geminiFetch(
+    url,
+    JSON.stringify({
       systemInstruction: {
         parts: [{ text: input.systemPrompt }],
       },
@@ -184,7 +201,7 @@ async function callGeminiPlain(input: {
       ],
       generationConfig,
     }),
-  });
+  );
 
   const data = (await response.json()) as GeminiResponse;
   if (!response.ok) {
@@ -234,10 +251,9 @@ async function callGemini(input: {
   let lastError: Error | null = null;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    const response = await geminiFetch(
+      url,
+      JSON.stringify({
         systemInstruction: {
           parts: [{ text: input.systemPrompt }],
         },
@@ -249,7 +265,7 @@ async function callGemini(input: {
         ],
         generationConfig,
       }),
-    });
+    );
 
     const data = (await response.json()) as GeminiResponse;
     if (!response.ok) {

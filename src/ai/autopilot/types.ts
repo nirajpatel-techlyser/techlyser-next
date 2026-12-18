@@ -54,4 +54,6 @@ export type DailyAutopilotOptions = {
   /** Featured image via DALL-E (default false — upload manually in admin). */
   generateImage?: boolean;
   dryRun?: boolean;
+  /** Local runs can wait longer than the Vercel cron budget. Default 240s. */
+  writerTimeoutMs?: number;
 };

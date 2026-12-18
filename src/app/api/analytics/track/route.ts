@@ -5,7 +5,6 @@ import {
   getGeoFromHeaders,
   hashIp,
 } from "@/lib/analytics";
-import { isDbAnalyticsEnabled } from "@/lib/runtime-flags";
 
 function isBot(userAgent: string | null) {
   if (!userAgent) return false;
@@ -16,15 +15,6 @@ function isBot(userAgent: string | null) {
 
 export async function POST(request: Request) {
   try {
-    // Free-tier: skip all analytics DB writes unless explicitly enabled.
-    if (!isDbAnalyticsEnabled()) {
-      return NextResponse.json({
-        ok: true,
-        skipped: true,
-        reason: "analytics_disabled",
-      });
-    }
-
     const body = await request.json();
     const path =
       typeof body.path === "string" && body.path.startsWith("/")
@@ -84,27 +74,23 @@ export async function POST(request: Request) {
       blogId = rows[0]?.id ?? null;
     }
 
-    // Sample detailed PageView rows; Blog.views stays accurate above.
-    const samplePageView = Math.random() < 0.4;
-    if (samplePageView) {
-      await prisma.pageView.create({
-        data: {
-          path,
-          blogId,
-          country: geo.country,
-          city: geo.city,
-          region: geo.region,
-          referrer:
-            typeof body.referrer === "string"
-              ? body.referrer.slice(0, 500)
-              : headers.get("referer")?.slice(0, 500) || null,
-          userAgent: null,
-          ipHash: hashIp(ip),
-        },
-      });
-    }
+    await prisma.pageView.create({
+      data: {
+        path,
+        blogId,
+        country: geo.country,
+        city: geo.city,
+        region: geo.region,
+        referrer:
+          typeof body.referrer === "string"
+            ? body.referrer.slice(0, 500)
+            : headers.get("referer")?.slice(0, 500) || null,
+        userAgent: null,
+        ipHash: hashIp(ip),
+      },
+    });
 
-    return NextResponse.json({ ok: true, sampled: samplePageView });
+    return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("Analytics track failed:", error);
     return NextResponse.json({ ok: false }, { status: 500 });

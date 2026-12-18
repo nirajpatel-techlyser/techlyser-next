@@ -58,8 +58,8 @@ export default function ComputeSaverPanel({ flags }: { flags: Flags }) {
         Compute saver (Neon free CU)
       </h2>
       <p className="mt-1 max-w-3xl text-sm text-slate-600">
-        Auto jobs that used to wake the database on every visitor / cron are
-        off. Run things only when you click — that keeps CU-hours low.
+        Visitor pageviews are recorded. Site settings still come from code, so
+        every page does not load the settings row.
       </p>
 
       <div className="mt-4 flex flex-wrap gap-2">
@@ -128,9 +128,8 @@ export default function ComputeSaverPanel({ flags }: { flags: Flags }) {
         <p className="font-semibold text-slate-900">Turn features ON (Vercel env)</p>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>
-            <code>ENABLE_DB_ANALYTICS=true</code> and{" "}
-            <code>NEXT_PUBLIC_ENABLE_DB_ANALYTICS=true</code> — visitor
-            pageviews
+            Visitor pageviews are on. Counts show on the dashboard and{" "}
+            <code>/admin/analytics</code>
           </li>
           <li>
             <code>ENABLE_DB_SITE_SETTINGS=true</code> — theme/social from DB on

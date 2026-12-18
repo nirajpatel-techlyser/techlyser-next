@@ -153,10 +153,7 @@ export default async function RootLayout({
         }`}
       >
         {!isAdminRoute ? <MetaPixelNoScript /> : null}
-        {process.env.NEXT_PUBLIC_ENABLE_DB_ANALYTICS === "true" ||
-        process.env.NEXT_PUBLIC_ENABLE_DB_ANALYTICS === "1" ? (
-          <AnalyticsTracker />
-        ) : null}
+        <AnalyticsTracker />
         {!isAdminRoute ? (
           <JsonLd
             data={[
