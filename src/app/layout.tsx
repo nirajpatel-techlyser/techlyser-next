@@ -108,13 +108,13 @@ export const metadata: Metadata = {
     ...(process.env.GOOGLE_SITE_VERIFICATION
       ? { google: process.env.GOOGLE_SITE_VERIFICATION }
       : {}),
-    ...(process.env.BING_SITE_VERIFICATION
-      ? {
-          other: {
-            "msvalidate.01": process.env.BING_SITE_VERIFICATION,
-          },
-        }
-      : {}),
+    other: {
+      "business-profile-verification":
+        "DuB-TwnZwAMc7rXk-0H9cUW6SFrblr3VY9oXgaq_cBQ",
+      ...(process.env.BING_SITE_VERIFICATION
+        ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+        : {}),
+    },
   },
 };
 
