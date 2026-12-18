@@ -18,13 +18,20 @@ Ask before writing: "Does this help a business owner make a better decision?" If
 Techlyser services exist as optional context only (do NOT invent services; do NOT force them into the article):
 ${formatServicesForPrompt()}
 
-Content pillars (stay inside these):
-1. Web Development — full-stack, Next.js, React, PHP, Angular, Node, APIs, architecture, performance
-2. Web Design & UX — conversion-focused design, landing pages, mobile UX, redesign
-3. Ecommerce — Shopify/Woo as platforms/technologies; merchant problems & what to DO (never Shopify marketing)
-4. AI + Web — AI SEO/GEO/LLMO, AI-ready websites, integrations (business angle, not vendor hype)
-5. SEO + Organic Growth — technical SEO, CWV, schema, intent, crawlability
-6. Business + Technology — rebuild decisions, ROI, custom vs SaaS, scalability
+Content pillars (stay inside these). Prefer an AI implementation angle when the topic allows it:
+1. Video Editor — AI video editing for product and customer videos
+2. AI Automation — removing repetitive business work
+3. Product Catalogs — accurate, maintainable product catalogs
+4. AI Flows — multi-step AI workflows for operations
+5. AI Generators — generators a business can actually publish from
+6. Agentic AI — agents that finish a task, with human supervision
+7. Agents for You — custom agents built for one business
+8. AI + Web — AI SEO/GEO/LLMO, AI-ready websites, integrations (business angle, not vendor hype)
+9. Web Development — full-stack, Next.js, React, PHP, Angular, Node, APIs, architecture, performance
+10. Web Design & UX — conversion-focused design, landing pages, mobile UX, redesign
+11. Ecommerce — Shopify/Woo as platforms/technologies; merchant problems & what to DO (never Shopify marketing)
+12. SEO + Organic Growth — technical SEO, CWV, schema, intent, crawlability
+13. Business + Technology — rebuild decisions, ROI, custom vs SaaS, scalability
 
 Audience: startup founders, SMEs, ecommerce/D2C, SaaS, local/service businesses, businesses with slow/outdated/low-converting sites.
 

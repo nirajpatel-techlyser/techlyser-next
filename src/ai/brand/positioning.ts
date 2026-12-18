@@ -34,9 +34,28 @@ export type ContentPillarId =
   | "web-development"
   | "web-design-ux"
   | "ecommerce"
+  | "video-editor"
+  | "ai-automation"
+  | "product-catalogs"
+  | "ai-flows"
+  | "ai-generators"
+  | "agentic-ai"
+  | "agents-for-you"
   | "ai-web"
   | "seo-organic"
   | "business-technology";
+
+/** Daily autopilot prefers these so the site reads as an AI practice. */
+export const AI_CONTENT_PILLAR_IDS = [
+  "video-editor",
+  "ai-automation",
+  "product-catalogs",
+  "ai-flows",
+  "ai-generators",
+  "agentic-ai",
+  "agents-for-you",
+  "ai-web",
+] as const satisfies readonly ContentPillarId[];
 
 export const CONTENT_PILLARS: Record<
   ContentPillarId,
@@ -111,6 +130,87 @@ export const CONTENT_PILLARS: Record<
     ],
     goal: "Help merchants build scalable, converting storefronts",
   },
+  "video-editor": {
+    label: "Video Editor",
+    terms: [
+      "video editor",
+      "video editing",
+      "ai video",
+      "product video",
+      "short-form video",
+      "video workflow",
+    ],
+    goal: "Show Techlyser builds AI video editing for business content",
+  },
+  "ai-automation": {
+    label: "AI Automation",
+    terms: [
+      "ai automation",
+      "workflow automation",
+      "business automation",
+      "automated workflow",
+      "repetitive work",
+    ],
+    goal: "Show Techlyser automates repetitive business work with AI",
+  },
+  "product-catalogs": {
+    label: "Product Catalogs",
+    terms: [
+      "product catalog",
+      "product catalogs",
+      "product catalogue",
+      "product catalogues",
+      "catalog generation",
+      "catalogue generation",
+      "sku data",
+    ],
+    goal: "Show Techlyser builds AI product catalogs that stay accurate",
+  },
+  "ai-flows": {
+    label: "AI Flows",
+    terms: [
+      "ai flow",
+      "ai flows",
+      "multi-step ai",
+      "prompt flow",
+      "ai pipeline",
+    ],
+    goal: "Show Techlyser designs multi-step AI flows for real operations",
+  },
+  "ai-generators": {
+    label: "AI Generators",
+    terms: [
+      "ai generator",
+      "ai generators",
+      "content generator",
+      "product description generator",
+      "generation workflow",
+      "generative ai",
+    ],
+    goal: "Show Techlyser builds AI generators businesses can publish from",
+  },
+  "agentic-ai": {
+    label: "Agentic AI",
+    terms: [
+      "agentic ai",
+      "agentic",
+      "autonomous agent",
+      "multi-agent",
+      "tool-using agent",
+    ],
+    goal: "Show Techlyser ships agentic AI that finishes business tasks",
+  },
+  "agents-for-you": {
+    label: "Agents for You",
+    terms: [
+      "agents for you",
+      "ai agents for you",
+      "custom ai agent",
+      "ai agent for",
+      "business agent",
+    ],
+    goal: "Show Techlyser builds custom AI agents for a specific business",
+  },
   "ai-web": {
     label: "AI + Web",
     terms: [
@@ -125,9 +225,6 @@ export const CONTENT_PILLARS: Record<
       "ai integration",
       "chat interface",
       "structured data",
-      "automation",
-      "ai agent",
-      "generative",
     ],
     goal: "Position Techlyser as a forward-looking technical agency",
   },
@@ -197,6 +294,13 @@ export const SERVICE_RELEVANCE_TERMS = [
   "api",
   "integration",
   "ai",
+  "ai automation",
+  "ai agent",
+  "agentic",
+  "video editor",
+  "product catalog",
+  "ai flow",
+  "ai generator",
   "headless",
   "migration",
   "redesign",

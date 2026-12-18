@@ -1,6 +1,11 @@
 import type { AutopilotTopic } from "@/ai/autopilot/types";
-import { TARGET_AUDIENCE_PROFILE } from "@/ai/brand/positioning";
-import { detectContentPillars } from "@/ai/brand/positioning";
+import {
+  AI_CONTENT_PILLAR_IDS,
+  CONTENT_PILLARS,
+  TARGET_AUDIENCE_PROFILE,
+  detectContentPillars,
+} from "@/ai/brand/positioning";
+import { ensureNextAiTopicIdea } from "./ensure-ai-topic";
 import { prisma } from "@/lib/prisma";
 import { GROWTH_THRESHOLDS } from "./config";
 import { buildTopicPool } from "./pool";
@@ -22,8 +27,16 @@ function mapIntent(
   return "informational";
 }
 
+function isAiDecision(decision: GrowthDecision): boolean {
+  const pillars = detectContentPillars(decision.title, decision.keyword);
+  return pillars.some((id) =>
+    (AI_CONTENT_PILLAR_IDS as readonly string[]).includes(id),
+  );
+}
+
 function stackPriority(decision: GrowthDecision): number {
   const hay = `${decision.title} ${decision.keyword}`.toLowerCase();
+  if (isAiDecision(decision)) return 4;
   // Light preference only — keep Shopify from dominating every day.
   if (/shopify/.test(hay)) return 2;
   if (/wordpress|woocommerce|next\.?js|react|php|angular/.test(hay)) return 1;
@@ -34,7 +47,7 @@ const CONTENT_IDEA_FALLBACK_MIN = 58;
 
 function isOnBrandFallback(decision: GrowthDecision) {
   const hay = `${decision.title} ${decision.keyword}`.toLowerCase();
-  return /shopify|next\.?js|wordpress|woocommerce|react|php|angular|ecommerce|conversion|headless|lead|performance|automation/.test(
+  return /shopify|next\.?js|wordpress|woocommerce|react|php|angular|ecommerce|conversion|headless|lead|performance|automation|agentic|ai agent|video editor|product catalog|ai flow|ai generator/.test(
     hay,
   );
 }
@@ -89,11 +102,15 @@ function candidateToTopic(candidate: GrowthCandidate): AutopilotTopic {
     candidate.summary,
     candidate.keyword,
   );
-  const category =
-    candidate.category && candidate.category !== "Shopify Growth"
+  const aiPillar = pillars.find((id) =>
+    (AI_CONTENT_PILLAR_IDS as readonly string[]).includes(id),
+  );
+  const category = aiPillar
+    ? CONTENT_PILLARS[aiPillar].label
+    : candidate.category && candidate.category !== "Shopify Growth"
       ? candidate.category
       : pillars[0]
-        ? pillars[0].replace(/-/g, " ")
+        ? CONTENT_PILLARS[pillars[0]].label
         : "Web Development";
 
   return {
@@ -127,6 +144,9 @@ async function rankPool(
   const accepted = decisions
     .filter((d) => d.accepted)
     .sort((a, b) => {
+      const aAi = isAiDecision(a);
+      const bAi = isAiDecision(b);
+      if (aAi !== bAi) return aAi ? -1 : 1;
       const scoreDelta = b.techlyserGrowthScore - a.techlyserGrowthScore;
       if (Math.abs(scoreDelta) >= 3) return scoreDelta;
       const stackDelta = stackPriority(b) - stackPriority(a);
@@ -144,6 +164,7 @@ export async function selectGrowthTopic(): Promise<{
   topic: AutopilotTopic;
   result: GrowthSelectResult;
 } | null> {
+  await ensureNextAiTopicIdea();
   const pool = await buildTopicPool();
   if (pool.length === 0) return null;
 

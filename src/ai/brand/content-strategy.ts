@@ -12,15 +12,27 @@ export const TECHLYSER_STACK = [
   "React.js",
 ] as const;
 
-/** Soft editorial mix — not a rigid daily quota. */
+/**
+ * Soft editorial mix — not a rigid daily quota.
+ * AI fields are the majority so the site shows Techlyser builds with AI.
+ * The daily picker still prefers an eligible AI topic whenever one exists.
+ */
 export const CONTENT_MIX = {
-  shopifyEcommerce: 0.25,
-  wordpressVisibility: 0.15,
-  nextjsPerformance: 0.15,
-  reactExperience: 0.1,
-  phpAutomation: 0.1,
-  angularModernization: 0.05,
-  crossTechGrowth: 0.2,
+  aiWeb: 0.12,
+  aiAutomation: 0.14,
+  agenticAi: 0.12,
+  agentsForYou: 0.1,
+  aiFlows: 0.1,
+  aiGenerators: 0.1,
+  videoEditor: 0.08,
+  productCatalogs: 0.08,
+  shopifyEcommerce: 0.06,
+  wordpressVisibility: 0.03,
+  nextjsPerformance: 0.03,
+  reactExperience: 0.02,
+  phpAutomation: 0.01,
+  angularModernization: 0.01,
+  crossTechGrowth: 0,
 } as const;
 
 export const CONTENT_OBJECTIVES = [

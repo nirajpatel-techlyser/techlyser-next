@@ -1,4 +1,5 @@
 import {
+  AI_CONTENT_PILLAR_IDS,
   detectContentPillars,
   SERVICE_RELEVANCE_TERMS,
 } from "@/ai/brand/positioning";
@@ -123,6 +124,13 @@ const TECHNICAL_TERMS = [
   "core web vitals",
   "security",
   "crm",
+  "ai automation",
+  "ai agent",
+  "agentic",
+  "video editor",
+  "product catalog",
+  "ai flow",
+  "ai generator",
 ] as const;
 
 const LEAD_TERMS = [
@@ -142,6 +150,9 @@ const LEAD_TERMS = [
   "react",
   "angular",
   "ai integration",
+  "ai automation",
+  "ai agent",
+  "agentic",
 ] as const;
 
 const TRENDING_TERMS = [
@@ -278,6 +289,17 @@ export function computeTechlyserGrowthScore(
       leadPotential,
       Math.round(candidate.commercialIntentScore * 10),
     );
+  }
+
+  const aiFocused = pillars.some((id) =>
+    (AI_CONTENT_PILLAR_IDS as readonly string[]).includes(id),
+  );
+  if (aiFocused) {
+    serviceRelevance = Math.max(serviceRelevance, 20);
+    customerRelevance = Math.max(customerRelevance, 12);
+    seoOpportunity = Math.max(seoOpportunity, 10);
+    technicalExpertise = Math.max(technicalExpertise, 10);
+    leadPotential = Math.max(leadPotential, 10);
   }
 
   let timely = countHits(hay, TRENDING_TERMS) >= 1 ? 5 : 0;

@@ -138,8 +138,8 @@ export default function ComputeSaverPanel({ flags }: { flags: Flags }) {
           </li>
           <li>
             <code>ENABLE_CRON_AUTOPILOT=true</code> and{" "}
-            <code>AI_AUTOPILOT_PUBLISH=true</code> — daily website post.
-            LinkedIn, Facebook, and Instagram stay manual.
+            <code>AI_AUTOPILOT_PUBLISH=true</code> — one website post at 6:00
+            AM IST. LinkedIn, Facebook, and Instagram stay manual.
           </li>
         </ul>
         <p className="mt-2">
