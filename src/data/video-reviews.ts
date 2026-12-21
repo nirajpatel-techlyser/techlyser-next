@@ -30,11 +30,9 @@ export const videoReviews: VideoReview[] = [
     src: "/images/video-review/review-5.mp4",
     title: "Client video review 5",
   },
+  {
+    id: 6,
+    src: "/images/video-review/review-6.mp4",
+    title: "Client video review 6",
+  },
 ];
-
-/** Desktop theater: review-1 center, 2+3 left, 4+5 right */
-export const desktopVideoLayout = {
-  center: 0,
-  left: [1, 2],
-  right: [3, 4],
-} as const;

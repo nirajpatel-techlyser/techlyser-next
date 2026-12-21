@@ -15,9 +15,9 @@
 .video-reviews__fan-slot {
   position: relative;
   flex: 0 0 auto;
-  width: min(18vw, 168px);
-  height: min(32vw, 292px);
-  margin: 0 -10px;
+  width: min(15vw, 148px);
+  height: min(27vw, 258px);
+  margin: 0 -12px;
   transform-origin: center bottom;
 }
 
@@ -31,28 +31,33 @@
 
 .video-reviews__fan-slot--0 {
   z-index: 1;
-  transform: rotate(-14deg) translateY(28px) scale(0.86);
+  transform: rotate(-16deg) translateY(30px) scale(0.82);
 }
 
 .video-reviews__fan-slot--1 {
   z-index: 2;
-  transform: rotate(-7deg) translateY(12px) scale(0.94);
+  transform: rotate(-9deg) translateY(14px) scale(0.92);
 }
 
 .video-reviews__fan-slot--2 {
   z-index: 4;
-  width: min(22vw, 196px);
-  height: min(38vw, 340px);
+  width: min(20vw, 188px);
+  height: min(35vw, 328px);
 }
 
 .video-reviews__fan-slot--3 {
-  z-index: 2;
-  transform: rotate(7deg) translateY(12px) scale(0.94);
+  z-index: 3;
+  transform: rotate(6deg) translateY(10px) scale(0.96);
 }
 
 .video-reviews__fan-slot--4 {
+  z-index: 2;
+  transform: rotate(11deg) translateY(18px) scale(0.9);
+}
+
+.video-reviews__fan-slot--5 {
   z-index: 1;
-  transform: rotate(14deg) translateY(28px) scale(0.86);
+  transform: rotate(16deg) translateY(30px) scale(0.82);
 }
 
 .video-reviews__fan-slot:hover,
@@ -73,14 +78,14 @@
   }
 
   .video-reviews__fan-slot {
-    width: 176px;
-    height: 312px;
-    margin: 0 -16px;
+    width: 156px;
+    height: 276px;
+    margin: 0 -18px;
   }
 
   .video-reviews__fan-slot--2 {
-    width: 214px;
-    height: 372px;
+    width: 198px;
+    height: 348px;
   }
 }
 
@@ -91,11 +96,11 @@
   }
 
   .video-reviews__fan-slot {
-    width: 22vw;
-    height: 38vw;
-    min-width: 68px;
-    min-height: 118px;
-    margin: 0 -8px;
+    width: 17vw;
+    height: 30vw;
+    min-width: 58px;
+    min-height: 102px;
+    margin: 0 -9px;
   }
 
   .video-reviews__fan-card {
@@ -103,10 +108,10 @@
   }
 
   .video-reviews__fan-slot--2 {
-    width: 28vw;
-    height: 48vw;
-    min-width: 86px;
-    min-height: 148px;
+    width: 24vw;
+    height: 42vw;
+    min-width: 78px;
+    min-height: 136px;
   }
 
   .video-reviews__fan .video-reviews__play {

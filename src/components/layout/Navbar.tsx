@@ -29,7 +29,7 @@ export default function Navbar() {
       <HolidayAnnouncement />
       <HolidayHeaderDecor />
       <div className="px-3 pb-3 pt-2 md:px-4 md:pt-3">
-        <div className="mx-auto flex w-full min-w-0 max-w-5xl items-center justify-between gap-2 rounded-full border border-white/15 bg-black/60 py-2 pl-3 pr-2 shadow-2xl backdrop-blur-xl supports-[backdrop-filter]:bg-black/30 md:px-5 md:py-2.5">
+        <div className="mx-auto flex w-full min-w-0 max-w-5xl items-center justify-between gap-2 rounded-full border border-white/15 bg-black/60 py-2.5 pl-3 pr-2 shadow-2xl backdrop-blur-xl supports-[backdrop-filter]:bg-black/30 md:px-5 md:py-3">
           <Link
             href="/"
             className="relative z-10 flex shrink-0 items-center"
@@ -38,11 +38,11 @@ export default function Navbar() {
             <Image
               src="/images/TEXHLYSER_white_Logo.svg"
               alt="Techlyser Web Solutions"
-              width={180}
-              height={48}
+              width={220}
+              height={54}
               priority
               unoptimized
-              className="site-logo h-8 w-auto object-contain md:h-9"
+              className="site-logo h-10 w-auto object-contain sm:h-11 md:h-12"
             />
           </Link>
 

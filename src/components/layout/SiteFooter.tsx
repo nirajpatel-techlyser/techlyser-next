@@ -60,10 +60,10 @@ export default async function SiteFooter() {
               <Image
                 src="/images/TEXHLYSER_white_Logo.svg"
                 alt={siteConfig.legalName}
-                width={180}
-                height={48}
+                width={240}
+                height={60}
                 unoptimized
-                className="site-logo h-9 w-auto object-contain sm:h-10"
+                className="site-logo h-12 w-auto object-contain sm:h-14"
               />
             </Link>
             <p className="mt-3 text-sm leading-7 text-slate-400">

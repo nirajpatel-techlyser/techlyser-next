@@ -5,7 +5,8 @@ import ContactForm from "@/components/contact/ContactForm";
 import WhyChoose from "@/components/sections/WhyChoose";
 import FAQ from "@/components/sections/FAQ";
 import CTA from "@/components/sections/CTA";
-import { buildPageMetadata, webPageJsonLd } from "@/lib/seo";
+import { faqItems } from "@/data/faq";
+import { buildPageMetadata, faqPageJsonLd, webPageJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -19,13 +20,21 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd
-        data={webPageJsonLd({
-          name: "Contact Techlyser",
-          description:
-            "Contact Techlyser for web design, WordPress, Next.js, React, Angular, PHP, and custom development projects in India.",
-          path: "/contact",
-          type: "ContactPage",
-        })}
+        data={[
+          webPageJsonLd({
+            name: "Contact Techlyser",
+            description:
+              "Contact Techlyser for web design, WordPress, Next.js, React, Angular, PHP, and custom development projects in India.",
+            path: "/contact",
+            type: "ContactPage",
+          }),
+          faqPageJsonLd(
+            faqItems.map((item) => ({
+              question: item.question,
+              answer: item.answer,
+            })),
+          ),
+        ]}
       />
       <div className="bg-surface-dark">
         <Navbar />

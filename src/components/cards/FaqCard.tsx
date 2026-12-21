@@ -61,15 +61,13 @@ export default function FaqCard({
             {item.question}
           </span>
 
-          {isOpen && (
-            <p
-              className={`mt-2 text-xs leading-5 sm:mt-3 sm:text-base sm:leading-7 ${
-                isDark ? "text-slate-300" : "text-slate-600"
-              }`}
-            >
-              {item.answer}
-            </p>
-          )}
+          <p
+            className={`mt-2 text-xs leading-5 sm:mt-3 sm:text-base sm:leading-7 ${
+              isOpen ? "" : "hidden"
+            } ${isDark ? "text-slate-300" : "text-slate-600"}`}
+          >
+            {item.answer}
+          </p>
         </span>
 
         <span

@@ -6,7 +6,9 @@ import {
   Shield,
   Code2,
   Headset,
-  Layers,
+  Search,
+  Smartphone,
+  MessageCircle,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -20,77 +22,93 @@ export interface FaqItem {
 
 export const faqSectionMeta = {
   caption: "FAQ",
-  title: "Questions we",
-  titleHighlight: "get all the time",
+  title: "Questions people ask",
+  titleHighlight: "before hiring a web agency",
   description:
-    "Everything you need to know before starting a project with us. Still have a question? Just drop us a message — we reply within a few hours.",
-  ctaText: "Ask us directly",
+    "Straight answers on website cost, timeline, Google visibility, and getting more enquiries. Still unsure? Book a free consultation — we reply within 24 hours.",
+  ctaText: "Book a free consultation",
   ctaHref: "/contact",
 };
 
 export const faqItems: FaqItem[] = [
   {
     id: 1,
-    icon: Layers,
+    icon: CreditCard,
     category: "agency",
-    question: "What platforms and tech stacks do you work with?",
+    question: "How much does a website cost in India?",
     answer:
-      "We're a full-stack web agency. We regularly build and maintain projects on WordPress, Next.js, React, Angular, PHP, Shopify, Wix, Squarespace, and TinaCMS. We'll recommend the stack that fits your goals, timeline, and budget — not force one platform.",
+      "Website cost depends on the number of pages, custom design, ecommerce features, and integrations. Techlyser does not use one fixed package price for every project. After a free consultation, we share a fixed-scope quote so you know the full cost before work starts, with no hidden charges.",
   },
   {
     id: 2,
     icon: Clock,
     category: "agency",
-    question: "How long does a typical web project take?",
+    question: "How long does it take to build a business website?",
     answer:
-      "Most marketing sites and custom builds take 2–6 weeks depending on scope. Simpler landing pages can go live in about 1–2 weeks. Larger ecommerce builds, migrations, or complex apps typically run 4–8 weeks. You get a specific timeline after the scoping call.",
+      "A simple landing page can go live in about 1–2 weeks. Most business websites take 2–6 weeks. Ecommerce stores, website migrations, and custom web apps usually take 4–8 weeks. You get a clear timeline after we review your pages, content, and features.",
   },
   {
     id: 3,
-    icon: CreditCard,
+    icon: MessageCircle,
     category: "agency",
-    question: "How does pricing work?",
+    question: "Why is my website not getting leads or enquiries?",
     answer:
-      "We quote fixed scope after a discovery call. Landing pages and smaller sites start lower; full custom themes, WordPress builds, Next.js apps, and complex ecommerce work scale with features and integrations. You always know the exact cost before we start — no hidden charges.",
+      "A website usually fails to bring enquiries when visitors cannot quickly see what you offer, the pages are slow on mobile, the contact option is hard to find, or Google is not showing the site. A full redesign is not always the first fix. Enter your website URL in the free audit search on our homepage, and we review design, speed, SEO, and conversion issues.",
   },
   {
     id: 4,
-    icon: Rocket,
+    icon: Search,
     category: "agency",
-    question: "Do you work with new brands launching for the first time?",
+    question: "How can my website show up on Google?",
     answer:
-      "Yes — many of our clients are launching their first website. We guide platform choice, design, content structure, payments (when ecommerce), and go-live. You don't need deep technical knowledge; we handle the build and hand you something ready to grow.",
+      "Google needs to find, index, and understand your pages. That requires a crawlable website, clear page titles, fast mobile pages, useful service content, and a sitemap. When we build or improve a website, we set up this technical SEO foundation. No agency can honestly guarantee a number-one ranking, but a clear, fast site gives Google a page it can show for the right searches.",
   },
   {
     id: 5,
-    icon: ArrowLeftRight,
+    icon: Code2,
     category: "agency",
-    question: "Can you migrate my site from another platform?",
+    question: "Should I choose WordPress, Shopify, or a custom website?",
     answer:
-      "Yes. We've migrated from WordPress, WooCommerce, Magento, Wix, Squarespace, Shopify, and custom-built sites. We move content, products, URLs, and critical data carefully, plan redirects for SEO, and run QA before cutover so downtime stays minimal.",
+      "WordPress is a strong fit for a business or content website you want to edit yourself. Shopify is built for online stores, products, and checkout. Next.js or React fits a custom, high-performance website or web app. Techlyser recommends the platform that matches your goals, budget, and who will update the site. We build on WordPress, Next.js, React, Angular, PHP, Shopify, Wix, Squarespace, and TinaCMS.",
   },
   {
     id: 6,
-    icon: Shield,
+    icon: ArrowLeftRight,
     category: "agency",
-    question: "Will you work on my live site without breaking it?",
+    question: "Can you redesign my website without losing Google traffic?",
     answer:
-      "We develop on staging, drafts, or duplicate environments — not by hacking away on production. Your visitors keep using the live site. We only publish after testing and your approval, usually in a short, planned deploy window.",
+      "Yes. We keep important URLs where possible, add redirects when a URL must change, and move content carefully. Work happens on a staging copy, so your live website stays available. We test pages, forms, and redirects before launch so visitors and search engines are not left with broken links.",
   },
   {
     id: 7,
-    icon: Code2,
+    icon: Smartphone,
     category: "agency",
-    question: "Which technologies should I choose for my project?",
+    question: "Will my website work well on mobile phones?",
     answer:
-      "It depends on your goals. WordPress and TinaCMS suit content-led sites; Next.js and React fit custom apps and high-performance marketing sites; Angular and PHP power complex web apps; Shopify, Wix, and Squarespace work well for ecommerce and faster launches. We recommend the stack that fits — not a one-size platform.",
+      "Yes. Most people open a website on a phone, so we design the layout, buttons, forms, and checkout to work on mobile, tablet, and desktop. A mobile-friendly website is also easier for customers to use and helps with Google search.",
   },
   {
     id: 8,
+    icon: Shield,
+    category: "agency",
+    question: "Can I update the website myself after launch?",
+    answer:
+      "Yes, when the website is built on a CMS such as WordPress, Shopify, Wix, Squarespace, or TinaCMS. We set it up so your team can change text, images, and products without waiting for a developer. A custom web app can also include an admin area when that is part of the project scope.",
+  },
+  {
+    id: 9,
     icon: Headset,
     category: "agency",
-    question: "What support do I get after launch?",
+    question: "What support do I get after the website goes live?",
     answer:
-      "Every project includes a window of free post-launch support for bugs, small tweaks, and questions. After that we offer monthly retainers for updates, performance monitoring, and new features — so you have a long-term web team when you need one.",
+      "Every project includes a period of free post-launch support for bugs, small tweaks, and questions. After that, monthly support is available for updates, performance checks, and new features, so you still have a web team when the business needs changes.",
+  },
+  {
+    id: 10,
+    icon: Rocket,
+    category: "agency",
+    question: "How do I get a free website audit or consultation?",
+    answer:
+      "Enter your website URL in the free audit search on the Techlyser homepage, or book a free consultation from the contact page. Techlyser Web Solutions is based in Indore and works with businesses across India and worldwide. Share your goals, and we typically reply within 24 hours.",
   },
 ];

@@ -13,14 +13,14 @@ export default function WhyChoose() {
           caption="WHY CHOOSE TECHLYSER"
           title={
             <>
-              More Than Just a{" "}
-              <Highlight>Development Agency</Highlight>
+              A website that helps customers{" "}
+              <Highlight>choose your business</Highlight>
             </>
           }
-          description="We build digital products that are fast, scalable, easy to maintain, and focused on helping your business grow."
+          description="If you need a new website, a redesign, or a store that is easier to use, we build it around your visitors: clear information, fast pages, and a simple way to contact you."
         />
 
-        <div className="grid gap-4 sm:gap-6 md:grid-cols-2 md:gap-8">
+        <div className="grid gap-4 md:grid-cols-3 md:gap-6">
           {benefits.map((benefit) => (
             <BenefitCard key={benefit.id} benefit={benefit} />
           ))}

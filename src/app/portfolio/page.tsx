@@ -5,7 +5,12 @@ import Portfolio from "@/components/sections/Portfolio";
 import FAQ from "@/components/sections/FAQ";
 import CTA from "@/components/sections/CTA";
 import JsonLd from "@/components/seo/JsonLd";
-import { buildPageMetadata, collectionPageJsonLd } from "@/lib/seo";
+import { faqItems } from "@/data/faq";
+import {
+  buildPageMetadata,
+  collectionPageJsonLd,
+  faqPageJsonLd,
+} from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Web Design & Development Portfolio | Techlyser",
@@ -24,12 +29,20 @@ export default function PortfolioPage() {
   return (
     <>
       <JsonLd
-        data={collectionPageJsonLd({
-          name: "Portfolio — Techlyser",
-          description:
-            "Selected web design and development projects by Techlyser Web Solutions.",
-          path: "/portfolio",
-        })}
+        data={[
+          collectionPageJsonLd({
+            name: "Portfolio — Techlyser",
+            description:
+              "Selected web design and development projects by Techlyser Web Solutions.",
+            path: "/portfolio",
+          }),
+          faqPageJsonLd(
+            faqItems.map((item) => ({
+              question: item.question,
+              answer: item.answer,
+            })),
+          ),
+        ]}
       />
       <div className="bg-surface-dark">
         <Navbar />

@@ -23,7 +23,7 @@ const securityHeaders = [
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
       "connect-src 'self' https://res.cloudinary.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
-      "frame-src 'self' https://www.youtube.com https://player.vimeo.com",
+      "frame-src 'self' https://www.youtube.com https://player.vimeo.com https://www.instagram.com https://instagram.com",
       "media-src 'self' blob:",
       "object-src 'none'",
       "base-uri 'self'",
