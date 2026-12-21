@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import CTA from "@/components/sections/CTA";
 import JsonLd from "@/components/seo/JsonLd";
+import { highlightPhrase } from "@/components/ui/Highlight";
 import { Container, Section } from "@/components/ui";
 import { platforms, servicePillars } from "@/data/platforms";
 import { buildPageMetadata, webPageJsonLd } from "@/lib/seo";
@@ -33,7 +34,10 @@ export default function PlatformsPage() {
               Platforms
             </p>
             <h1 className="mt-4 max-w-3xl text-balance font-heading text-3xl font-semibold tracking-tight sm:text-5xl">
-              Built on the stack that fits your goals
+              {highlightPhrase(
+                "Built on the stack that fits your goals",
+                "fits your goals",
+              )}
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-hero-fg-muted">
               We are a web design and development agency — not locked to one

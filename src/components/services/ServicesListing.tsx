@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 
 import { services } from "@/data/services";
 import { servicePillars } from "@/data/platforms";
+import Highlight from "@/components/ui/Highlight";
 import { Container, Section } from "@/components/ui";
 
 const listingOrder = [
@@ -28,7 +29,7 @@ export default function ServicesListing() {
             How we organize delivery
           </p>
           <h2 className="mt-4 font-heading text-3xl font-semibold tracking-tight text-heading sm:text-4xl">
-            Three pillars, one agency
+            Three pillars, <Highlight>one agency</Highlight>
           </h2>
           <p className="mt-4 text-lg leading-8 text-slate-600">
             Ecommerce, custom web apps, and CMS / website builders — Shopify is
@@ -68,7 +69,7 @@ export default function ServicesListing() {
             What we deliver
           </p>
           <h2 className="mt-4 font-heading text-3xl font-semibold tracking-tight text-heading sm:text-4xl">
-            Core services
+            Core <Highlight>services</Highlight>
           </h2>
           <p className="mt-4 text-lg leading-8 text-slate-600">
             Pick a capability below to see how we approach the work, what you
@@ -83,7 +84,7 @@ export default function ServicesListing() {
             return (
               <article
                 key={service.id}
-                className="group flex h-full flex-col overflow-hidden rounded-[5px] border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-28px_rgba(255,84,0,0.35)]"
+                className="group flex h-full flex-col overflow-hidden rounded-[5px] border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-28px_rgba(251,44,54,0.35)]"
               >
                 <Link
                   href={service.href}

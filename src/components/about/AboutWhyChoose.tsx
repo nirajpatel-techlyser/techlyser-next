@@ -1,6 +1,7 @@
 import { Handshake, Palette, Rocket, Zap } from "lucide-react";
 import { aboutWhyChoose } from "@/data/about";
 import AnimatedSection from "@/components/about/AnimatedSection";
+import Highlight from "@/components/ui/Highlight";
 import { Container, Section, SectionHeading } from "@/components/ui";
 
 const iconMap = {
@@ -18,7 +19,11 @@ export default function AboutWhyChoose() {
           <SectionHeading
             caption="Why Choose Us"
             captionClassName="text-primary"
-            title="Built for growth, designed for impact"
+            title={
+              <>
+                Built for growth, designed for <Highlight>impact</Highlight>
+              </>
+            }
             description="We combine multi-platform web expertise, performance engineering and thoughtful design to help your business stand out online."
           />
         </AnimatedSection>

@@ -54,7 +54,7 @@ export default function AgencyExpertsTypewriter({
   return (
     <div className={`mt-4 max-w-xl sm:mt-6 ${className}`}>
       <div className="flex items-center gap-2.5 sm:gap-3">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[5px] bg-primary text-white shadow-[0_8px_20px_-10px_rgba(255,84,0,0.8)] sm:h-10 sm:w-10">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[5px] bg-primary text-white shadow-[0_8px_20px_-10px_rgba(251,44,54,0.8)] sm:h-10 sm:w-10">
           <PenTool className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
         </span>
         <p className="font-heading text-lg font-semibold italic tracking-tight text-hero-fg sm:text-2xl">

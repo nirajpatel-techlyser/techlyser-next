@@ -1,5 +1,6 @@
 import { aboutStory } from "@/data/about";
 import AnimatedSection from "@/components/about/AnimatedSection";
+import { highlightPhrase } from "@/components/ui/Highlight";
 import { Container, Section } from "@/components/ui";
 
 export default function AboutStory() {
@@ -12,7 +13,7 @@ export default function AboutStory() {
               Who We Are
             </p>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-              {aboutStory.title}
+              {highlightPhrase(aboutStory.title, "Story")}
             </h2>
           </AnimatedSection>
 

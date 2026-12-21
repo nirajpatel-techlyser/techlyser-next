@@ -10,6 +10,7 @@ import {
   getAllTags,
   searchPublishedPosts,
 } from "@/lib/blog";
+import { highlightPhrase } from "@/components/ui/Highlight";
 import { Container } from "@/components/ui";
 import {
   buildPageMetadata,
@@ -118,7 +119,10 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexProps) {
               Blog
             </p>
             <h1 className="mt-4 text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-              Web design, development & growth insights
+              {highlightPhrase(
+                "Web design, development & growth insights",
+                "growth insights",
+              )}
             </h1>
             <p className="mt-4 max-w-2xl text-slate-600">
               Guides on WordPress, Next.js, React, performance, SEO, and growth

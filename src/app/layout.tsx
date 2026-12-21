@@ -7,6 +7,7 @@ import {
   MetaPixelScript,
 } from "@/components/shared/MetaPixel";
 import FloatingContactButtons from "@/components/layout/FloatingContactButtons";
+import SiteConfetti from "@/components/layout/SiteConfetti";
 import SiteFooter from "@/components/layout/SiteFooter";
 import JsonLd from "@/components/seo/JsonLd";
 import { getSiteSettings } from "@/lib/settings";
@@ -153,6 +154,7 @@ export default async function RootLayout({
         }`}
       >
         {!isAdminRoute ? <MetaPixelNoScript /> : null}
+        {!isAdminRoute ? <SiteConfetti /> : null}
         <AnalyticsTracker />
         {!isAdminRoute ? (
           <JsonLd

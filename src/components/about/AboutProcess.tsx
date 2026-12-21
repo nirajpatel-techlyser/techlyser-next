@@ -1,5 +1,6 @@
 import { aboutProcess } from "@/data/about";
 import AnimatedSection from "@/components/about/AnimatedSection";
+import Highlight from "@/components/ui/Highlight";
 import { Container, Section, SectionHeading } from "@/components/ui";
 
 export default function AboutProcess() {
@@ -10,7 +11,11 @@ export default function AboutProcess() {
           <SectionHeading
             caption="Our Process"
             captionClassName="text-primary"
-            title="A clear path from idea to launch"
+            title={
+              <>
+                A clear path from idea to <Highlight>launch</Highlight>
+              </>
+            }
             description="Our proven process keeps projects organized, transparent and focused on delivering real business outcomes."
           />
         </AnimatedSection>

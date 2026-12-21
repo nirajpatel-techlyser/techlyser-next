@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Badge, Container, Section } from "@/components/ui";
+import Highlight from "@/components/ui/Highlight";
 
 export default function ServicesPageHero() {
   return (
@@ -21,7 +22,7 @@ export default function ServicesPageHero() {
           </Badge>
           <h1 className="mt-6 text-balance font-heading text-3xl font-semibold tracking-tight text-hero-fg sm:text-5xl lg:text-[3.25rem]">
             Web design & development that{" "}
-            <span className="text-primary">grows your business</span>
+            <Highlight>grows your business</Highlight>
           </h1>
           <p className="mt-6 text-lg leading-8 text-hero-fg-muted">
             From WordPress and Next.js to React, Angular, PHP, Shopify, Wix,

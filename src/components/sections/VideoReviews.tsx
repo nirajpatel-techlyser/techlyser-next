@@ -10,10 +10,8 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { Container, Section, SectionHeading } from "@/components/ui";
-import {
-  desktopVideoLayout,
-  videoReviews,
-} from "@/data/video-reviews";
+import Highlight from "@/components/ui/Highlight";
+import { videoReviews } from "@/data/video-reviews";
 import "./video-reviews.css";
 
 function PlayIcon() {
@@ -213,10 +211,7 @@ function VideoTile({
     .filter(Boolean)
     .join(" ");
 
-  const label =
-    mode === "hover" && !hoverPlaying
-      ? "Hover to play"
-      : "Tap for sound";
+  const label = title.replace("Client video review", "Client review");
 
   return (
     <div
@@ -235,16 +230,11 @@ function VideoTile({
       <video
         ref={videoRef}
         className="video-reviews__stream"
+        src={src}
         muted
         playsInline
         loop
-        preload={
-          mode === "center"
-            ? "auto"
-            : mode === "hover"
-              ? "metadata"
-              : "none"
-        }
+        preload="auto"
         aria-hidden
       />
       <div className="video-reviews__shade" aria-hidden />
@@ -548,20 +538,23 @@ export default function VideoReviews() {
     });
   };
 
-  const renderTile = (reviewIndex: number, className?: string) => {
+  const renderTile = (reviewIndex: number) => {
     const review = videoReviews[reviewIndex];
-    const isCenter = reviewIndex === desktopVideoLayout.center;
     return (
-      <VideoTile
+      <div
         key={review.id}
-        index={reviewIndex}
-        src={review.src}
-        title={review.title}
-        className={className}
-        mode={isCenter ? "center" : "hover"}
-        suspended={modalOpen || !ready}
-        onOpen={openModal}
-      />
+        className={`video-reviews__fan-slot video-reviews__fan-slot--${reviewIndex}`}
+      >
+        <VideoTile
+          index={reviewIndex}
+          src={review.src}
+          title={review.title}
+          className="video-reviews__fan-card"
+          mode="center"
+          suspended={modalOpen}
+          onOpen={openModal}
+        />
+      </div>
     );
   };
 
@@ -657,7 +650,7 @@ export default function VideoReviews() {
     <>
       <Section
         id="video-reviews"
-        className="section-bg-grey video-reviews is-pending"
+        className="video-reviews is-pending bg-[#050505] !pt-2 md:!pt-4"
       >
         <Container>
           <SectionHeading
@@ -665,90 +658,20 @@ export default function VideoReviews() {
             title={
               <span id={`video-reviews-heading-${sectionId}`}>
                 Real brands,{" "}
-                <span className="text-primary">real results</span>
+                <Highlight>real results</Highlight>
               </span>
             }
             description="Hear directly from founders and teams we’ve helped — short video reviews from websites and digital experiences we’ve designed, built, and scaled."
             align="center"
+            titleClassName="text-white!"
+            descriptionClassName="text-white/60!"
           />
 
           <div
-            className="video-reviews__mosaic"
+            className="video-reviews__fan"
             aria-labelledby={`video-reviews-heading-${sectionId}`}
           >
-            <div className="video-reviews__col video-reviews__col--left">
-              {desktopVideoLayout.left.map((i) => renderTile(i))}
-            </div>
-
-            <div className="video-reviews__center">
-              {renderTile(
-                desktopVideoLayout.center,
-                "video-reviews__item--center",
-              )}
-            </div>
-
-            <div className="video-reviews__col video-reviews__col--right">
-              {desktopVideoLayout.right.map((i) => renderTile(i))}
-            </div>
-          </div>
-
-          <div className="video-reviews__mobile">
-            <div ref={mobileTrackRef} className="video-reviews__mobile-track">
-              {videoReviews.map((review, index) => (
-                <VideoTile
-                  key={review.id}
-                  index={index}
-                  src={review.src}
-                  title={review.title}
-                  mode="mobile"
-                  active={mobileIndex === index}
-                  suspended={modalOpen || !ready}
-                  onOpen={openModal}
-                />
-              ))}
-            </div>
-
-            <div className="video-reviews__mobile-controls">
-              <button
-                type="button"
-                className="video-reviews__mobile-nav"
-                aria-label="Previous review"
-                onClick={() => scrollMobileTo(Math.max(0, mobileIndex - 1))}
-                disabled={mobileIndex === 0}
-              >
-                <ChevronLeft />
-              </button>
-
-              <div className="video-reviews__dots" role="tablist">
-                {videoReviews.map((review, index) => (
-                  <button
-                    key={review.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={mobileIndex === index}
-                    aria-label={`Go to review ${index + 1}`}
-                    className={`video-reviews__dot ${
-                      mobileIndex === index ? "is-active" : ""
-                    }`}
-                    onClick={() => scrollMobileTo(index)}
-                  />
-                ))}
-              </div>
-
-              <button
-                type="button"
-                className="video-reviews__mobile-nav"
-                aria-label="Next review"
-                onClick={() =>
-                  scrollMobileTo(
-                    Math.min(videoReviews.length - 1, mobileIndex + 1),
-                  )
-                }
-                disabled={mobileIndex === videoReviews.length - 1}
-              >
-                <ChevronRight />
-              </button>
-            </div>
+            {videoReviews.map((_, index) => renderTile(index))}
           </div>
         </Container>
       </Section>

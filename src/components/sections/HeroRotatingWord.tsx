@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { highlightTextClass } from "@/components/ui/Highlight";
 
 const WORDS = ["Perform", "Convert", "Scale"] as const;
 const ROTATE_MS = 2400;
@@ -35,7 +36,7 @@ export default function HeroRotatingWord({
 
   return (
     <span
-      className={`inline-block text-primary transition-all duration-200 ${
+      className={`inline-block ${highlightTextClass} transition-all duration-200 ${
         visible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
       } ${className}`}
       aria-live="polite"

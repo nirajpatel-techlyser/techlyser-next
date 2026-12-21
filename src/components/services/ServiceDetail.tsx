@@ -5,6 +5,7 @@ import { ArrowRight, Check } from "lucide-react";
 import type { Service } from "@/data/services";
 import { services } from "@/data/services";
 import { shopifyIndiaHub } from "@/data/shopify-locations";
+import { highlightPhrase } from "@/components/ui/Highlight";
 import { Badge, Container, Section } from "@/components/ui";
 
 interface ServiceDetailProps {
@@ -37,7 +38,13 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
                 </span>
               </div>
               <h1 className="mt-5 font-heading text-3xl font-semibold leading-tight tracking-tight text-hero-fg sm:text-4xl lg:text-[2.75rem]">
-                {service.heroHeadline}
+                {highlightPhrase(
+                  service.heroHeadline,
+                  service.heroHeadline.includes("—")
+                    ? service.heroHeadline.split("—").at(-1)?.trim() ||
+                        service.heroHeadline
+                    : service.heroHeadline.split(" ").slice(-3).join(" "),
+                )}
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-8 text-hero-fg-muted">
                 {service.intro}
@@ -67,7 +74,7 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
               </div>
             </div>
 
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[5px] border border-white/10 shadow-[0_30px_80px_-30px_rgba(255,84,0,0.55)]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[5px] border border-white/10 shadow-[0_30px_80px_-30px_rgba(251,44,54,0.55)]">
               <Image
                 src={service.coverImage}
                 alt={service.coverAlt}

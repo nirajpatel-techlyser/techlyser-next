@@ -5,6 +5,7 @@ import { CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import WebsiteGrowthAuditWizard from "@/components/website-audit/WebsiteGrowthAuditWizard";
 import CTA from "@/components/sections/CTA";
+import { highlightPhrase } from "@/components/ui/Highlight";
 import { Container, Section } from "@/components/ui";
 import { buildPageMetadata, webPageJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
@@ -44,7 +45,10 @@ export default function WebsiteGrowthAuditPage() {
                 Free Website Growth Audit
               </p>
               <h1 className="mt-4 max-w-4xl text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
-                Is Your Website Helping Your Business Grow?
+                {highlightPhrase(
+                  "Is Your Website Helping Your Business Grow?",
+                  "Business Grow",
+                )}
               </h1>
               <p className="mt-5 max-w-3xl text-base leading-8 text-hero-fg-muted">
                 Discover what&apos;s holding your website back. Analyze your website&apos;s

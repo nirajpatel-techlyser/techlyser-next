@@ -256,7 +256,7 @@ function HeroVisualMobile() {
       ))}
 
       <div className="relative z-10 mx-auto w-[96%] pb-9">
-        <div className="overflow-hidden rounded-[10px] border border-white/12 bg-[#0b0b0b]/85 shadow-[0_24px_60px_-20px_rgba(255,84,0,0.45)] backdrop-blur-xl">
+        <div className="overflow-hidden rounded-[10px] border border-white/12 bg-[#0b0b0b]/85 shadow-[0_24px_60px_-20px_rgba(251,44,54,0.45)] backdrop-blur-xl">
           <BrowserChrome compact />
 
           <div className="p-2">
@@ -328,7 +328,7 @@ function HeroVisualDesktop() {
       ))}
 
       <div className="relative z-10 mx-auto w-[88%] pb-14">
-        <div className="overflow-hidden rounded-[16px] border border-white/12 bg-[#0b0b0b]/85 shadow-[0_34px_90px_-24px_rgba(255,84,0,0.5)] backdrop-blur-xl">
+        <div className="overflow-hidden rounded-[16px] border border-white/12 bg-[#0b0b0b]/85 shadow-[0_34px_90px_-24px_rgba(251,44,54,0.5)] backdrop-blur-xl">
           <BrowserChrome />
 
           <div className="grid gap-0 md:grid-cols-[1.3fr_0.9fr]">

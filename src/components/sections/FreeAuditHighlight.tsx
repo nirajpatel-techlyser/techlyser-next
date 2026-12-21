@@ -20,7 +20,7 @@ export default function FreeAuditHighlight() {
   return (
     <Section className="bg-surface-dark pt-0 sm:pt-0 lg:pt-0">
       <Container>
-        <div className="group relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/20 via-primary/10 to-primary/5 p-6 shadow-[0_18px_60px_-30px_rgba(255,84,0,0.5)] transition hover:scale-[1.01] sm:p-8 lg:p-10">
+        <div className="group relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-r from-primary/20 via-primary/10 to-primary/5 p-6 shadow-[0_18px_60px_-30px_rgba(251,44,54,0.5)] transition hover:scale-[1.01] sm:p-8 lg:p-10">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 translate-x-[-120%] bg-gradient-to-r from-transparent via-white/20 to-transparent transition duration-1000 group-hover:translate-x-[120%]"

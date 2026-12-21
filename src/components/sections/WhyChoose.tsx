@@ -1,6 +1,7 @@
 import BenefitCard from "@/components/cards/BenefitCard";
 
 import { Container, Section, SectionHeading } from "@/components/ui";
+import Highlight from "@/components/ui/Highlight";
 
 import { benefits } from "@/data/benefits";
 
@@ -13,7 +14,7 @@ export default function WhyChoose() {
           title={
             <>
               More Than Just a{" "}
-              <span className="text-primary">Development Agency</span>
+              <Highlight>Development Agency</Highlight>
             </>
           }
           description="We build digital products that are fast, scalable, easy to maintain, and focused on helping your business grow."

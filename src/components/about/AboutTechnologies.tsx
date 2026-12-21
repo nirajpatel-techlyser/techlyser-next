@@ -14,6 +14,7 @@ import {
 } from "react-icons/si";
 import { aboutTechnologies } from "@/data/about";
 import AnimatedSection from "@/components/about/AnimatedSection";
+import Highlight from "@/components/ui/Highlight";
 import { Container, Section, SectionHeading } from "@/components/ui";
 
 const iconMap = {
@@ -39,7 +40,11 @@ export default function AboutTechnologies() {
           <SectionHeading
             caption="Technologies"
             captionClassName="text-primary"
-            title="Modern tools we work with every day"
+            title={
+              <>
+                Modern tools we work with <Highlight>every day</Highlight>
+              </>
+            }
             description="We use proven, scalable technologies to build fast, secure and future-ready digital products."
           />
         </AnimatedSection>

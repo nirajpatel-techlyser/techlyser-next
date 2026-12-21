@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { SiAngular, SiNextdotjs, SiReact, SiWordpress } from "react-icons/si";
 import { aboutHero } from "@/data/about";
+import { highlightPhrase } from "@/components/ui/Highlight";
 import { Container, Section } from "@/components/ui";
 
 const techBadges = [
@@ -36,7 +37,7 @@ export default function AboutHero() {
               About Techlyser Web Solutions
             </p>
             <h1 className="mt-5 text-balance text-3xl font-bold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem]">
-              {aboutHero.title}
+              {highlightPhrase(aboutHero.title, "Grow Businesses")}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
               {aboutHero.description}

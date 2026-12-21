@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import FaqCard from "@/components/cards/FaqCard";
 import { Container, SectionHeading, Section } from "@/components/ui";
+import Highlight from "@/components/ui/Highlight";
 import { faqItems, faqSectionMeta, type FaqItem } from "@/data/faq";
 
 interface FAQProps {
@@ -33,9 +34,7 @@ export default function FAQ({ items, category }: FAQProps) {
           title={
             <>
               {faqSectionMeta.title}{" "}
-              <span className="text-primary">
-                {faqSectionMeta.titleHighlight}
-              </span>
+              <Highlight>{faqSectionMeta.titleHighlight}</Highlight>
             </>
           }
           titleClassName="text-white!"

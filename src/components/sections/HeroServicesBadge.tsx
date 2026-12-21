@@ -42,10 +42,10 @@ const items = [
 
 export default function HeroServicesBadge() {
   return (
-    <div className="hero-services-badge relative flex w-full min-w-0 max-w-full flex-wrap items-center gap-x-1 gap-y-1 rounded-[5px] border border-white/12 bg-white/6 p-1 shadow-[0_0_0_1px_rgba(255,84,0,0.08),0_12px_40px_-20px_rgba(255,84,0,0.45)] backdrop-blur-md sm:gap-x-1.5 sm:p-1.5">
+    <div className="hero-services-badge relative flex w-full min-w-0 max-w-full flex-wrap items-center justify-center gap-x-1 gap-y-1 rounded-full border border-white/10 bg-white/[0.04] p-1.5 backdrop-blur-md sm:gap-x-1.5 sm:p-2">
       <span
         aria-hidden
-        className="hero-services-badge-sheen pointer-events-none absolute inset-0 overflow-hidden rounded-[5px]"
+        className="hero-services-badge-sheen pointer-events-none absolute inset-0 overflow-hidden rounded-full"
       />
       <span className="relative flex shrink-0 items-center gap-1 rounded-sm bg-primary/15 px-1.5 py-1 sm:gap-1.5 sm:px-2.5 sm:py-1.5">
         <span className="relative flex h-1 w-1 sm:h-1.5 sm:w-1.5">

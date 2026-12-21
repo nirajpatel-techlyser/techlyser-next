@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import CTA from "@/components/sections/CTA";
 import JsonLd from "@/components/seo/JsonLd";
 import ShopifyLocationLinks from "@/components/seo/ShopifyLocationLinks";
+import { highlightPhrase } from "@/components/ui/Highlight";
 import { Container, Section } from "@/components/ui";
 import {
   getAllShopifyLocationSlugs,
@@ -104,7 +105,7 @@ export default async function ShopifyDevelopersCityPage({ params }: PageProps) {
               <span className="text-hero-fg">{location.city}</span>
             </nav>
             <h1 className="mt-6 max-w-3xl font-heading text-3xl font-semibold leading-tight sm:text-4xl">
-              {location.headline}
+              {highlightPhrase(location.headline, location.city)}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-hero-fg-muted">
               {location.intro}

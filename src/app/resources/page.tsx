@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import CTA from "@/components/sections/CTA";
 import JsonLd from "@/components/seo/JsonLd";
+import { highlightPhrase } from "@/components/ui/Highlight";
 import { Container, Section } from "@/components/ui";
 import {
   leadMagnets,
@@ -64,7 +65,7 @@ export default function ResourcesPage() {
               Free resources
             </p>
             <h1 className="mt-4 max-w-3xl font-heading text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
-              {resourceHero.title}
+              {highlightPhrase(resourceHero.title, "Growth Resources")}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-hero-fg-muted">
               {resourceHero.description}

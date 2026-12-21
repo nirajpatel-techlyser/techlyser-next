@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import CTA from "@/components/sections/CTA";
 import JsonLd from "@/components/seo/JsonLd";
 import ShopifyLocationLinks from "@/components/seo/ShopifyLocationLinks";
+import { highlightPhrase } from "@/components/ui/Highlight";
 import { Container, Section } from "@/components/ui";
 import {
   shopifyIndiaFaqs,
@@ -67,7 +68,7 @@ export default function ShopifyDevelopersIndiaPage() {
               Shopify • India
             </p>
             <h1 className="mt-4 max-w-4xl font-heading text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
-              {shopifyIndiaHub.headline}
+              {highlightPhrase(shopifyIndiaHub.headline, "Growth Brands")}
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-hero-fg-muted">
               {shopifyIndiaHub.intro}

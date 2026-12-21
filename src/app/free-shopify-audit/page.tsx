@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, ShieldCheck, Star, Users } from "lucide-react
 import Navbar from "@/components/layout/Navbar";
 import ContactForm from "@/components/contact/ContactForm";
 import CTA from "@/components/sections/CTA";
+import { highlightPhrase } from "@/components/ui/Highlight";
 import { Container, Section } from "@/components/ui";
 import { buildPageMetadata, webPageJsonLd } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
@@ -52,8 +53,10 @@ export default function FreeShopifyAuditPage() {
                   Free Shopify Growth Audit
                 </p>
                 <h1 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
-                  We review your Shopify store and fix the two highest-impact
-                  issues.
+                  {highlightPhrase(
+                    "We review your Shopify store and fix the two highest-impact issues.",
+                    "highest-impact issues",
+                  )}
                 </h1>
                 <p className="mt-5 max-w-2xl text-base leading-8 text-hero-fg-muted">
                   We inspect what is hurting speed, user experience, and

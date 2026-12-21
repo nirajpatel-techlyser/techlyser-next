@@ -2,6 +2,7 @@ import { services } from "@/data/services";
 import ServiceCard from "@/components/cards/ServiceCard";
 
 import { Container, Section, SectionHeading } from "@/components/ui";
+import Highlight from "@/components/ui/Highlight";
 
 const homepageOrder = [
   "wordpress",
@@ -27,7 +28,7 @@ export default function Services() {
           title={
             <>
               Solutions That Help Your{" "}
-              <span className="text-primary">Business Grow</span>
+              <Highlight>Business Grow</Highlight>
             </>
           }
           description="We design and develop high-performance websites and apps across WordPress, Next.js, React, Shopify, Angular, PHP, Wix, Squarespace, and TinaCMS — built to help businesses grow online."

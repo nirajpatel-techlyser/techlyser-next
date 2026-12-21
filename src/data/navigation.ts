@@ -27,16 +27,11 @@ export const navigation: NavigationItem[] = [
   },
   {
     id: 5,
-    label: "Website Audit",
-    href: "/website-growth-audit",
-  },
-  {
-    id: 6,
     label: "About",
     href: "/about",
   },
   {
-    id: 7,
+    id: 6,
     label: "Contact",
     href: "/contact",
   },

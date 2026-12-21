@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { aboutTeam } from "@/data/about";
 import AnimatedSection from "@/components/about/AnimatedSection";
+import Highlight from "@/components/ui/Highlight";
 import { Container, Section, SectionHeading } from "@/components/ui";
 
 export default function AboutTeam() {
@@ -11,7 +12,11 @@ export default function AboutTeam() {
           <SectionHeading
             caption="Meet Our Team"
             captionClassName="text-primary"
-            title="The people behind your digital success"
+            title={
+              <>
+                The people behind your <Highlight>digital success</Highlight>
+              </>
+            }
             description="A dedicated team of web designers, developers and strategists committed to delivering exceptional digital results."
           />
         </AnimatedSection>

@@ -3,6 +3,7 @@ import { portfolio } from "@/data/portfolio";
 import PortfolioCard from "@/components/cards/PortfolioCard";
 import PortfolioFilters from "@/components/portfolio/PortfolioFilters";
 
+import Highlight from "@/components/ui/Highlight";
 import { Container, Section, SectionHeading, Button } from "@/components/ui";
 
 import { cta } from "@/data/cta";
@@ -33,7 +34,11 @@ export default function Portfolio({
         <SectionHeading
           caption="PORTFOLIO"
           as={headingAs}
-          title="Featured work"
+          title={
+            <>
+              Featured <Highlight>work</Highlight>
+            </>
+          }
           description="We help businesses grow with high-performance websites, custom web apps, and conversion-focused digital experiences across WordPress, Next.js, React, Shopify, and more. Explore projects we've delivered for brands across industries."
           align="center"
         />

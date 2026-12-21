@@ -24,7 +24,7 @@ html[data-theme="dark"] {
   --header-shadow:
     0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 40px rgba(0, 0, 0, 0.55);
   --nav-link: rgba(255, 255, 255, 0.78);
-  --nav-link-hover: #ff5400;
+  --nav-link-hover: #ff6568;
   /* White logo asset — never invert (invert turns orange mark blue) */
   --logo-filter: none;
 
@@ -33,14 +33,14 @@ html[data-theme="dark"] {
   --foreground-muted: rgba(255, 255, 255, 0.65);
   --heading: #ffffff;
 
-  /* Brand / highlighter */
-  --primary: #ff5400;
-  --primary-hover: #ff0000;
-  --primary-light: #fff0e8;
-  --primary-gradient: linear-gradient(125deg, #ff5400, #ff0000);
-  --primary-gradient-hover: linear-gradient(125deg, #e64c00, #e60000);
-  --accent: #ff5400;
-  --accent-light: #fff0e8;
+  /* Reference palette from AutoAIShorts Tailwind tokens */
+  --primary: #fb2c36;
+  --primary-hover: #ff8b1a;
+  --primary-light: #fff1f2;
+  --primary-gradient: linear-gradient(90deg, #fb2c36, #ff6568, #ff8b1a);
+  --primary-gradient-hover: linear-gradient(90deg, #e40014, #fb2c36, #fe6e00);
+  --accent: #ff6568;
+  --accent-light: #fff1f2;
 
   --success: #12b76a;
   --success-light: #ecfdf3;
@@ -86,6 +86,10 @@ html[data-theme="light"] {
   --foreground-muted: #667085;
   --heading: #0a0a0a;
 
+  --primary: #ff5400;
+  --primary-hover: #ff0000;
+  --primary-light: #fff0e8;
+
   --border: #eaecf0;
   --border-light: #f2f4f7;
   --card: #ffffff;
@@ -97,9 +101,9 @@ html[data-theme="light"] {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-heading: var(--heading);
-  --color-primary: #ff5400;
-  --color-primary-hover: #ff0000;
-  --color-primary-soft: #fff0e8;
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-light);
   --color-surface-black: var(--surface-black);
   --color-surface-dark: var(--surface-dark);
   --color-header-bg: var(--header-bg);
@@ -182,8 +186,8 @@ h6 {
 
 /* Do not name this `bg-*` — Tailwind v4 treats that as a color utility and overrides it. */
 .btn-brand {
-  background-color: #ff5400;
-  background-image: linear-gradient(125deg, #ff5400, #ff0000);
+  background-color: #fb2c36;
+  background-image: linear-gradient(90deg, #fb2c36, #ff6568, #ff8b1a);
   color: #ffffff;
   border: none;
   border-radius: 5px;
@@ -191,8 +195,8 @@ h6 {
 }
 
 .btn-brand:hover {
-  background-image: none;
-  background-color: #ff0000;
+  background-image: linear-gradient(90deg, #e40014, #fb2c36, #fe6e00);
+  background-color: #fb2c36;
   color: #ffffff;
 }
 
@@ -443,6 +447,10 @@ html[data-theme="dark"] select option {
   background-color: rgba(255, 84, 0, 0.05) !important;
 }
 
+.admin-shell .bg-primary {
+  background-color: #ff5400 !important;
+}
+
 .admin-shell .text-primary {
   color: #ff5400 !important;
 }
@@ -522,7 +530,7 @@ html[data-theme="dark"] select option {
 }
 
 .blog-content a {
-  color: #ff5400;
+  color: #ff6568;
   text-decoration: underline;
 }
 

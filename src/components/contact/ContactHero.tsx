@@ -3,6 +3,7 @@
 import { contactHero } from "@/data/contact";
 
 import { Badge, Container, Section, SectionHeading } from "@/components/ui";
+import Highlight from "@/components/ui/Highlight";
 
 export default function ContactHero() {
   return (
@@ -16,9 +17,7 @@ export default function ContactHero() {
           title={
             <>
               {contactHero.title}{" "}
-              <span className="text-primary">
-                {contactHero.titleHighlight}
-              </span>
+              <Highlight>{contactHero.titleHighlight}</Highlight>
             </>
           }
           description={contactHero.description}

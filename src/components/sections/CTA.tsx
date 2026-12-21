@@ -10,6 +10,7 @@ import { ArrowRight } from "lucide-react";
 import { cta } from "@/data/cta";
 import { getSiteSettings } from "@/lib/settings";
 import { Button, Container, Section } from "@/components/ui";
+import Highlight from "@/components/ui/Highlight";
 
 const socialConfig = [
   { key: "whatsappUrl" as const, label: "WhatsApp", Icon: FaWhatsapp },
@@ -46,7 +47,7 @@ export default async function CTA() {
 
             <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-heading sm:mt-6 sm:text-4xl lg:text-6xl">
               {cta.title}{" "}
-              <span className="text-primary">{cta.titleHighlight}</span>
+              <Highlight>{cta.titleHighlight}</Highlight>
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-base font-normal leading-7 text-[var(--foreground-muted)] sm:mt-8 sm:text-lg sm:leading-8">
