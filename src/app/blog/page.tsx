@@ -62,35 +62,31 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexProps) {
   let total = 0;
   let categories: Awaited<ReturnType<typeof getAllCategories>> = [];
   let tags: Awaited<ReturnType<typeof getAllTags>> = [];
+  let articlesUnavailable = false;
 
-  try {
-    if (query) {
-      const result = await searchPublishedPosts(query, {
-        take: PAGE_SIZE,
-        skip,
-      });
-      posts = result.posts;
-      total = result.total;
-    } else {
-      total = await countPublishedPosts();
-      posts = await getAllPosts({ take: PAGE_SIZE, skip });
-    }
-  } catch {
+  const [postsResult, categoriesResult, tagsResult] = await Promise.allSettled([
+    query
+      ? searchPublishedPosts(query, { take: PAGE_SIZE, skip })
+      : Promise.all([
+          countPublishedPosts(),
+          getAllPosts({ take: PAGE_SIZE, skip }),
+        ]).then(([count, list]) => ({ posts: list, total: count })),
+    getAllCategories(),
+    getAllTags(),
+  ]);
+
+  if (postsResult.status === "fulfilled") {
+    posts = postsResult.value.posts;
+    total = postsResult.value.total;
+  } else {
     posts = [];
     total = 0;
+    articlesUnavailable = true;
   }
 
-  try {
-    categories = await getAllCategories();
-  } catch {
-    categories = [];
-  }
-
-  try {
-    tags = await getAllTags();
-  } catch {
-    tags = [];
-  }
+  categories =
+    categoriesResult.status === "fulfilled" ? categoriesResult.value : [];
+  tags = tagsResult.status === "fulfilled" ? tagsResult.value : [];
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const qs = (p: number) => {
@@ -158,6 +154,13 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexProps) {
               </p>
             ) : null}
           </header>
+
+          {articlesUnavailable ? (
+            <p className="mb-8 rounded-[5px] border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+              Published articles are temporarily unavailable. Please try again
+              in a minute.
+            </p>
+          ) : null}
 
           {categories.length > 0 ? (
             <nav

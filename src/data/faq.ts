@@ -37,7 +37,7 @@ export const faqItems: FaqItem[] = [
     category: "agency",
     question: "How much does a website cost in India?",
     answer:
-      "Website cost depends on the number of pages, custom design, ecommerce features, and integrations. Techlyser does not use one fixed package price for every project. After a free consultation, we share a fixed-scope quote so you know the full cost before work starts, with no hidden charges.",
+      "Website cost depends on the number of pages, custom design, ecommerce features, and integrations. Techlyser does not use one fixed package price for every project. After a free consultation, we share a fixed-scope quote so you know the full cost before work starts, with no hidden charges. Read the website cost guide at https://techlyser.com/website-cost-in-indore.",
   },
   {
     id: 2,
@@ -69,7 +69,7 @@ export const faqItems: FaqItem[] = [
     category: "agency",
     question: "Should I choose WordPress, Shopify, or a custom website?",
     answer:
-      "WordPress is a strong fit for a business or content website you want to edit yourself. Shopify is built for online stores, products, and checkout. Next.js or React fits a custom, high-performance website or web app. Techlyser recommends the platform that matches your goals, budget, and who will update the site. We build on WordPress, Next.js, React, Angular, PHP, Shopify, Wix, Squarespace, and TinaCMS.",
+      "WordPress is a strong fit for a business or content website you want to edit yourself. Shopify is built for online stores, products, and checkout. Next.js or React fits a custom, high-performance website or web app. Techlyser recommends the platform that matches your goals, budget, and who will update the site. We build on WordPress, Next.js, React, Angular, PHP, Shopify, Wix, Squarespace, and TinaCMS. See https://techlyser.com/wordpress-vs-shopify.",
   },
   {
     id: 6,
@@ -77,7 +77,7 @@ export const faqItems: FaqItem[] = [
     category: "agency",
     question: "Can you redesign my website without losing Google traffic?",
     answer:
-      "Yes. We keep important URLs where possible, add redirects when a URL must change, and move content carefully. Work happens on a staging copy, so your live website stays available. We test pages, forms, and redirects before launch so visitors and search engines are not left with broken links.",
+      "Yes. We keep important URLs where possible, add redirects when a URL must change, and move content carefully. Work happens on a staging copy, so your live website stays available. We test pages, forms, and redirects before launch so visitors and search engines are not left with broken links. Read https://techlyser.com/redesign-without-losing-google-traffic.",
   },
   {
     id: 7,

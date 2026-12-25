@@ -78,6 +78,8 @@ export default function ContactForm() {
       };
 
       if (response.ok && data.success) {
+        const { trackConversion } = await import("@/lib/track-conversion");
+        trackConversion("contact_submit", { source: "contact_form" });
         setStatus("success");
         setStatusMessage("Your message has been sent successfully!");
         setFormData(emptyForm);

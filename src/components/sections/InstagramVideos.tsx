@@ -44,47 +44,26 @@ function MuteIcon({ muted }: { muted: boolean }) {
   );
 }
 
-function pickAutoplayIndexes(total: number) {
-  const count = Math.random() < 0.5 ? 3 : 4;
-  const indexes = Array.from({ length: total }, (_, index) => index);
-  for (let i = indexes.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [indexes[i], indexes[j]] = [indexes[j], indexes[i]];
-  }
-  return new Set(indexes.slice(0, count));
-}
-
 export default function InstagramVideos() {
   const gridVideoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const modalSliderRef = useRef<HTMLDivElement>(null);
   const modalVideoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   const [mounted, setMounted] = useState(false);
-  const [autoplayIndexes, setAutoplayIndexes] = useState<Set<number>>(
-    () => new Set(),
-  );
   const [modalOpen, setModalOpen] = useState(false);
   const [modalIndex, setModalIndex] = useState(0);
   const [isMuted, setIsMuted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    setAutoplayIndexes(pickAutoplayIndexes(showcaseVideos.length));
   }, []);
 
   useEffect(() => {
-    gridVideoRefs.current.forEach((video, index) => {
+    gridVideoRefs.current.forEach((video) => {
       if (!video) return;
-      video.muted = true;
-      video.loop = true;
-      video.playsInline = true;
-      if (modalOpen || !autoplayIndexes.has(index)) {
-        video.pause();
-        return;
-      }
-      video.play().catch(() => {});
+      video.pause();
     });
-  }, [autoplayIndexes, modalOpen]);
+  }, [modalOpen]);
 
   const openModal = useCallback((index: number) => {
     setModalIndex(index);
@@ -265,13 +244,11 @@ export default function InstagramVideos() {
           />
 
           <div className="showcase-videos__grid">
-            {showcaseVideos.map((video, index) => {
-              const autoplay = autoplayIndexes.has(index);
-              return (
+            {showcaseVideos.map((video, index) => (
                 <button
                   key={video.id}
                   type="button"
-                  className={`showcase-videos__card${autoplay ? " is-playing" : ""}`}
+                  className="showcase-videos__card"
                   aria-label={`Play ${video.title}`}
                   onClick={() => openModal(index)}
                 >
@@ -283,15 +260,15 @@ export default function InstagramVideos() {
                     muted
                     playsInline
                     loop
-                    preload={autoplay ? "auto" : "metadata"}
+                    preload="metadata"
                     aria-hidden
                   />
                   <span className="showcase-videos__play">
                     <PlayIcon />
                   </span>
+                  <span className="showcase-videos__caption">{video.title}</span>
                 </button>
-              );
-            })}
+            ))}
           </div>
         </Container>
       </Section>

@@ -19,7 +19,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Web Design & Development Agency in Indore | Techlyser",
   description:
-    "Techlyser Web Solutions is an Indore-based web design and development agency — WordPress, Next.js, React, Angular, PHP, Shopify, Wix, Squarespace, and TinaCMS — building fast, conversion-focused websites and apps.",
+    "Websites that bring you more enquiries. Techlyser Web Solutions is a web design and development agency in Indore, building WordPress, Shopify, Next.js, and custom websites for businesses in India and worldwide.",
   path: "/",
 });
 

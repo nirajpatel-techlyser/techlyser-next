@@ -1,7 +1,10 @@
+"use client";
+
 import { FaWhatsapp } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { contactInfo } from "@/data/contact";
 import { siteConfig } from "@/lib/seo";
+import { trackConversion } from "@/lib/track-conversion";
 
 type Props = {
   whatsappUrl?: string;
@@ -34,6 +37,7 @@ export default function FloatingContactButtons({
       <div className="pointer-events-none hidden md:flex md:items-end md:justify-between">
         <a
           href={mailtoHref}
+          onClick={() => trackConversion("email_click", { source: "floating" })}
           className={`pointer-events-auto ${buttonClass} bg-primary`}
           aria-label={`Email ${mail}`}
           title={`Email ${mail}`}
@@ -44,6 +48,9 @@ export default function FloatingContactButtons({
           href={whatsapp}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            trackConversion("whatsapp_click", { source: "floating" })
+          }
           className={`pointer-events-auto ${buttonClass} bg-[#25D366]`}
           aria-label="Chat on WhatsApp"
           title="Chat on WhatsApp"
@@ -56,6 +63,7 @@ export default function FloatingContactButtons({
       <div className="pointer-events-none flex flex-col items-end gap-3 md:hidden">
         <a
           href={mailtoHref}
+          onClick={() => trackConversion("email_click", { source: "floating" })}
           className={`pointer-events-auto ${buttonClass} bg-primary`}
           aria-label={`Email ${mail}`}
           title={`Email ${mail}`}
@@ -66,6 +74,9 @@ export default function FloatingContactButtons({
           href={whatsapp}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            trackConversion("whatsapp_click", { source: "floating" })
+          }
           className={`pointer-events-auto ${buttonClass} bg-[#25D366]`}
           aria-label="Chat on WhatsApp"
           title="Chat on WhatsApp"

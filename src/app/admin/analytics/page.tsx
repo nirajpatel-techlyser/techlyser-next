@@ -74,28 +74,36 @@ export default async function SiteAnalyticsPage() {
   const yesterdayStart = startOfDayInZone(1);
 
   // Pageview totals for the public site.
-  const visitCount = await safe("visitCount", () => prisma.pageView.count(), 0);
-  const todayViews = await safe(
-    "todayViews",
-    () => prisma.pageView.count({ where: { createdAt: { gte: todayStart } } }),
-    0,
-  );
-  const yesterdayViews = await safe(
-    "yesterdayViews",
-    () =>
-      prisma.pageView.count({
-        where: {
-          createdAt: { gte: yesterdayStart, lt: todayStart },
-        },
-      }),
-    0,
-  );
-  const recentTimestamps = await safe(
-    "dailyCounts",
-    async () => {
-      const rows = await prisma.$queryRaw<
-        { day: string; views: number }[]
-      >`
+  const visitCount = await safe("visitCount", () => prisma.pageView.count(), -1);
+  const dbUnavailable = visitCount < 0;
+  const todayViews = dbUnavailable
+    ? 0
+    : await safe(
+        "todayViews",
+        () =>
+          prisma.pageView.count({ where: { createdAt: { gte: todayStart } } }),
+        0,
+      );
+  const yesterdayViews = dbUnavailable
+    ? 0
+    : await safe(
+        "yesterdayViews",
+        () =>
+          prisma.pageView.count({
+            where: {
+              createdAt: { gte: yesterdayStart, lt: todayStart },
+            },
+          }),
+        0,
+      );
+  const recentTimestamps = dbUnavailable
+    ? []
+    : await safe(
+        "dailyCounts",
+        async () => {
+          const rows = await prisma.$queryRaw<
+            { day: string; views: number }[]
+          >`
         SELECT
           to_char(
             (("createdAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Asia/Kolkata'),
@@ -107,66 +115,76 @@ export default async function SiteAnalyticsPage() {
         GROUP BY 1
         ORDER BY 1
       `;
-      return rows;
-    },
-    [] as { day: string; views: number }[],
-  );
-  const byCountry = await safe(
-    "byCountry",
-    () =>
-      prisma.pageView.groupBy({
-        by: ["country"],
-        _count: { _all: true },
-        orderBy: { _count: { country: "desc" } },
-        take: 30,
-      }),
-    [],
-  );
-  const byCity = await safe(
-    "byCity",
-    () =>
-      prisma.pageView.groupBy({
-        by: ["country", "city"],
-        _count: { _all: true },
-        orderBy: { _count: { city: "desc" } },
-        take: 40,
-      }),
-    [],
-  );
-  const byPath = await safe(
-    "byPath",
-    () =>
-      prisma.pageView.groupBy({
-        by: ["path"],
-        _count: { _all: true },
-        orderBy: { _count: { path: "desc" } },
-        take: 20,
-      }),
-    [],
-  );
-  const byReferrer = await safe(
-    "byReferrer",
-    () =>
-      prisma.pageView.groupBy({
-        by: ["referrer"],
-        _count: { _all: true },
-        orderBy: { _count: { referrer: "desc" } },
-        take: 30,
-      }),
-    [],
-  );
-  const recentVisits = await safe(
-    "recentVisits",
-    () =>
-      prisma.pageView.findMany({
-        orderBy: { createdAt: "desc" },
-        take: 40,
-        include: {
-          blog: { select: { title: true, slug: true } },
+          return rows;
         },
-      }),
-    [],
-  );
+        [] as { day: string; views: number }[],
+      );
+  const byCountry = dbUnavailable
+    ? []
+    : await safe(
+        "byCountry",
+        () =>
+          prisma.pageView.groupBy({
+            by: ["country"],
+            _count: { _all: true },
+            orderBy: { _count: { country: "desc" } },
+            take: 30,
+          }),
+        [],
+      );
+  const byCity = dbUnavailable
+    ? []
+    : await safe(
+        "byCity",
+        () =>
+          prisma.pageView.groupBy({
+            by: ["country", "city"],
+            _count: { _all: true },
+            orderBy: { _count: { city: "desc" } },
+            take: 40,
+          }),
+        [],
+      );
+  const byPath = dbUnavailable
+    ? []
+    : await safe(
+        "byPath",
+        () =>
+          prisma.pageView.groupBy({
+            by: ["path"],
+            _count: { _all: true },
+            orderBy: { _count: { path: "desc" } },
+            take: 20,
+          }),
+        [],
+      );
+  const byReferrer = dbUnavailable
+    ? []
+    : await safe(
+        "byReferrer",
+        () =>
+          prisma.pageView.groupBy({
+            by: ["referrer"],
+            _count: { _all: true },
+            orderBy: { _count: { referrer: "desc" } },
+            take: 30,
+          }),
+        [],
+      );
+  const recentVisits = dbUnavailable
+    ? []
+    : await safe(
+        "recentVisits",
+        () =>
+          prisma.pageView.findMany({
+            orderBy: { createdAt: "desc" },
+            take: 40,
+            include: {
+              blog: { select: { title: true, slug: true } },
+            },
+          }),
+        [],
+      );
 
   const referrerHosts = new Map<string, number>();
   for (const row of byReferrer) {
@@ -222,6 +240,12 @@ export default async function SiteAnalyticsPage() {
           See where visitors come from and which pages they open — use this to
           plan SEO and content improvements.
         </p>
+        {visitCount < 0 ? (
+          <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            Analytics could not be loaded because the database is unreachable.
+            Wait a minute and refresh this page.
+          </p>
+        ) : null}
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -248,7 +272,9 @@ export default async function SiteAnalyticsPage() {
             <p className="text-sm font-medium text-slate-500">Total Visits</p>
             <Eye className="h-4 w-4 text-violet-600" />
           </div>
-          <p className="mt-3 text-3xl font-bold text-slate-900">{visitCount}</p>
+          <p className="mt-3 text-3xl font-bold text-slate-900">
+            {visitCount < 0 ? "—" : visitCount}
+          </p>
           <p className="mt-1 text-xs text-slate-500">All time</p>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">

@@ -40,34 +40,57 @@ export default async function AdminBlogsPage({
     ],
   };
 
-  const [total, posts] = await Promise.all([
-    prisma.blog.count({ where }),
-    prisma.blog.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      skip: (page - 1) * PAGE_SIZE,
-      take: PAGE_SIZE,
-      select: {
-        id: true,
-        title: true,
-        slug: true,
-        category: true,
-        status: true,
-        views: true,
-        publishedAt: true,
-        createdAt: true,
-        updatedAt: true,
-      },
-    }),
-  ]);
+  let total = 0;
+  let posts: Array<{
+    id: string;
+    title: string;
+    slug: string;
+    category: string | null;
+    status: BlogStatus;
+    views: number;
+    publishedAt: Date | null;
+    createdAt: Date;
+    updatedAt: Date;
+  }> = [];
+  let dbUnavailable = false;
+  try {
+    [total, posts] = await Promise.all([
+      prisma.blog.count({ where }),
+      prisma.blog.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        skip: (page - 1) * PAGE_SIZE,
+        take: PAGE_SIZE,
+        select: {
+          id: true,
+          title: true,
+          slug: true,
+          category: true,
+          status: true,
+          views: true,
+          publishedAt: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+      }),
+    ]);
+  } catch (error) {
+    console.error("[admin/blogs] load failed:", error);
+    dbUnavailable = true;
+  }
 
   const socialRows =
     posts.length === 0
       ? []
-      : await prisma.socialDistribution.findMany({
-          where: { blogId: { in: posts.map((post) => post.id) } },
-          select: { blogId: true, status: true },
-        });
+      : await prisma.socialDistribution
+          .findMany({
+            where: { blogId: { in: posts.map((post) => post.id) } },
+            select: { blogId: true, status: true },
+          })
+          .catch((error) => {
+            console.error("[admin/blogs] social status failed:", error);
+            return [];
+          });
   const socialByBlog = new Map(socialRows.map((row) => [row.blogId, row.status]));
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -83,6 +106,12 @@ export default async function AdminBlogsPage({
             Latest added first (draft or published). Search, filter, edit and
             publish posts.
           </p>
+          {dbUnavailable ? (
+            <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+              The blog list could not be loaded because the database is
+              unreachable. Wait a minute and refresh this page.
+            </p>
+          ) : null}
         </div>
         <Link
           href="/admin/blogs/new"

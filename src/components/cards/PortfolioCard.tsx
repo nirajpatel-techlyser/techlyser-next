@@ -54,7 +54,20 @@ export default function PortfolioCard({ project }: PortfolioCardProps) {
           {project.category}
         </p>
 
-        <p className="mt-3 leading-7 text-slate-600">{project.description}</p>
+        <dl className="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+          <div>
+            <dt className="font-semibold text-slate-900">Client</dt>
+            <dd>{project.title}</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-slate-900">Work done</dt>
+            <dd>{project.category}</dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-slate-900">Project summary</dt>
+            <dd>{project.description}</dd>
+          </div>
+        </dl>
 
         <Button href={project.href} variant="outline" className="mt-3 p-0">
           View Case Study

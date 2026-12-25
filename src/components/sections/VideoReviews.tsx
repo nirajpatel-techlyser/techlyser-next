@@ -132,16 +132,12 @@ function VideoTile({
     }
 
     if (mode === "center") {
-      if (!video.getAttribute("src")) {
+      if (video.getAttribute("src") !== src) {
         video.src = src;
       }
-      video.preload = "auto";
-      const play = () => {
-        video.play().catch(() => {});
-      };
-      if (video.readyState >= 2) play();
-      else video.addEventListener("loadeddata", play, { once: true });
-      return () => video.removeEventListener("loadeddata", play);
+      video.preload = "metadata";
+      pauseAtPoster(video);
+      return;
     }
 
     if (mode === "mobile") {
@@ -202,10 +198,9 @@ function VideoTile({
 
   const itemClass = [
     "video-reviews__item",
-    mode === "center" ? "is-autoplay" : "",
     mode === "hover" ? "video-reviews__item--hover" : "",
-    hoverPlaying || mode === "center" ? "is-playing" : "",
-    mode === "hover" && !hoverPlaying ? "has-poster" : "",
+    hoverPlaying ? "is-playing" : "",
+    !hoverPlaying ? "has-poster" : "",
     className,
   ]
     .filter(Boolean)
@@ -234,7 +229,7 @@ function VideoTile({
         muted
         playsInline
         loop
-        preload="auto"
+        preload="metadata"
         aria-hidden
       />
       <div className="video-reviews__shade" aria-hidden />
@@ -661,7 +656,7 @@ export default function VideoReviews() {
                 <Highlight>real results</Highlight>
               </span>
             }
-            description="Hear directly from founders and teams we’ve helped — short video reviews from websites and digital experiences we’ve designed, built, and scaled."
+            description="Short client review videos from websites and stores we have designed and built. Tap a card to watch. These clips show real project feedback; named case studies are on the portfolio page."
             align="center"
             titleClassName="text-white!"
             descriptionClassName="text-white/60!"

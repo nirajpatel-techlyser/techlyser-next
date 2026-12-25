@@ -1,4 +1,4 @@
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
@@ -11,6 +11,10 @@ const credentialsSchema = z.object({
   email: z.string().email(),
   password: z.string().min(8),
 });
+
+class DatabaseUnavailableError extends CredentialsSignin {
+  code = "DatabaseUnavailable";
+}
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   // Credentials + JWT only — PrismaAdapter is for OAuth/DB sessions and
@@ -60,7 +64,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           };
         } catch (error) {
           console.error("[auth] authorize failed:", error);
-          return null;
+          throw new DatabaseUnavailableError();
         }
       },
     }),

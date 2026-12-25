@@ -3,12 +3,20 @@ import Link from "next/link";
 import { getSiteSettings } from "@/lib/settings";
 import { siteConfig } from "@/lib/seo";
 import { services } from "@/data/services";
+import FooterContactLinks from "@/components/layout/FooterContactLinks";
 
 const companyLinks = [
   { href: "/about", label: "About" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/platforms", label: "Platforms" },
   { href: "/blog", label: "Blogs" },
+  { href: "/resources", label: "Guides" },
+  { href: "/website-cost-in-indore", label: "Website cost in Indore" },
+  { href: "/wordpress-vs-shopify", label: "WordPress vs Shopify" },
+  {
+    href: "/redesign-without-losing-google-traffic",
+    label: "Redesign without losing traffic",
+  },
   { href: "/contact", label: "Contact" },
   { href: "/website-growth-audit", label: "Website Growth Audit" },
 ];
@@ -71,19 +79,7 @@ export default async function SiteFooter() {
               WordPress, Next.js, React, Angular, PHP, Shopify, Wix,
               Squarespace, and TinaCMS.
             </p>
-            <p className="mt-4 text-sm">
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="hover:text-primary"
-              >
-                {siteConfig.email}
-              </a>
-            </p>
-            <p className="mt-1 text-sm">
-              <a href={`tel:${siteConfig.phone}`} className="hover:text-primary">
-                {siteConfig.phoneDisplay}
-              </a>
-            </p>
+            <FooterContactLinks />
             <p className="mt-1 text-sm text-slate-400">
               {siteConfig.address.addressLocality}, Indore,{" "}
               {siteConfig.country}

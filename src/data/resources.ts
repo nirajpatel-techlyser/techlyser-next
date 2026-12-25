@@ -97,6 +97,32 @@ export const resourceClusters: ResourceCluster[] = [
           "Payments, COD, apps, total cost of ownership, and when each platform wins.",
         href: "/shopify-vs-woocommerce-india-2026",
       },
+      {
+        title: "WordPress vs Shopify",
+        description:
+          "When a business website needs WordPress, and when a store needs Shopify.",
+        href: "/wordpress-vs-shopify",
+      },
+    ],
+  },
+  {
+    title: "Website cost and redesigns",
+    description:
+      "Straight answers on website cost in Indore and how to redesign without losing Google traffic.",
+    pillarHref: "/website-cost-in-indore",
+    articles: [
+      {
+        title: "Website cost in Indore",
+        description:
+          "What changes the price, what a quote should include, and how to get a fixed-scope estimate.",
+        href: "/website-cost-in-indore",
+      },
+      {
+        title: "Redesign without losing Google traffic",
+        description:
+          "Keep important URLs, add redirects, and launch from staging.",
+        href: "/redesign-without-losing-google-traffic",
+      },
     ],
   },
 ];

@@ -52,6 +52,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
       changeFrequency: "weekly" as const,
     },
+    {
+      path: "/website-cost-in-indore",
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    },
+    {
+      path: "/wordpress-vs-shopify",
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    },
+    {
+      path: "/redesign-without-losing-google-traffic",
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    },
   ].map((item) => ({
     url: `${baseUrl}${item.path}`,
     lastModified: now,

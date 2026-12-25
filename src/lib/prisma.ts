@@ -7,8 +7,25 @@ const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
+function databaseUrlWithTimeouts() {
+  const raw = process.env.DATABASE_URL;
+  if (!raw) return undefined;
+
+  try {
+    const url = new URL(raw);
+    // Fail faster when Neon is unreachable so admin and blog pages can show an error.
+    url.searchParams.set("connect_timeout", "15");
+    url.searchParams.set("pool_timeout", "15");
+    return url.toString();
+  } catch {
+    return raw;
+  }
+}
+
 function createPrismaClient() {
+  const url = databaseUrlWithTimeouts();
   return new PrismaClient({
+    ...(url ? { datasources: { db: { url } } } : {}),
     log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
   });
 }

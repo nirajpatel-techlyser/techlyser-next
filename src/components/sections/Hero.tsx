@@ -3,7 +3,6 @@ import { ArrowRight, Star } from "lucide-react";
 
 import { Container, Section } from "@/components/ui";
 import HeroServicesBadge from "@/components/sections/HeroServicesBadge";
-import HeroRotatingWord from "@/components/sections/HeroRotatingWord";
 import HeroAuditSearch from "@/components/sections/HeroAuditSearch";
 
 const avatars = [
@@ -57,30 +56,14 @@ export default function Hero() {
         </div>
 
         <h1 className="mx-auto mb-4 max-w-5xl text-balance font-heading text-[2.15rem] font-black leading-[1.05] tracking-tighter text-white sm:text-5xl md:text-6xl lg:text-7xl">
-          Digital Experiences Built to{" "}
-          <span className="relative inline-block">
-            <HeroRotatingWord />
-            <svg
-              className="absolute -bottom-1 left-0 h-3 w-full text-red-500 opacity-40"
-              viewBox="0 0 100 10"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M0 5 Q 50 10 100 5"
-                stroke="currentColor"
-                strokeWidth="2"
-                fill="none"
-              />
-            </svg>
-          </span>
-          .
+          Websites that bring you{" "}
+          <span className="text-red-500">more enquiries</span>.
         </h1>
 
         <p className="mx-auto mb-6 max-w-2xl text-[15px] font-medium leading-relaxed text-white/60 md:mb-8 md:text-xl">
-          We design, develop, and optimize high-performance websites and digital
-          experiences that help businesses grow, deliver better user experiences,
-          and stay ahead in a rapidly evolving digital landscape.
+          Web design and development in Indore for businesses that need a clear,
+          fast website. Techlyser builds on WordPress, Shopify, Next.js, and the
+          platforms that fit your project.
         </p>
 
         <HeroAuditSearch />

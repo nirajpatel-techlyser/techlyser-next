@@ -28,12 +28,20 @@ export default function AdminLoginForm() {
       });
 
       if (result?.error) {
-        const code = result.error;
-        if (code === "CredentialsSignin") {
-          setError("Invalid email or password.");
-        } else if (code === "Configuration") {
+        const code = result.code || result.error;
+        if (code === "DatabaseUnavailable" || result.error === "Callback") {
           setError(
-            "Auth is misconfigured on the server. Check AUTH_SECRET and DATABASE_URL on Vercel.",
+            "Admin cannot reach the database right now. Wait a minute and try again.",
+          );
+        } else if (
+          code === "CredentialsSignin" ||
+          code === "credentials" ||
+          result.error === "CredentialsSignin"
+        ) {
+          setError("Invalid email or password.");
+        } else if (code === "Configuration" || result.error === "Configuration") {
+          setError(
+            "Admin cannot sign in right now. If the database is unreachable, wait a minute and try again.",
           );
         } else {
           setError(`Sign-in failed (${code}). Try again or check server env.`);

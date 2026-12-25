@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Sparkles } from "lucide-react";
+import { trackConversion } from "@/lib/track-conversion";
 
 export default function HeroAuditSearch() {
   const router = useRouter();
@@ -12,6 +13,7 @@ export default function HeroAuditSearch() {
     event.preventDefault();
     const trimmed = url.trim();
     if (!trimmed) return;
+    trackConversion("audit_request", { source: "homepage_hero" });
     router.push(
       `/website-growth-audit?url=${encodeURIComponent(trimmed)}`,
     );

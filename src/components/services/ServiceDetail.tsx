@@ -56,6 +56,12 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
                 >
                   Discuss this service
                 </Link>
+                <Link
+                  href="/portfolio"
+                  className="rounded-[5px] border border-white/15 px-7 py-3.5 text-center font-medium text-hero-fg transition hover:bg-white/5"
+                >
+                  View case studies
+                </Link>
                 {service.slug === "shopify" ? (
                   <Link
                     href={shopifyIndiaHub.path}
@@ -63,14 +69,7 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
                   >
                     Shopify developers India
                   </Link>
-                ) : (
-                  <Link
-                    href="/services"
-                    className="rounded-[5px] border border-white/15 px-7 py-3.5 text-center font-medium text-hero-fg transition hover:bg-white/5"
-                  >
-                    All services
-                  </Link>
-                )}
+                ) : null}
               </div>
             </div>
 
@@ -226,6 +225,53 @@ export default function ServiceDetail({ service }: ServiceDetailProps) {
                 />
               </div>
             ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section className="bg-white py-16 sm:py-20">
+        <Container>
+          <div className="mx-auto mb-10 max-w-3xl">
+            <p className="text-sm font-medium uppercase tracking-[0.28em] text-primary">
+              Useful guides
+            </p>
+            <h2 className="mt-4 font-heading text-3xl font-semibold tracking-tight text-slate-900">
+              Answers buyers ask before they hire
+            </h2>
+            <ul className="mt-6 space-y-3 text-lg leading-8">
+              <li>
+                <Link
+                  href="/website-cost-in-indore"
+                  className="font-medium text-primary hover:underline"
+                >
+                  Website cost in Indore
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/wordpress-vs-shopify"
+                  className="font-medium text-primary hover:underline"
+                >
+                  WordPress vs Shopify
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/redesign-without-losing-google-traffic"
+                  className="font-medium text-primary hover:underline"
+                >
+                  Redesign without losing Google traffic
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/portfolio"
+                  className="font-medium text-primary hover:underline"
+                >
+                  Case studies and recent work
+                </Link>
+              </li>
+            </ul>
           </div>
         </Container>
       </Section>

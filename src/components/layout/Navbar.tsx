@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 import { navigation } from "@/data/navigation";
+import { trackConversion } from "@/lib/track-conversion";
 import HolidayAnnouncement from "@/components/layout/HolidayAnnouncement";
 import HolidayHeaderDecor from "@/components/layout/HolidayHeaderDecor";
 
@@ -68,6 +69,9 @@ export default function Navbar() {
           <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/contact"
+              onClick={() =>
+                trackConversion("consultation_click", { source: "header" })
+              }
               className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-solid-white px-3 py-2 text-[11px] font-semibold text-black transition hover:bg-white/90 sm:px-4 sm:text-sm"
             >
               Book a Free Consultation
@@ -107,7 +111,10 @@ export default function Navbar() {
 
             <Link
               href="/contact"
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                trackConversion("consultation_click", { source: "mobile_menu" });
+                setIsOpen(false);
+              }}
               className="mx-5 mb-5 flex items-center justify-center rounded-full bg-solid-white px-6 py-3 font-semibold text-black transition hover:bg-white/90"
             >
               Book a Free Consultation

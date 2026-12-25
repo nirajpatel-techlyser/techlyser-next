@@ -191,8 +191,9 @@ export function organizationJsonLd(sameAs: string[] = []) {
     ],
     // Service area (not additional offices). Business location remains Rau, Indore.
     areaServed: [
-      { "@type": "Country", name: "India" },
       { "@type": "City", name: "Indore" },
+      { "@type": "Country", name: "India" },
+      { "@type": "Place", name: "Worldwide" },
     ],
     knowsAbout: [
       "Web design and development",
@@ -211,7 +212,7 @@ export function organizationJsonLd(sameAs: string[] = []) {
       "Core Web Vitals",
     ],
     slogan:
-      "Web design & development for growth brands — on the platforms that fit your business.",
+      "Websites that bring you more enquiries. Web design and development in Indore.",
   };
 }
 

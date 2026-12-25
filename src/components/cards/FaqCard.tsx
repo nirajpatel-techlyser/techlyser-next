@@ -1,8 +1,36 @@
 "use client";
 
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 
 import type { FaqItem } from "@/data/faq";
+
+const URL_PATTERN = /(https:\/\/techlyser\.com\/[a-z0-9-]+)/g;
+
+function FaqAnswer({ text }: { text: string }) {
+  const parts = text.split(URL_PATTERN);
+
+  return (
+    <>
+      {parts.map((part, index) => {
+        if (!part.startsWith("https://techlyser.com/")) {
+          return <span key={`${part}-${index}`}>{part}</span>;
+        }
+
+        const href = part.replace("https://techlyser.com", "");
+        return (
+          <Link
+            key={`${part}-${index}`}
+            href={href}
+            className="font-medium text-primary underline-offset-2 hover:underline"
+          >
+            {part}
+          </Link>
+        );
+      })}
+    </>
+  );
+}
 
 interface FaqCardProps {
   item: FaqItem;
@@ -52,22 +80,12 @@ export default function FaqCard({
           <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
         </span>
 
-        <span className="min-w-0 flex-1">
-          <span
-            className={`block text-sm font-semibold leading-snug sm:text-lg ${
-              isDark ? "text-white" : "text-slate-900"
-            }`}
-          >
-            {item.question}
-          </span>
-
-          <p
-            className={`mt-2 text-xs leading-5 sm:mt-3 sm:text-base sm:leading-7 ${
-              isOpen ? "" : "hidden"
-            } ${isDark ? "text-slate-300" : "text-slate-600"}`}
-          >
-            {item.answer}
-          </p>
+        <span
+          className={`min-w-0 flex-1 text-sm font-semibold leading-snug sm:text-lg ${
+            isDark ? "text-white" : "text-slate-900"
+          }`}
+        >
+          {item.question}
         </span>
 
         <span
@@ -89,6 +107,14 @@ export default function FaqCard({
           />
         </span>
       </button>
+
+      <p
+        className={`px-3.5 pb-4 pl-[3.35rem] text-xs leading-5 sm:px-8 sm:pb-6 sm:pl-[4.75rem] sm:text-base sm:leading-7 ${
+          isOpen ? "" : "hidden"
+        } ${isDark ? "text-slate-300" : "text-slate-600"}`}
+      >
+        <FaqAnswer text={item.answer} />
+      </p>
     </div>
   );
 }

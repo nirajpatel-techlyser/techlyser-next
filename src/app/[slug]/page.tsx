@@ -48,6 +48,9 @@ const RESERVED_PATHS = new Set([
   "tag",
   "rss.xml",
   "llms.txt",
+  "website-cost-in-indore",
+  "wordpress-vs-shopify",
+  "redesign-without-losing-google-traffic",
 ]);
 
 export const revalidate = 3600;
@@ -106,10 +109,17 @@ export async function generateMetadata({
       modifiedTime: post.updatedAt || post.date,
       authors: [post.author],
     });
-  } catch {
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    if (message.includes("Post not found")) {
+      return {
+        title: { absolute: "Not Found" },
+        robots: { index: false, follow: false },
+      };
+    }
     return {
-      title: { absolute: "Not Found" },
-      robots: { index: false, follow: false },
+      title: { absolute: "Article temporarily unavailable" },
+      robots: { index: false, follow: true },
     };
   }
 }
@@ -124,8 +134,31 @@ export default async function BlogPostPage({ params }: PageProps) {
   let post;
   try {
     post = await getPostBySlug(slug);
-  } catch {
-    notFound();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    if (message.includes("Post not found")) {
+      notFound();
+    }
+    return (
+      <div className="bg-surface-dark min-h-screen">
+        <Navbar />
+        <Container className="py-24 text-center">
+          <h1 className="text-3xl font-semibold text-white">
+            This article is temporarily unavailable
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-slate-300">
+            The article could not be loaded right now. Please try again in a
+            minute, or browse the other pages on the site.
+          </p>
+          <Link
+            href="/blog"
+            className="btn-brand mt-8 inline-flex rounded-[5px] px-6 py-3"
+          >
+            Back to blog
+          </Link>
+        </Container>
+      </div>
+    );
   }
 
   let related: Awaited<ReturnType<typeof getRelatedPosts>> = [];
