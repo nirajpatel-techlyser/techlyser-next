@@ -61,7 +61,13 @@ export default function InstagramVideos() {
   useEffect(() => {
     gridVideoRefs.current.forEach((video) => {
       if (!video) return;
-      video.pause();
+      if (modalOpen) {
+        video.pause();
+        return;
+      }
+      video.muted = true;
+      video.defaultMuted = true;
+      void video.play().catch(() => {});
     });
   }, [modalOpen]);
 
@@ -240,7 +246,7 @@ export default function InstagramVideos() {
                 See our work in <Highlight>short videos</Highlight>
               </>
             }
-            description="Short videos from websites, stores, and launches we have designed and built. Tap any card to watch it."
+            description="Short videos from websites, stores, and launches we have designed and built. They play muted in the grid. Tap any card to open it."
           />
 
           <div className="showcase-videos__grid">
@@ -258,10 +264,17 @@ export default function InstagramVideos() {
                     }}
                     src={video.src}
                     muted
+                    autoPlay
                     playsInline
                     loop
-                    preload="metadata"
+                    preload="auto"
                     aria-hidden
+                    onLoadedData={(event) => {
+                      if (modalOpen) return;
+                      const video = event.currentTarget;
+                      video.muted = true;
+                      void video.play().catch(() => {});
+                    }}
                   />
                   <span className="showcase-videos__play">
                     <PlayIcon />

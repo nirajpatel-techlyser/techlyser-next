@@ -206,7 +206,10 @@ function VideoTile({
     .filter(Boolean)
     .join(" ");
 
-  const label = title.replace("Client video review", "Client review");
+  const feedbackMatch = title.match(/feedback\s+(\d+)/i);
+  const label = feedbackMatch
+    ? `Client review ${feedbackMatch[1]}`
+    : title.replace("Client video review", "Client review");
 
   return (
     <div

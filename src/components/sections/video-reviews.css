@@ -7,17 +7,17 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  min-height: 280px;
-  padding: 1.5rem 0 0.5rem;
-  overflow: hidden;
+  min-height: 360px;
+  padding: 1.5rem 0 1.25rem;
+  overflow: visible;
 }
 
 .video-reviews__fan-slot {
   position: relative;
   flex: 0 0 auto;
-  width: min(15vw, 148px);
-  height: min(27vw, 258px);
-  margin: 0 -12px;
+  width: min(18vw, 176px);
+  height: min(32vw, 312px);
+  margin: 0 -10px;
   transform-origin: center bottom;
 }
 
@@ -41,8 +41,8 @@
 
 .video-reviews__fan-slot--2 {
   z-index: 4;
-  width: min(20vw, 188px);
-  height: min(35vw, 328px);
+  width: min(24vw, 228px);
+  height: min(42vw, 400px);
 }
 
 .video-reviews__fan-slot--3 {
@@ -73,34 +73,52 @@
 
 @media (min-width: 768px) {
   .video-reviews__fan {
-    min-height: 420px;
+    min-height: 520px;
     padding-top: 2rem;
+    padding-bottom: 1.5rem;
   }
 
   .video-reviews__fan-slot {
-    width: 156px;
-    height: 276px;
-    margin: 0 -18px;
+    width: 188px;
+    height: 334px;
+    margin: 0 -14px;
   }
 
   .video-reviews__fan-slot--2 {
-    width: 198px;
-    height: 348px;
+    width: 236px;
+    height: 418px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .video-reviews__fan {
+    min-height: 560px;
+  }
+
+  .video-reviews__fan-slot {
+    width: 204px;
+    height: 362px;
+    margin: 0 -12px;
+  }
+
+  .video-reviews__fan-slot--2 {
+    width: 252px;
+    height: 446px;
   }
 }
 
 @media (max-width: 639px) {
   .video-reviews__fan {
-    min-height: 230px;
+    min-height: 280px;
     padding-inline: 0.25rem;
   }
 
   .video-reviews__fan-slot {
-    width: 17vw;
-    height: 30vw;
-    min-width: 58px;
-    min-height: 102px;
-    margin: 0 -9px;
+    width: 22vw;
+    height: 39vw;
+    min-width: 74px;
+    min-height: 132px;
+    margin: 0 -8px;
   }
 
   .video-reviews__fan-card {
@@ -108,10 +126,10 @@
   }
 
   .video-reviews__fan-slot--2 {
-    width: 24vw;
-    height: 42vw;
-    min-width: 78px;
-    min-height: 136px;
+    width: 30vw;
+    height: 53vw;
+    min-width: 98px;
+    min-height: 174px;
   }
 
   .video-reviews__fan .video-reviews__play {
@@ -120,15 +138,16 @@
   }
 
   .video-reviews__fan .video-reviews__label {
-    left: 0.4rem;
-    right: 0.4rem;
-    bottom: 0.4rem;
+    left: 0.3rem;
+    right: 0.3rem;
+    bottom: 0.3rem;
   }
 
   .video-reviews__fan .video-reviews__label span {
-    padding: 0.2rem 0.4rem;
-    font-size: 0.52rem;
-    letter-spacing: 0.06em;
+    padding: 0.28rem 0.32rem;
+    font-size: 0.48rem;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
   }
 }
 
@@ -359,6 +378,25 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #0f172a;
+}
+
+.video-reviews__fan .video-reviews__label {
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0.55rem;
+}
+
+.video-reviews__fan .video-reviews__label span {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  border-radius: 0.7rem;
+  padding: 0.42rem 0.45rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
 }
 
 /* Mobile: one video per slide */
