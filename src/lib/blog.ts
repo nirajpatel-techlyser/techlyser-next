@@ -270,13 +270,6 @@ export async function getAdjacentPosts(slug: string) {
   return { previous, next };
 }
 
-export async function incrementPostViews(slug: string) {
-  await prisma.blog.updateMany({
-    where: { slug, status: BlogStatus.PUBLISHED },
-    data: { views: { increment: 1 } },
-  });
-}
-
 export const getAllCategories = cache(async (): Promise<
   { name: string; slug: string; count: number }[]
 > => {

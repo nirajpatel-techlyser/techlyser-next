@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { WebsiteAuditLeadStatus, WebsiteAuditStatus, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { tryDatabase } from "@/lib/db-status";
+import DatabaseNotice from "@/components/admin/DatabaseNotice";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +43,7 @@ export default async function WebsiteAuditsAdminPage({
       : {}),
   };
 
-  const [statusCounts, leadCounts, total, audits] = await Promise.all([
+  const result = await tryDatabase("admin/website-audits", () => Promise.all([
     prisma.websiteAudit.groupBy({ by: ["status"], _count: { _all: true } }),
     prisma.websiteAuditLead.groupBy({ by: ["status"], _count: { _all: true } }),
     prisma.websiteAudit.count({ where }),
@@ -68,7 +70,11 @@ export default async function WebsiteAuditsAdminPage({
         },
       },
     }),
-  ]);
+  ]));
+  if (!result.ok) {
+    return <DatabaseNotice issue={result.issue} title="Website Growth Audits" />;
+  }
+  const [statusCounts, leadCounts, total, audits] = result.data;
 
   const auditCount = (value: WebsiteAuditStatus) =>
     statusCounts.find((row) => row.status === value)?._count._all || 0;

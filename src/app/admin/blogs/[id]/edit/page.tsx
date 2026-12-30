@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { tryDatabase } from "@/lib/db-status";
+import DatabaseNotice from "@/components/admin/DatabaseNotice";
 import BlogForm from "@/components/admin/forms/BlogForm";
 import SocialPublishPanel from "@/components/admin/social/SocialPublishPanel";
 import { LIFECYCLE_LABEL } from "@/social/labels";
@@ -15,12 +17,11 @@ function toLocalInputValue(date: Date | null) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
-export default async function EditBlogPage({ params }: PageProps) {
-  const { id } = await params;
+async function loadBlog(id: string) {
   const blog = await prisma.blog.findUnique({ where: { id } });
 
   if (!blog) {
-    notFound();
+    return null;
   }
 
   const social = await composeSocialPublishView({
@@ -36,6 +37,16 @@ export default async function EditBlogPage({ params }: PageProps) {
     linkedinPagePost: blog.linkedinPagePost || "",
     websiteStatus: blog.status,
   });
+  return { blog, social };
+}
+
+export default async function EditBlogPage({ params }: PageProps) {
+  const { id } = await params;
+  const result = await tryDatabase("admin/blog-edit", () => loadBlog(id));
+
+  if (!result.ok) return <DatabaseNotice issue={result.issue} title="Edit Blog" />;
+  if (!result.data) notFound();
+  const { blog, social } = result.data;
 
   return (
     <div className="space-y-6">

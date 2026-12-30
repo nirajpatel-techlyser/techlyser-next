@@ -28,6 +28,7 @@ export const GEMINI_WRITER_META_SCHEMA = {
       },
     },
     featuredImagePrompt: { type: "string" },
+    category: { type: "string" },
     tags: { type: "array", items: { type: "string" } },
   },
   required: [
@@ -38,6 +39,7 @@ export const GEMINI_WRITER_META_SCHEMA = {
     "excerpt",
     "faqs",
     "featuredImagePrompt",
+    "category",
     "tags",
   ],
 } as const;
@@ -121,6 +123,7 @@ export type GeminiWriterMetaPayload = {
   excerpt: string;
   faqs: { question: string; answer: string }[];
   featuredImagePrompt: string;
+  category: string;
   tags: string[];
 };
 

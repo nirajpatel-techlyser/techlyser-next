@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { tryDatabase } from "@/lib/db-status";
+import DatabaseNotice from "@/components/admin/DatabaseNotice";
 import WebsiteAuditLeadActions from "@/components/admin/website-audits/WebsiteAuditLeadActions";
 import type { AiRecommendation, AuditFinding, CategoryScore } from "@/website-audit/types";
 
@@ -12,13 +14,17 @@ export default async function WebsiteAuditDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const audit = await prisma.websiteAudit.findUnique({
-    where: { id },
-    include: {
-      lead: true,
-      jobs: { orderBy: { createdAt: "desc" }, take: 3 },
-    },
-  });
+  const result = await tryDatabase("admin/website-audit", () =>
+    prisma.websiteAudit.findUnique({
+      where: { id },
+      include: {
+        lead: true,
+        jobs: { orderBy: { createdAt: "desc" }, take: 3 },
+      },
+    }),
+  );
+  if (!result.ok) return <DatabaseNotice issue={result.issue} title="Website audit" />;
+  const audit = result.data;
   if (!audit) notFound();
 
   const categoryScores = (Array.isArray(audit.categoryScores)

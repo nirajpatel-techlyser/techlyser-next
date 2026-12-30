@@ -462,7 +462,7 @@ export async function buildWebsiteMockupPdfBase64(input: MockupBusinessInput) {
     });
 
     // Service cards
-    let cardY = frameY + frameH - 28 - heroH - 90;
+    const cardY = frameY + frameH - 28 - heroH - 90;
     page.drawText("Featured services", {
       x: frameX + 24,
       y: cardY + 58,

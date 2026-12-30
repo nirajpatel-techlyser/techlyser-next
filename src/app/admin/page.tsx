@@ -1,14 +1,9 @@
 import Link from "next/link";
 import { BlogStatus } from "@prisma/client";
-import {
-  Eye,
-  FileText,
-  FilePenLine,
-  Globe2,
-  PlusCircle,
-  Sparkles,
-} from "lucide-react";
+import { CheckCircle2, FileText, FilePenLine, PlusCircle, Sparkles } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { tryDatabase } from "@/lib/db-status";
+import DatabaseNotice from "@/components/admin/DatabaseNotice";
 
 function formatDateTime(value: Date | null) {
   if (!value) return "—";
@@ -21,132 +16,33 @@ function formatDateTime(value: Date | null) {
   }).format(value);
 }
 
-async function safe<T>(label: string, fn: () => Promise<T>, fallback: T): Promise<T> {
-  try {
-    return await fn();
-  } catch (error) {
-    console.error(`[admin/dashboard] ${label} failed:`, error);
-    return fallback;
-  }
-}
-
-export default async function AdminDashboardPage() {
-  const loadAnalytics = true;
-
-  // Blog counts only by default — pageView analytics wake Neon; load on demand.
-  const total = await safe("total", () => prisma.blog.count(), 0);
-  const published = await safe(
-    "published",
-    () => prisma.blog.count({ where: { status: BlogStatus.PUBLISHED } }),
-    0,
-  );
-  const drafts = await safe(
-    "drafts",
-    () => prisma.blog.count({ where: { status: BlogStatus.DRAFT } }),
-    0,
-  );
-  const viewsAgg = await safe(
-    "viewsAgg",
-    () => prisma.blog.aggregate({ _sum: { views: true } }),
-    { _sum: { views: 0 } },
-  );
-  const recent = await safe(
-    "recent",
-    () =>
+async function loadDashboard() {
+  const result = await tryDatabase("admin/dashboard", () => Promise.all([
+      prisma.blog.groupBy({ by: ["status"], _count: { _all: true } }),
       prisma.blog.findMany({
         orderBy: { createdAt: "desc" },
         take: 8,
-        select: {
-          id: true,
-          title: true,
-          slug: true,
-          status: true,
-          views: true,
-          updatedAt: true,
-          createdAt: true,
-          publishedAt: true,
-        },
+        select: { id: true, title: true, slug: true, status: true, createdAt: true },
       }),
-    [],
-  );
+  ]));
+  if (!result.ok) {
+    return { issue: result.issue, total: 0, published: 0, drafts: 0, recent: [] };
+  }
 
-  const visitCount = loadAnalytics
-    ? await safe("visitCount", () => prisma.pageView.count(), 0)
-    : null;
+  const [counts, recent] = result.data;
+  const countOf = (status: BlogStatus) =>
+    counts.find((row) => row.status === status)?._count._all ?? 0;
+  return {
+    issue: null,
+    total: counts.reduce((sum, row) => sum + row._count._all, 0),
+    published: countOf(BlogStatus.PUBLISHED),
+    drafts: countOf(BlogStatus.DRAFT),
+    recent,
+  };
+}
 
-  const recentVisits = loadAnalytics
-    ? await safe(
-        "recentVisits",
-        () =>
-          prisma.pageView.findMany({
-            orderBy: { createdAt: "desc" },
-            take: 12,
-            include: {
-              blog: {
-                select: { title: true, slug: true },
-              },
-            },
-          }),
-        [],
-      )
-    : [];
-
-  const topCountries = loadAnalytics
-    ? await safe(
-        "topCountries",
-        () =>
-          prisma.pageView.groupBy({
-            by: ["country"],
-            _count: { _all: true },
-            orderBy: { _count: { country: "desc" } },
-            take: 8,
-          }),
-        [],
-      )
-    : [];
-
-  const blogViews = loadAnalytics
-    ? await safe(
-        "blogViews",
-        () =>
-          prisma.blog.findMany({
-            where: { status: BlogStatus.PUBLISHED },
-            orderBy: { views: "desc" },
-            take: 5,
-            select: {
-              id: true,
-              title: true,
-              slug: true,
-              views: true,
-            },
-          }),
-        [],
-      )
-    : [];
-
-  const blogIds = blogViews.map((blog) => blog.id);
-  const geoRows =
-    loadAnalytics && blogIds.length
-      ? await safe(
-          "blogGeo",
-          () =>
-            prisma.pageView.groupBy({
-              by: ["blogId", "country", "city"],
-              where: { blogId: { in: blogIds } },
-              _count: { _all: true },
-              orderBy: { _count: { blogId: "desc" } },
-              take: 40,
-            }),
-          [],
-        )
-      : [];
-
-  const blogGeo = blogViews.map((blog) => {
-    const geos = geoRows
-      .filter((row) => row.blogId === blog.id)
-      .slice(0, 3);
-    return { ...blog, geos };
-  });
+export default async function AdminDashboardPage() {
+  const { issue, total, published, drafts, recent } = await loadDashboard();
 
   const stats = [
     {
@@ -159,23 +55,9 @@ export default async function AdminDashboardPage() {
     {
       label: "Published",
       value: published,
-      icon: Sparkles,
+      icon: CheckCircle2,
       tone: "bg-emerald-50 text-emerald-700",
       href: "/admin/blogs?status=PUBLISHED",
-    },
-    {
-      label: "Site Visits",
-      value: visitCount === null ? "—" : visitCount,
-      icon: Globe2,
-      tone: "bg-sky-50 text-sky-700",
-      href: "/admin/analytics",
-    },
-    {
-      label: "Blog Views",
-      value: viewsAgg._sum.views ?? 0,
-      icon: Eye,
-      tone: "bg-violet-50 text-violet-700",
-      href: "/admin/analytics",
     },
     {
       label: "Drafts",
@@ -188,27 +70,33 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="space-y-8">
+      {issue ? <DatabaseNotice issue={issue} /> : null}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">
             Dashboard
           </h1>
-          <p className="mt-2 text-slate-600">
-            Content overview and visitor counts from the public site.
-          </p>
+          <p className="mt-2 text-slate-600">Overview of your blog content.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link
             href="/admin/blogs/new"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-primary-hover"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
           >
             <PlusCircle className="h-4 w-4" />
             New Blog
           </Link>
+          <Link
+            href="/admin/blogs/generate"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-primary-hover"
+          >
+            <Sparkles className="h-4 w-4" />
+            Create with AI
+          </Link>
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-3">
         {stats.map(({ label, value, icon: Icon, tone, href }) => (
           <Link
             key={label}
@@ -221,177 +109,10 @@ export default async function AdminDashboardPage() {
                 <Icon className="h-4 w-4" />
               </span>
             </div>
-            <p className="mt-4 text-3xl font-bold text-slate-900">{value}</p>
+            <p className="mt-4 text-3xl font-bold text-slate-900">{issue ? "—" : value}</p>
             <p className="mt-2 text-xs font-medium text-primary">View details →</p>
           </Link>
         ))}
-      </div>
-
-      <section className="rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-          <div>
-            <h2 className="text-lg font-semibold text-slate-900">
-              Recent Website Visits
-            </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Path, city and country for latest visitors.
-            </p>
-          </div>
-          <Link
-            href="/admin/analytics"
-            className="text-sm font-medium text-primary hover:underline"
-          >
-            Full analytics
-          </Link>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="min-w-full text-left text-sm">
-            <thead className="bg-slate-50 text-slate-500">
-              <tr>
-                <th className="px-5 py-3 font-medium">Page</th>
-                <th className="px-5 py-3 font-medium">City</th>
-                <th className="px-5 py-3 font-medium">Country</th>
-                <th className="px-5 py-3 font-medium">Referrer</th>
-                <th className="px-5 py-3 font-medium">Time</th>
-              </tr>
-            </thead>
-            <tbody>
-              {recentVisits.length === 0 ? (
-                <tr>
-                  <td
-                    colSpan={5}
-                    className="px-5 py-10 text-center text-slate-500"
-                  >
-                    No visits yet. Counts start when someone opens the public
-                    site.
-                  </td>
-                </tr>
-              ) : (
-                recentVisits.map((visit) => (
-                  <tr key={visit.id} className="border-t border-slate-100">
-                    <td className="px-5 py-3 font-medium text-slate-900">
-                      {visit.blog?.title || visit.path}
-                    </td>
-                    <td className="px-5 py-3 text-slate-600">
-                      {visit.city || "—"}
-                    </td>
-                    <td className="px-5 py-3 text-slate-600">
-                      {visit.country || "—"}
-                    </td>
-                    <td className="max-w-[220px] truncate px-5 py-3 text-slate-600">
-                      {visit.referrer || "Direct"}
-                    </td>
-                    <td className="px-5 py-3 text-slate-600">
-                      {formatDateTime(visit.createdAt)}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <div className="grid gap-6 xl:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="border-b border-slate-200 px-5 py-4">
-            <h2 className="text-lg font-semibold text-slate-900">
-              Top Countries
-            </h2>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="min-w-full text-left text-sm">
-              <thead className="bg-slate-50 text-slate-500">
-                <tr>
-                  <th className="px-5 py-3 font-medium">Country</th>
-                  <th className="px-5 py-3 font-medium">Visits</th>
-                </tr>
-              </thead>
-              <tbody>
-                {topCountries.length === 0 ? (
-                  <tr>
-                    <td
-                      colSpan={2}
-                      className="px-5 py-8 text-center text-slate-500"
-                    >
-                      No geo data yet.
-                    </td>
-                  </tr>
-                ) : (
-                  topCountries.map((row) => (
-                    <tr
-                      key={row.country || "unknown"}
-                      className="border-t border-slate-100"
-                    >
-                      <td className="px-5 py-3 text-slate-900">
-                        {row.country || "Unknown"}
-                      </td>
-                      <td className="px-5 py-3 text-slate-600">
-                        {row._count._all}
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section className="rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="border-b border-slate-200 px-5 py-4">
-            <h2 className="text-lg font-semibold text-slate-900">
-              Blog Views by Location
-            </h2>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="min-w-full text-left text-sm">
-              <thead className="bg-slate-50 text-slate-500">
-                <tr>
-                  <th className="px-5 py-3 font-medium">Blog</th>
-                  <th className="px-5 py-3 font-medium">Views</th>
-                  <th className="px-5 py-3 font-medium">Top Locations</th>
-                </tr>
-              </thead>
-              <tbody>
-                {blogGeo.length === 0 ? (
-                  <tr>
-                    <td
-                      colSpan={3}
-                      className="px-5 py-8 text-center text-slate-500"
-                    >
-                      No blog view analytics yet.
-                    </td>
-                  </tr>
-                ) : (
-                  blogGeo.map((blog) => (
-                    <tr key={blog.id} className="border-t border-slate-100">
-                      <td className="px-5 py-3 font-medium text-slate-900">
-                        <Link
-                          href={`/${blog.slug}`}
-                          className="hover:text-primary"
-                          target="_blank"
-                        >
-                          {blog.title}
-                        </Link>
-                      </td>
-                      <td className="px-5 py-3 text-slate-600">{blog.views}</td>
-                      <td className="px-5 py-3 text-slate-600">
-                        {blog.geos.length === 0
-                          ? "—"
-                          : blog.geos
-                              .map(
-                                (geo) =>
-                                  `${geo.city || "—"}, ${geo.country || "Unknown"} (${geo._count._all})`,
-                              )
-                              .join(" · ")}
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </section>
       </div>
 
       <section className="rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -411,7 +132,6 @@ export default async function AdminDashboardPage() {
               <tr>
                 <th className="px-5 py-3 font-medium">Title</th>
                 <th className="px-5 py-3 font-medium">Status</th>
-                <th className="px-5 py-3 font-medium">Views</th>
                 <th className="px-5 py-3 font-medium">Created</th>
                 <th className="px-5 py-3 font-medium">Actions</th>
               </tr>
@@ -419,11 +139,10 @@ export default async function AdminDashboardPage() {
             <tbody>
               {recent.length === 0 ? (
                 <tr>
-                  <td
-                    colSpan={5}
-                    className="px-5 py-10 text-center text-slate-500"
-                  >
-                    No blogs yet. Create your first post.
+                  <td colSpan={4} className="px-5 py-10 text-center text-slate-500">
+                    {issue
+                      ? "Recent posts will appear here when the database is available."
+                      : "No blogs yet. Create your first post."}
                   </td>
                 </tr>
               ) : (
@@ -443,7 +162,6 @@ export default async function AdminDashboardPage() {
                         {post.status}
                       </span>
                     </td>
-                    <td className="px-5 py-3 text-slate-600">{post.views}</td>
                     <td className="px-5 py-3 text-slate-600">
                       {formatDateTime(post.createdAt)}
                     </td>

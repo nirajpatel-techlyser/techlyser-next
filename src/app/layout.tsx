@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Geist_Mono, Nunito, Roboto } from "next/font/google";
-import AnalyticsTracker from "@/components/shared/AnalyticsTracker";
 import {
   MetaPixelNoScript,
   MetaPixelScript,
@@ -147,6 +146,8 @@ export default async function RootLayout({
     >
       <head>{!isAdminRoute ? <MetaPixelScript /> : null}</head>
       <body
+        // Browser extensions add attributes to <body> before hydration.
+        suppressHydrationWarning
         className={`min-h-full flex flex-col font-sans ${
           isAdminRoute
             ? "bg-slate-50 text-slate-900"
@@ -155,7 +156,6 @@ export default async function RootLayout({
       >
         {!isAdminRoute ? <MetaPixelNoScript /> : null}
         {!isAdminRoute ? <SiteConfetti /> : null}
-        <AnalyticsTracker />
         {!isAdminRoute ? (
           <JsonLd
             data={[

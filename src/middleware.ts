@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { getAuthSecret, normalizeAuthEnv } from "@/lib/env";
+import { isLocalAdminBypassAllowed } from "@/lib/local-admin-bypass";
 
 normalizeAuthEnv();
 
@@ -25,10 +26,12 @@ export async function middleware(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-pathname", pathname);
 
-  if (pathname.startsWith("/admin/login")) {
-    const token = await readSessionToken(request);
+  const hasSession = async () =>
+    isLocalAdminBypassAllowed(request.headers) ||
+    Boolean(await readSessionToken(request));
 
-    if (token) {
+  if (pathname.startsWith("/admin/login")) {
+    if (await hasSession()) {
       return NextResponse.redirect(new URL("/admin", request.url));
     }
 
@@ -38,9 +41,7 @@ export async function middleware(request: NextRequest) {
   }
 
   if (pathname.startsWith("/admin")) {
-    const token = await readSessionToken(request);
-
-    if (!token) {
+    if (!(await hasSession())) {
       const loginUrl = new URL("/admin/login", request.url);
       loginUrl.searchParams.set("callbackUrl", pathname);
       return NextResponse.redirect(loginUrl);

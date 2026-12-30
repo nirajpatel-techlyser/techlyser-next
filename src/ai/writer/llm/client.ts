@@ -334,7 +334,7 @@ ${originalUserPrompt}
 Article body:
 ${body.articleMarkdown}
 
-Return JSON with: seoTitle, metaDescription, slug, outline (markdown H2/H3 bullets), excerpt, faqs (4–6), featuredImagePrompt, tags (3–6).`;
+Return JSON with: seoTitle, metaDescription, slug, outline (markdown H2/H3 bullets), excerpt, faqs (4–6), featuredImagePrompt, category, tags (3–6).`;
 }
 
 function buildExtrasPrompt(

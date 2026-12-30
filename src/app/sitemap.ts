@@ -10,6 +10,7 @@ import {
   shopifyIndiaHub,
 } from "@/data/shopify-locations";
 import { siteConfig } from "@/lib/seo";
+import { logDatabaseError } from "@/lib/db-status";
 
 /** Cache sitemap for 1 hour — avoids Vercel timeouts from force-dynamic + full post loads. */
 export const revalidate = 3600;
@@ -111,7 +112,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.7,
       }));
     } else {
-      console.error("[sitemap] posts failed:", postsResult.reason);
+      logDatabaseError("sitemap/posts", postsResult.reason);
     }
 
     if (categoriesResult.status === "fulfilled") {
@@ -122,7 +123,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.65,
       }));
     } else {
-      console.error("[sitemap] categories failed:", categoriesResult.reason);
+      logDatabaseError("sitemap/categories", categoriesResult.reason);
     }
 
     if (tagsResult.status === "fulfilled") {
@@ -133,7 +134,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.55,
       }));
     } else {
-      console.error("[sitemap] tags failed:", tagsResult.reason);
+      logDatabaseError("sitemap/tags", tagsResult.reason);
     }
   } catch (error) {
     console.error("[sitemap] unexpected failure:", error);

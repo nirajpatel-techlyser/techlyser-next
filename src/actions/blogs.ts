@@ -6,6 +6,7 @@ import { BlogStatus } from "@prisma/client";
 import { z } from "zod";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { logDatabaseError, tryDatabaseWrite } from "@/lib/db-status";
 
 const blogSchema = z.object({
   title: z.string().min(3),
@@ -48,10 +49,20 @@ async function requireAdmin() {
   return session;
 }
 
+function invalidInput(error: z.ZodError) {
+  const issue = error.issues[0];
+  const field = issue?.path.join(".") || "form";
+  return { success: false as const, error: `Check the ${field} field: ${issue?.message}` };
+}
+
 export async function createBlog(raw: BlogInput) {
   await requireAdmin();
-  const data = blogSchema.parse(raw);
+  const parsed = blogSchema.safeParse(raw);
+  if (!parsed.success) return invalidInput(parsed.error);
+  return tryDatabaseWrite("blogs/create", () => insertBlog(parsed.data));
+}
 
+async function insertBlog(data: BlogInput) {
   const existing = await prisma.blog.findUnique({ where: { slug: data.slug } });
   if (existing) {
     return { success: false as const, error: "Slug already exists." };
@@ -93,8 +104,12 @@ export async function createBlog(raw: BlogInput) {
 
 export async function updateBlog(id: string, raw: BlogInput) {
   await requireAdmin();
-  const data = blogSchema.parse(raw);
+  const parsed = blogSchema.safeParse(raw);
+  if (!parsed.success) return invalidInput(parsed.error);
+  return tryDatabaseWrite("blogs/update", () => saveBlog(id, parsed.data));
+}
 
+async function saveBlog(id: string, data: BlogInput) {
   const conflict = await prisma.blog.findFirst({
     where: { slug: data.slug, NOT: { id } },
   });
@@ -146,7 +161,12 @@ export async function updateBlog(id: string, raw: BlogInput) {
 
 export async function deleteBlog(id: string) {
   await requireAdmin();
-  const blog = await prisma.blog.delete({ where: { id } });
+  const deleted = await tryDatabaseWrite("blogs/delete", async () => ({
+    success: true as const,
+    blog: await prisma.blog.delete({ where: { id }, select: { slug: true } }),
+  }));
+  if (!deleted.success) return deleted;
+  const { blog } = deleted;
   revalidatePath("/blog");
   revalidatePath(`/${blog.slug}`);
   revalidatePath("/admin");
@@ -156,10 +176,24 @@ export async function deleteBlog(id: string) {
 
 export async function duplicateBlog(id: string) {
   await requireAdmin();
-  const blog = await prisma.blog.findUnique({ where: { id } });
-  if (!blog) {
+  let copyId: string | null;
+  try {
+    copyId = await copyBlog(id);
+  } catch (error) {
+    logDatabaseError("blogs/duplicate", error);
+    return { success: false as const, error: "Could not duplicate this blog. Please try again." };
+  }
+  if (!copyId) {
     return { success: false as const, error: "Blog not found." };
   }
+
+  revalidatePath("/admin/blogs");
+  redirect(`/admin/blogs/${copyId}/edit`);
+}
+
+async function copyBlog(id: string) {
+  const blog = await prisma.blog.findUnique({ where: { id } });
+  if (!blog) return null;
 
   const baseSlug = `${blog.slug}-copy`;
   let slug = baseSlug;
@@ -191,6 +225,5 @@ export async function duplicateBlog(id: string) {
     },
   });
 
-  revalidatePath("/admin/blogs");
-  redirect(`/admin/blogs/${copy.id}/edit`);
+  return copy.id;
 }

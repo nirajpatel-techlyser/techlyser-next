@@ -11,6 +11,7 @@ import ReadingTime from "@/components/blog/ReadingTime";
 import JsonLd from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui";
 import { prisma } from "@/lib/prisma";
+import { logDatabaseError } from "@/lib/db-status";
 import {
   getAdjacentPosts,
   getPostBySlug,
@@ -176,13 +177,13 @@ export default async function BlogPostPage({ params }: PageProps) {
   try {
     related = await getRelatedPosts(slug, post.categories[0], 3);
   } catch (error) {
-    console.error("[blog] related posts failed:", error);
+    logDatabaseError("blog/related", error);
   }
 
   try {
     adjacent = await getAdjacentPosts(slug);
   } catch (error) {
-    console.error("[blog] adjacent posts failed:", error);
+    logDatabaseError("blog/adjacent", error);
   }
 
   if (post.id && post.commentsEnabled) {
@@ -199,7 +200,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         },
       });
     } catch (error) {
-      console.error("[blog] comments failed:", error);
+      logDatabaseError("blog/comments", error);
     }
   }
 

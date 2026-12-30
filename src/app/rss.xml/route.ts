@@ -1,4 +1,5 @@
 import { getRssPosts } from "@/lib/blog";
+import { logDatabaseError } from "@/lib/db-status";
 import { unstable_cache } from "next/cache";
 import { connection } from "next/server";
 
@@ -20,7 +21,7 @@ export async function GET() {
   try {
     posts = await getCachedRssPosts();
   } catch (error) {
-    console.error("RSS feed failed to load posts:", error);
+    logDatabaseError("rss", error);
   }
 
   const items = posts

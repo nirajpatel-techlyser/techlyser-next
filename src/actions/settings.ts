@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
+import { tryDatabaseWrite } from "@/lib/db-status";
 import { SITE_THEMES, type SiteThemeMode } from "@/lib/theme";
 
 const themeSchema = z.enum(SITE_THEMES);
@@ -51,11 +52,15 @@ export async function updateSiteTheme(theme: SiteThemeMode) {
     return { success: false as const, error: "Invalid theme" };
   }
 
-  await prisma.siteSettings.upsert({
-    where: { id: "default" },
-    create: { id: "default", theme: parsed.data },
-    update: { theme: parsed.data },
+  const saved = await tryDatabaseWrite("settings/theme", async () => {
+    await prisma.siteSettings.upsert({
+      where: { id: "default" },
+      create: { id: "default", theme: parsed.data },
+      update: { theme: parsed.data },
+    });
+    return { success: true as const };
   });
+  if (!saved.success) return saved;
 
   revalidatePath("/", "layout");
   revalidatePath("/admin/settings");
@@ -85,11 +90,15 @@ export async function updateSocialLinks(raw: SocialLinksInput) {
     linkedinUrl: normalizeSocialUrl(parsed.data.linkedinUrl),
   };
 
-  await prisma.siteSettings.upsert({
-    where: { id: "default" },
-    create: { id: "default", theme: "DARK", ...data },
-    update: data,
+  const saved = await tryDatabaseWrite("settings/social", async () => {
+    await prisma.siteSettings.upsert({
+      where: { id: "default" },
+      create: { id: "default", theme: "DARK", ...data },
+      update: data,
+    });
+    return { success: true as const };
   });
+  if (!saved.success) return saved;
 
   revalidatePath("/", "layout");
   revalidatePath("/admin/settings");

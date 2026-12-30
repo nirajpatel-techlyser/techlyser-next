@@ -7,16 +7,20 @@ import AdminSidebar from "@/components/admin/AdminSidebar";
 
 type AdminChromeProps = {
   email?: string | null;
+  localBypass?: boolean;
   children: React.ReactNode;
 };
 
-export default function AdminChrome({ email, children }: AdminChromeProps) {
+export default function AdminChrome({
+  email,
+  localBypass = false,
+  children,
+}: AdminChromeProps) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  // The menu stays open only on the page where it was opened.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (next: boolean) => setOpenOn(next ? pathname : null);
 
   useEffect(() => {
     if (!open) return;
@@ -30,7 +34,7 @@ export default function AdminChrome({ email, children }: AdminChromeProps) {
   return (
     <div className="admin-shell flex min-h-screen bg-slate-50 text-slate-900">
       <div className="sticky top-0 hidden h-screen md:block">
-        <AdminSidebar />
+        <AdminSidebar localBypass={localBypass} />
       </div>
 
       {open ? (
@@ -42,7 +46,10 @@ export default function AdminChrome({ email, children }: AdminChromeProps) {
             onClick={() => setOpen(false)}
           />
           <div className="relative z-10 h-full w-[min(18rem,86vw)] shadow-xl">
-            <AdminSidebar onNavigate={() => setOpen(false)} />
+            <AdminSidebar
+              onNavigate={() => setOpen(false)}
+              localBypass={localBypass}
+            />
           </div>
         </div>
       ) : null}
@@ -64,7 +71,7 @@ export default function AdminChrome({ email, children }: AdminChromeProps) {
                   Content Management
                 </p>
                 <p className="truncate text-sm text-slate-700">
-                  Signed in as{" "}
+                  {localBypass ? "Local admin (login skipped): " : "Signed in as "}
                   <span className="font-semibold text-slate-900">{email}</span>
                 </p>
               </div>

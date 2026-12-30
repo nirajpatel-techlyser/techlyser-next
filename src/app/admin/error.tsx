@@ -1,18 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
-
 export default function AdminError({
-  error,
-  reset,
+  unstable_retry,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  unstable_retry: () => void;
 }) {
-  useEffect(() => {
-    console.error("[admin-error]", error);
-  }, [error]);
-
   return (
     <div className="admin-shell mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-6 py-16 text-center">
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
@@ -22,12 +15,12 @@ export default function AdminError({
         This admin page could not load
       </h1>
       <p className="mt-3 text-slate-600">
-        Blogs, analytics, and other admin tools need the database. If the
-        database is waking up or unreachable, wait a minute and try again.
+        Something went wrong while loading this page. Please try again in a
+        minute.
       </p>
       <button
         type="button"
-        onClick={reset}
+        onClick={() => unstable_retry()}
         className="mt-8 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white"
       >
         Try again

@@ -1,10 +1,16 @@
-import type { WriterLength } from "./types";
+export const WRITER_TARGET_WORDS = 1500;
 
-export const WRITER_LENGTH_WORD_TARGETS: Record<WriterLength, number> = {
-  short: 900,
-  medium: 1500,
-  long: 2500,
-};
+/** Categories the writer picks from, so new posts join existing category pages. */
+export const WRITER_CATEGORIES = [
+  "Web Development",
+  "Web Design & UX",
+  "Ecommerce",
+  "Shopify",
+  "WordPress",
+  "SEO",
+  "AI",
+  "Business & Technology",
+] as const;
 
 export type LlmProviderId = "gemini" | "groq" | "openai";
 

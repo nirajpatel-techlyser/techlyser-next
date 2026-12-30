@@ -13,7 +13,6 @@ export type BlogListItem = {
   slug: string;
   category: string | null;
   status: BlogStatus;
-  views: number;
   publishedAt: string | null;
   createdAt: string;
   updatedAt: string;
@@ -42,7 +41,6 @@ export default function BlogTable({ posts }: { posts: BlogListItem[] }) {
             <th className="px-5 py-3 font-medium">Category</th>
             <th className="px-5 py-3 font-medium">Status</th>
             <th className="px-5 py-3 font-medium">Social</th>
-            <th className="px-5 py-3 font-medium">Views</th>
             <th className="px-5 py-3 font-medium">Created</th>
             <th className="px-5 py-3 font-medium">Published</th>
             <th className="px-5 py-3 font-medium">Actions</th>
@@ -51,7 +49,7 @@ export default function BlogTable({ posts }: { posts: BlogListItem[] }) {
         <tbody>
           {posts.length === 0 ? (
             <tr>
-              <td colSpan={8} className="px-5 py-12 text-center text-slate-500">
+              <td colSpan={7} className="px-5 py-12 text-center text-slate-500">
                 No blogs found.
               </td>
             </tr>
@@ -79,15 +77,6 @@ export default function BlogTable({ posts }: { posts: BlogListItem[] }) {
                 <td className="px-5 py-3 text-xs font-semibold text-slate-600">
                   {post.socialStatus ? LIFECYCLE_LABEL[post.socialStatus] || post.socialStatus : "—"}
                 </td>
-                <td className="px-5 py-3">
-                  <Link
-                    href={`/admin/blogs/${post.id}/analytics`}
-                    className="inline-flex items-center rounded-lg bg-violet-50 px-2.5 py-1 font-semibold text-violet-700 transition hover:bg-violet-100 hover:underline"
-                    title="View city/country visit details"
-                  >
-                    {post.views}
-                  </Link>
-                </td>
                 <td className="px-5 py-3 text-slate-600">
                   {formatDate(post.createdAt)}
                 </td>
@@ -96,12 +85,6 @@ export default function BlogTable({ posts }: { posts: BlogListItem[] }) {
                 </td>
                 <td className="px-5 py-3">
                   <div className="flex flex-wrap gap-3">
-                    <Link
-                      href={`/admin/blogs/${post.id}/analytics`}
-                      className="font-medium text-violet-700 hover:underline"
-                    >
-                      Analytics
-                    </Link>
                     <Link
                       href={`/admin/blogs/${post.id}/edit`}
                       className="font-medium text-primary hover:underline"
@@ -120,7 +103,8 @@ export default function BlogTable({ posts }: { posts: BlogListItem[] }) {
                       disabled={pending}
                       onClick={() =>
                         startTransition(async () => {
-                          await duplicateBlog(post.id);
+                          const result = await duplicateBlog(post.id);
+                          if (result && !result.success) alert(result.error);
                         })
                       }
                       className="font-medium text-slate-600 hover:underline disabled:opacity-50"
@@ -133,7 +117,8 @@ export default function BlogTable({ posts }: { posts: BlogListItem[] }) {
                       onClick={() => {
                         if (!confirm("Delete this blog?")) return;
                         startTransition(async () => {
-                          await deleteBlog(post.id);
+                          const result = await deleteBlog(post.id);
+                          if (!result.success) alert(result.error);
                           router.refresh();
                         });
                       }}

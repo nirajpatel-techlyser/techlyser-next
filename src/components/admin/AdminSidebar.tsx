@@ -4,16 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import {
-  BarChart3,
-  Bot,
-  CalendarRange,
   FileText,
   LayoutDashboard,
-  Users,
   LogOut,
-  PenLine,
   PlusCircle,
-  Search,
   Settings,
   Share2,
   Sparkles,
@@ -22,30 +16,32 @@ import {
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/ai", label: "AI Studio", icon: Bot },
-  { href: "/admin/ai/planner", label: "Content Planner", icon: CalendarRange },
-  { href: "/admin/ai/writer", label: "AI Writer", icon: PenLine },
-  { href: "/admin/ai/seo", label: "SEO + GEO", icon: Search },
-  { href: "/admin/ai/autopilot", label: "Daily Autopilot", icon: Sparkles },
-  { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/admin/blogs", label: "Blogs", icon: FileText },
-  {
-    href: "/admin/business-opportunities",
-    label: "Business opportunities",
-    icon: Users,
-  },
+  { href: "/admin/blogs/generate", label: "Create with AI", icon: Sparkles },
+  { href: "/admin/blogs/new", label: "New Blog", icon: PlusCircle },
   { href: "/admin/website-audits", label: "Website audits", icon: ClipboardCheck },
   { href: "/admin/social/accounts", label: "Social accounts", icon: Share2 },
   { href: "/admin/settings", label: "Settings", icon: Settings },
-  { href: "/admin/blogs/new", label: "New Blog", icon: PlusCircle },
 ];
 
 type AdminSidebarProps = {
   onNavigate?: () => void;
+  localBypass?: boolean;
 };
 
-export default function AdminSidebar({ onNavigate }: AdminSidebarProps = {}) {
+export default function AdminSidebar({
+  onNavigate,
+  localBypass = false,
+}: AdminSidebarProps = {}) {
   const pathname = usePathname();
+  // Highlight only the most specific match, e.g. "New Blog" over "Blogs".
+  const activeHref = navItems
+    .map((item) => item.href)
+    .filter(
+      (href) =>
+        pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`)),
+    )
+    .sort((a, b) => b.length - a.length)[0];
 
   return (
     <aside className="flex h-full w-full flex-col border-r border-slate-200 bg-white md:w-64">
@@ -58,10 +54,7 @@ export default function AdminSidebar({ onNavigate }: AdminSidebarProps = {}) {
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
         {navItems.map(({ href, label, icon: Icon }) => {
-          const active =
-            href === "/admin"
-              ? pathname === "/admin"
-              : pathname === href || pathname.startsWith(`${href}/`);
+          const active = href === activeHref;
 
           return (
             <Link
@@ -82,14 +75,20 @@ export default function AdminSidebar({ onNavigate }: AdminSidebarProps = {}) {
       </nav>
 
       <div className="border-t border-slate-200 p-3">
-        <button
-          type="button"
-          onClick={() => signOut({ callbackUrl: "/admin/login" })}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-red-50 hover:text-red-600"
-        >
-          <LogOut className="h-4 w-4" />
-          Sign out
-        </button>
+        {localBypass ? (
+          <p className="px-3 py-2.5 text-sm text-slate-500">
+            Login is skipped on this computer only.
+          </p>
+        ) : (
+          <button
+            type="button"
+            onClick={() => signOut({ callbackUrl: "/admin/login" })}
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-red-50 hover:text-red-600"
+          >
+            <LogOut className="h-4 w-4" />
+            Sign out
+          </button>
+        )}
       </div>
     </aside>
   );

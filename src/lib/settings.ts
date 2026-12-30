@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
+import { logDatabaseError, tryDatabase } from "@/lib/db-status";
 import { DEFAULT_SITE_THEME, type SiteThemeMode } from "@/lib/theme";
 import { isDbSiteSettingsEnabled } from "@/lib/runtime-flags";
 
@@ -65,20 +66,19 @@ async function loadSiteSettingsFromDb(): Promise<PublicSiteSettings> {
   };
 }
 
-/**
- * Public pages: defaults only unless ENABLE_DB_SITE_SETTINGS=true.
- * Admin can force DB read via { fromDb: true }.
- */
-export const getSiteSettings = cache(
-  async (options?: { fromDb?: boolean }): Promise<PublicSiteSettings> => {
-    const fromDb = Boolean(options?.fromDb) || isDbSiteSettingsEnabled();
-    if (!fromDb) return DEFAULTS;
+/** Public pages: defaults only unless ENABLE_DB_SITE_SETTINGS=true. */
+export const getSiteSettings = cache(async (): Promise<PublicSiteSettings> => {
+  if (!isDbSiteSettingsEnabled()) return DEFAULTS;
 
-    try {
-      return await loadSiteSettingsFromDb();
-    } catch (error) {
-      console.error("Failed to load site settings:", error);
-      return DEFAULTS;
-    }
-  },
-);
+  try {
+    return await loadSiteSettingsFromDb();
+  } catch (error) {
+    logDatabaseError("settings", error);
+    return DEFAULTS;
+  }
+});
+
+/** Admin always reads the saved values, so defaults never overwrite them. */
+export function getAdminSiteSettings() {
+  return tryDatabase("admin/settings", loadSiteSettingsFromDb);
+}

@@ -103,6 +103,12 @@ const nextConfig: NextConfig = {
         destination: "https://techlyser.com/:path*",
         permanent: true,
       },
+      // Retired admin sections
+      { source: "/admin/ai/:path*", destination: "/admin/blogs/generate", permanent: false },
+      { source: "/admin/analytics", destination: "/admin", permanent: false },
+      { source: "/admin/blogs/:id/analytics", destination: "/admin/blogs", permanent: false },
+      { source: "/admin/business-opportunities/:path*", destination: "/admin", permanent: false },
+      { source: "/admin/lead-generation/:path*", destination: "/admin", permanent: false },
       {
         source: "/home",
         destination: "/",

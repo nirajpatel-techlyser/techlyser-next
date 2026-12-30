@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import AdminChrome from "@/components/admin/AdminChrome";
 import AuthProvider from "@/components/admin/AuthProvider";
+import { isLocalAdminBypassAllowed } from "@/lib/local-admin-bypass";
 
 export const metadata: Metadata = {
   robots: {
@@ -36,7 +37,10 @@ export default async function AdminLayout({
 
   return (
     <AuthProvider>
-      <AdminChrome email={session.user.email}>
+      <AdminChrome
+        email={session.user.email}
+        localBypass={isLocalAdminBypassAllowed(headerList)}
+      >
         {children}
       </AdminChrome>
     </AuthProvider>

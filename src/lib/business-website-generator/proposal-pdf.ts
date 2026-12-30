@@ -305,7 +305,7 @@ function drawLandingDesktopPage(
   });
 
   // Service cards
-  let cardY = frameY + frameH - 26 - heroH - 110;
+  const cardY = frameY + frameH - 26 - heroH - 110;
   page.drawText(pdfSafeText(copy.servicesTitle, "What we offer").slice(0, 40), {
     x: frameX + 20,
     y: cardY + 78,
@@ -371,7 +371,7 @@ function drawLandingDesktopPage(
 }
 
 async function ensureReadyConcept(businessOpportunityId: string) {
-  let concept = await getLatestConcept(businessOpportunityId);
+  const concept = await getLatestConcept(businessOpportunityId);
   if (concept && concept.generationStatus === "READY" && concept.generatedHtml.length > 400) {
     return concept;
   }

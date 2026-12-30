@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { tryDatabase } from "@/lib/db-status";
+import DatabaseNotice from "@/components/admin/DatabaseNotice";
 import DisconnectAccountButton from "@/components/admin/social/DisconnectAccountButton";
 import { oauthConfigured } from "@/social/oauth-config";
 import { PLATFORM_LABEL } from "@/social/labels";
@@ -18,7 +20,7 @@ export default async function SocialAccountsPage({
   searchParams: Promise<{ error?: string; connected?: string }>;
 }) {
   const params = await searchParams;
-  const accounts = await prisma.socialAccount.findMany({
+  const result = await tryDatabase("admin/social", () => prisma.socialAccount.findMany({
     select: {
       id: true,
       platform: true,
@@ -28,7 +30,9 @@ export default async function SocialAccountsPage({
     },
     orderBy: { updatedAt: "desc" },
     take: 12,
-  });
+  }));
+  if (!result.ok) return <DatabaseNotice issue={result.issue} title="Social accounts" />;
+  const accounts = result.data;
   const notice = params.error?.slice(0, 240);
   const connected = params.connected;
 

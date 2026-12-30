@@ -1,9 +1,15 @@
-import NextAuth, { CredentialsSignin } from "next-auth";
+import NextAuth, { CredentialsSignin, type Session } from "next-auth";
+import { headers } from "next/headers";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { getAuthSecret, normalizeAuthEnv } from "@/lib/env";
+import { logDatabaseError } from "@/lib/db-status";
+import { getAuthSecret, normalizeAuthEnv, stripEnvQuotes } from "@/lib/env";
+import {
+  isLocalAdminBypassAllowed,
+  isLocalAdminBypassEnabled,
+} from "@/lib/local-admin-bypass";
 
 normalizeAuthEnv();
 
@@ -16,7 +22,7 @@ class DatabaseUnavailableError extends CredentialsSignin {
   code = "DatabaseUnavailable";
 }
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
+const nextAuth = NextAuth({
   // Credentials + JWT only — PrismaAdapter is for OAuth/DB sessions and
   // can break email/password sign-in in Auth.js v5.
   session: { strategy: "jwt" },
@@ -63,7 +69,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             role: user.role,
           };
         } catch (error) {
-          console.error("[auth] authorize failed:", error);
+          logDatabaseError("auth", error);
           throw new DatabaseUnavailableError();
         }
       },
@@ -86,3 +92,24 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
 });
+
+export const { handlers, signIn, signOut } = nextAuth;
+
+function localAdminSession(): Session {
+  return {
+    user: {
+      id: "local-admin",
+      email: stripEnvQuotes(process.env.ADMIN_EMAIL) ?? "admin@localhost",
+      name: stripEnvQuotes(process.env.ADMIN_NAME) ?? "Local Admin",
+      role: "ADMIN",
+    },
+    expires: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+  };
+}
+
+export async function auth(): Promise<Session | null> {
+  if (isLocalAdminBypassEnabled() && isLocalAdminBypassAllowed(await headers())) {
+    return localAdminSession();
+  }
+  return nextAuth.auth();
+}

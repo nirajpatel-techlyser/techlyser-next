@@ -123,9 +123,13 @@ export default function BlogForm({ initialValues }: BlogFormProps) {
     setSavedMsg("");
     startTransition(async () => {
       const payload = buildPayload(status);
-      const result = values.id
-        ? await updateBlog(values.id, payload)
-        : await createBlog(payload);
+      const result = await (values.id
+        ? updateBlog(values.id, payload)
+        : createBlog(payload)
+      ).catch(() => ({
+        success: false as const,
+        error: "Could not save the blog. Your changes are still here, please try again.",
+      }));
 
       if (!result.success) {
         setError(result.error || "Something went wrong");

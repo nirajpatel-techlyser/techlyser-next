@@ -26,7 +26,8 @@ function createPrismaClient() {
   const url = databaseUrlWithTimeouts();
   return new PrismaClient({
     ...(url ? { datasources: { db: { url } } } : {}),
-    log: process.env.NODE_ENV === "development" ? ["error", "warn"] : ["error"],
+    // Callers log failures themselves; Prisma's own logging would duplicate them.
+    log: process.env.NODE_ENV === "development" ? ["warn"] : ["error"],
   });
 }
 

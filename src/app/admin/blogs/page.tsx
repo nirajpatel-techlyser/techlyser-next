@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { BlogStatus } from "@prisma/client";
-import { PlusCircle } from "lucide-react";
+import { PlusCircle, Sparkles } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { logDatabaseError, tryDatabase } from "@/lib/db-status";
+import DatabaseNotice from "@/components/admin/DatabaseNotice";
 import BlogTable from "@/components/admin/tables/BlogTable";
 
 type SearchParams = Promise<{
@@ -40,21 +42,7 @@ export default async function AdminBlogsPage({
     ],
   };
 
-  let total = 0;
-  let posts: Array<{
-    id: string;
-    title: string;
-    slug: string;
-    category: string | null;
-    status: BlogStatus;
-    views: number;
-    publishedAt: Date | null;
-    createdAt: Date;
-    updatedAt: Date;
-  }> = [];
-  let dbUnavailable = false;
-  try {
-    [total, posts] = await Promise.all([
+  const result = await tryDatabase("admin/blogs", () => Promise.all([
       prisma.blog.count({ where }),
       prisma.blog.findMany({
         where,
@@ -67,17 +55,13 @@ export default async function AdminBlogsPage({
           slug: true,
           category: true,
           status: true,
-          views: true,
           publishedAt: true,
           createdAt: true,
           updatedAt: true,
         },
       }),
-    ]);
-  } catch (error) {
-    console.error("[admin/blogs] load failed:", error);
-    dbUnavailable = true;
-  }
+  ]));
+  const [total, posts] = result.ok ? result.data : [0, []];
 
   const socialRows =
     posts.length === 0
@@ -88,7 +72,7 @@ export default async function AdminBlogsPage({
             select: { blogId: true, status: true },
           })
           .catch((error) => {
-            console.error("[admin/blogs] social status failed:", error);
+            logDatabaseError("admin/blogs-social", error);
             return [];
           });
   const socialByBlog = new Map(socialRows.map((row) => [row.blogId, row.status]));
@@ -106,21 +90,26 @@ export default async function AdminBlogsPage({
             Latest added first (draft or published). Search, filter, edit and
             publish posts.
           </p>
-          {dbUnavailable ? (
-            <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-              The blog list could not be loaded because the database is
-              unreachable. Wait a minute and refresh this page.
-            </p>
-          ) : null}
         </div>
-        <Link
-          href="/admin/blogs/new"
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-primary-hover"
-        >
-          <PlusCircle className="h-4 w-4" />
-          New Blog
-        </Link>
+        <div className="flex shrink-0 flex-wrap gap-3">
+          <Link
+            href="/admin/blogs/new"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+          >
+            <PlusCircle className="h-4 w-4" />
+            New Blog
+          </Link>
+          <Link
+            href="/admin/blogs/generate"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-primary-hover"
+          >
+            <Sparkles className="h-4 w-4" />
+            Create with AI
+          </Link>
+        </div>
       </div>
+
+      {result.ok ? null : <DatabaseNotice issue={result.issue} />}
 
       <form className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row">
         <input
