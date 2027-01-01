@@ -43,7 +43,7 @@ export default function FAQ({ items, category }: FAQProps) {
           align="center"
         />
 
-        <div className="mt-6 overflow-hidden rounded-xl border border-white/15 bg-black shadow-sm sm:mt-10 sm:rounded-2xl lg:mt-14">
+        <div className="mt-6 overflow-hidden rounded-xl border border-white/15 bg-background shadow-sm sm:mt-10 sm:rounded-2xl lg:mt-14">
           {data.map((item) => (
             <FaqCard
               key={item.id}

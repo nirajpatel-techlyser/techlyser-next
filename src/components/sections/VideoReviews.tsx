@@ -648,7 +648,7 @@ export default function VideoReviews() {
     <>
       <Section
         id="video-reviews"
-        className="video-reviews is-pending bg-[#050505] !pt-2 md:!pt-4"
+        className="video-reviews is-pending bg-hero-bg !pt-2 md:!pt-4"
       >
         <Container>
           <SectionHeading

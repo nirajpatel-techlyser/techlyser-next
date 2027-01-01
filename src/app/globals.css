@@ -27,6 +27,9 @@ html[data-theme="dark"] {
   --nav-link-hover: #ff6568;
   /* White logo asset — never invert (invert turns orange mark blue) */
   --logo-filter: none;
+  --logo-on-dark: url("/images/TEXHLYSER_white_Logo.svg");
+  --logo-on-light: url("/images/TEXHLYSER_Logo.svg");
+  --logo-icon: url("/images/50x50_favicon_Icon.png");
 
   --foreground: #f5f5f5;
   --foreground-secondary: #e5e5e5;
@@ -99,6 +102,7 @@ html[data-theme="light"] {
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-soft: var(--background-soft);
   --color-foreground: var(--foreground);
   --color-heading: var(--heading);
   --color-primary: var(--primary);
@@ -186,8 +190,8 @@ h6 {
 
 /* Do not name this `bg-*` — Tailwind v4 treats that as a color utility and overrides it. */
 .btn-brand {
-  background-color: #fb2c36;
-  background-image: linear-gradient(90deg, #fb2c36, #ff6568, #ff8b1a);
+  background-color: var(--primary);
+  background-image: var(--primary-gradient);
   color: #ffffff;
   border: none;
   border-radius: 5px;
@@ -195,13 +199,122 @@ h6 {
 }
 
 .btn-brand:hover {
-  background-image: linear-gradient(90deg, #e40014, #fb2c36, #fe6e00);
-  background-color: #fb2c36;
+  background-image: var(--primary-gradient-hover);
+  background-color: var(--primary-hover);
   color: #ffffff;
 }
 
 .site-logo {
   filter: var(--logo-filter);
+}
+
+.site-brand-logo {
+  display: inline-block;
+  background-image: var(--logo-on-dark);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: left center;
+}
+
+.site-header-pill {
+  background-color: color-mix(in srgb, var(--header-bg) 70%, transparent);
+}
+
+html[data-palette="classic"] {
+  --logo-on-dark: url("/images/TEXHLYSER_white_Logo.svg");
+  --logo-on-light: url("/images/TEXHLYSER_Logo.svg");
+  --logo-icon: url("/images/50x50_favicon_Icon.png");
+}
+
+html[data-palette="teal-cream"] {
+  --logo-on-dark: url("/images/brand/teal-cream/logo-on-dark.svg");
+  --logo-on-light: url("/images/brand/teal-cream/logo-on-light.svg");
+  --logo-icon: url("/images/brand/teal-cream/icon.svg");
+}
+
+html[data-palette="teal-cream"][data-theme="dark"] {
+  --background: #013230;
+  --background-soft: #02423f;
+  --background-muted: #034743;
+  --background-section-grey: #012926;
+
+  --surface-black: #013230;
+  --surface-dark: #013230;
+  --header-bg: #013230;
+  --hero-bg: #013230;
+  --hero-fg: #f3ebdd;
+  --hero-fg-muted: rgba(243, 235, 221, 0.72);
+  --hero-border: rgba(243, 235, 221, 0.2);
+  --hero-pill-bg: rgba(243, 235, 221, 0.1);
+  --hero-pill-border: rgba(243, 235, 221, 0.45);
+  --hero-btn-secondary-border: rgba(243, 235, 221, 0.55);
+  --hero-btn-secondary-hover: rgba(243, 235, 221, 0.08);
+  --header-border: rgba(243, 235, 221, 0.1);
+  --header-shadow:
+    0 1px 0 rgba(243, 235, 221, 0.05), 0 12px 40px rgba(1, 50, 48, 0.55);
+  --nav-link: rgba(243, 235, 221, 0.78);
+  --nav-link-hover: #ff6a1f;
+
+  --foreground: #f3ebdd;
+  --foreground-secondary: #e8dcc8;
+  --foreground-muted: rgba(243, 235, 221, 0.65);
+  --heading: #f3ebdd;
+
+  --primary: #ff6a1f;
+  --primary-hover: #ff8247;
+  --primary-light: #fff1e8;
+  --primary-gradient: linear-gradient(90deg, #ff6a1f, #ff8247);
+  --primary-gradient-hover: linear-gradient(90deg, #e85a12, #ff6a1f);
+  --accent: #ff6a1f;
+  --accent-light: #fff1e8;
+
+  --border: rgba(243, 235, 221, 0.12);
+  --border-light: rgba(243, 235, 221, 0.08);
+  --card: #f3ebdd;
+  --card-hover: #ebe2d1;
+  --shadow: rgba(1, 50, 48, 0.45);
+}
+
+html[data-palette="teal-cream"] .bg-solid-white,
+html[data-palette="teal-cream"] .keep-light {
+  background-color: #f3ebdd !important;
+  color: #013230 !important;
+  --heading: #013230;
+}
+
+html[data-palette="teal-cream"] .keep-light *,
+html[data-palette="teal-cream"] .bg-solid-white * {
+  --heading: #013230;
+}
+
+html[data-palette="teal-cream"] .keep-light .text-heading,
+html[data-palette="teal-cream"] .bg-solid-white .text-heading {
+  color: #013230 !important;
+}
+
+html[data-palette="teal-cream"] .keep-light .text-slate-900,
+html[data-palette="teal-cream"] .keep-light .text-slate-800,
+html[data-palette="teal-cream"] .bg-solid-white .text-slate-900,
+html[data-palette="teal-cream"] .bg-solid-white .text-slate-800,
+html[data-palette="teal-cream"] .text-on-light {
+  color: #013230 !important;
+}
+
+html[data-palette="teal-cream"] .keep-light .text-slate-700,
+html[data-palette="teal-cream"] .keep-light .text-slate-600,
+html[data-palette="teal-cream"] .bg-solid-white .text-slate-700,
+html[data-palette="teal-cream"] .bg-solid-white .text-slate-600,
+html[data-palette="teal-cream"] .text-on-light-muted {
+  color: rgba(1, 50, 48, 0.78) !important;
+}
+
+html[data-palette="teal-cream"] .keep-light .text-slate-500,
+html[data-palette="teal-cream"] .bg-solid-white .text-slate-500 {
+  color: rgba(1, 50, 48, 0.62) !important;
+}
+
+html[data-palette="teal-cream"] .btn-brand {
+  color: #f3ebdd;
 }
 
 @keyframes logo-marquee-scroll {
@@ -355,6 +468,110 @@ html[data-theme="dark"]
 html[data-theme="dark"]
   :is(.bg-slate-50, .bg-slate-100):not(.keep-light):not(.keep-light *):not(.admin-shell):not(.admin-shell *) {
   background-color: #1a1a1a;
+}
+
+/* Teal-cream: light cards become cream with teal ink (page chrome stays teal) */
+html[data-palette="teal-cream"][data-theme="dark"]
+  .bg-white:not(.bg-solid-white):not(.keep-light):not(.keep-light *):not(.admin-shell):not(.admin-shell *) {
+  background-color: #f3ebdd;
+  color: #013230;
+  border-color: rgba(1, 50, 48, 0.14);
+}
+
+html[data-palette="teal-cream"][data-theme="dark"]
+  .bg-white:not(.min-h-screen):not(.bg-solid-white):not(.keep-light):not(.admin-shell)
+  :is(h1, h2, h3, h4, h5, h6) {
+  color: #013230;
+}
+
+html[data-palette="teal-cream"][data-theme="dark"]
+  .bg-white:not(.min-h-screen):not(.bg-solid-white):not(.keep-light):not(.admin-shell)
+  :is(.text-slate-900, .text-slate-800) {
+  color: #013230;
+}
+
+html[data-palette="teal-cream"][data-theme="dark"]
+  .bg-white:not(.min-h-screen):not(.bg-solid-white):not(.keep-light):not(.admin-shell)
+  :is(.text-slate-700, .text-slate-600) {
+  color: rgba(1, 50, 48, 0.78);
+}
+
+html[data-palette="teal-cream"][data-theme="dark"]
+  .bg-white:not(.min-h-screen):not(.bg-solid-white):not(.keep-light):not(.admin-shell)
+  .text-slate-500 {
+  color: rgba(1, 50, 48, 0.62);
+}
+
+html[data-palette="teal-cream"][data-theme="dark"]
+  .bg-white:not(.min-h-screen):not(.bg-solid-white):not(.keep-light):not(.admin-shell)
+  :is(.border-slate-200, .border-slate-100) {
+  border-color: rgba(1, 50, 48, 0.14);
+}
+
+/* Teal bands: cream headings even when a page shell uses bg-white */
+html[data-palette="teal-cream"][data-theme="dark"]
+  :is(.section-bg-grey, .bg-surface-dark, .bg-hero-bg)
+  :is(h1, h2, h3, h4, h5, h6):not(.keep-light):not(.keep-light *):not(.admin-shell):not(.admin-shell *) {
+  color: #f3ebdd;
+}
+
+html[data-palette="teal-cream"][data-theme="dark"]
+  :is(.section-bg-grey, .bg-surface-dark, .bg-hero-bg)
+  .text-heading:not(.keep-light):not(.keep-light *):not(.admin-shell):not(.admin-shell *) {
+  color: #f3ebdd;
+}
+
+html[data-palette="teal-cream"][data-theme="dark"]
+  :is(.section-bg-grey, .bg-surface-dark, .bg-hero-bg)
+  :is(.text-slate-900, .text-slate-800):not(.keep-light):not(.keep-light *):not(.admin-shell):not(.admin-shell *) {
+  color: #f3ebdd;
+}
+
+html[data-palette="teal-cream"][data-theme="dark"]
+  :is(.section-bg-grey, .bg-surface-dark, .bg-hero-bg)
+  :is(.text-slate-700, .text-slate-600, .text-slate-500):not(.keep-light):not(.keep-light *):not(.admin-shell):not(.admin-shell *) {
+  color: rgba(243, 235, 221, 0.72);
+}
+
+html[data-palette="teal-cream"][data-theme="dark"]
+  :is(.section-bg-grey, .bg-surface-dark, .bg-hero-bg)
+  :is(.bg-white, .bg-slate-50, .bg-slate-100):not(.min-h-screen):not(.keep-light):not(.admin-shell)
+  :is(h1, h2, h3, h4, h5, h6),
+html[data-palette="teal-cream"][data-theme="dark"]
+  :is(.section-bg-grey, .bg-surface-dark, .bg-hero-bg)
+  :is(.bg-white, .bg-slate-50, .bg-slate-100):not(.min-h-screen):not(.keep-light):not(.admin-shell)
+  :is(.text-heading, .text-slate-900, .text-slate-800) {
+  color: #013230;
+}
+
+html[data-palette="teal-cream"][data-theme="dark"]
+  :is(.section-bg-grey, .bg-surface-dark, .bg-hero-bg)
+  :is(.bg-white, .bg-slate-50, .bg-slate-100):not(.min-h-screen):not(.keep-light):not(.admin-shell)
+  :is(.text-slate-700, .text-slate-600) {
+  color: rgba(1, 50, 48, 0.78);
+}
+
+html[data-palette="teal-cream"][data-theme="dark"]
+  :is(.section-bg-grey, .bg-surface-dark, .bg-hero-bg)
+  :is(.bg-white, .bg-slate-50, .bg-slate-100):not(.min-h-screen):not(.keep-light):not(.admin-shell)
+  .text-slate-500 {
+  color: rgba(1, 50, 48, 0.62);
+}
+
+html[data-palette="teal-cream"][data-theme="dark"]
+  :is(.bg-white, .bg-slate-50, .bg-slate-100):not(.min-h-screen):not(.keep-light):not(.admin-shell):is(
+    .text-slate-900,
+    .text-slate-800,
+    .text-slate-700,
+    .text-slate-600,
+    .text-slate-500
+  ) {
+  color: #013230;
+}
+
+html[data-palette="teal-cream"][data-theme="dark"]
+  :is(.bg-slate-50, .bg-slate-100):not(.keep-light):not(.keep-light *):not(.admin-shell):not(.admin-shell *) {
+  background-color: #e8dfcf;
 }
 
 /* Open select lists stay readable on dark pages */

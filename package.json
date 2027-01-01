@@ -11,7 +11,7 @@
     "db:rls": "prisma db execute --file prisma/sql/enable-rls.sql --schema prisma/schema.prisma",
     "db:seed": "tsx prisma/seed.ts",
     "db:cleanup": "tsx --env-file=.env.local --env-file=.env scripts/db-cleanup.ts",
-    "test": "tsx --test src/lib/db-status.test.ts src/ai/writer/writer.test.ts src/lib/local-admin-bypass.test.ts src/social/social.test.ts src/leads/leads.test.ts src/website-audit/website-audit.test.ts src/lib/business-website-generator/generator.test.ts src/lib/business-website-generator/public-listing.test.ts",
+    "test": "tsx --test src/lib/db-status.test.ts src/ai/writer/writer.test.ts src/lib/local-admin-bypass.test.ts src/lib/color-palettes.test.ts src/lib/ga.test.ts src/social/social.test.ts src/leads/leads.test.ts src/website-audit/website-audit.test.ts src/lib/business-website-generator/generator.test.ts src/lib/business-website-generator/public-listing.test.ts",
     "db:studio": "prisma studio",
     "db:export-neon": "tsx scripts/export-db-for-neon.ts",
     "db:import-neon": "tsx scripts/import-db-from-neon-export.ts",

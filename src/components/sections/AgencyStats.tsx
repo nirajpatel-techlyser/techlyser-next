@@ -8,7 +8,7 @@ export default function AgencyStats() {
   return (
     <section
       aria-label="Techlyser agency stats"
-      className="border-y border-white/10 bg-[#050505] px-4 py-10 sm:py-14"
+      className="border-y border-white/10 bg-hero-bg px-4 py-10 sm:py-14"
     >
       <div className="mx-auto grid max-w-3xl grid-cols-3">
         {stats.map((stat, index) => (

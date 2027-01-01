@@ -5,7 +5,7 @@ import { contactInfo } from "@/data/contact";
 
 export default function ContactInfo() {
   return (
-    <div className="h-fit rounded-3xl border border-white/10 bg-black p-8 text-white">
+    <div className="h-fit rounded-3xl border border-white/10 bg-background p-8 text-hero-fg">
       <h3 className="text-2xl font-bold text-white">Get In Touch</h3>
 
       <p className="mt-3 text-slate-400">

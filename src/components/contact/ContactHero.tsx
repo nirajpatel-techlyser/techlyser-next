@@ -7,7 +7,7 @@ import Highlight from "@/components/ui/Highlight";
 
 export default function ContactHero() {
   return (
-    <Section className="bg-slate-50">
+    <Section className="keep-light bg-slate-50">
       <Container className="text-center">
         <Badge>{contactHero.caption}</Badge>
 
@@ -27,7 +27,7 @@ export default function ContactHero() {
           {contactHero.stats.map((item) => (
             <span
               key={item}
-              className="rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium text-slate-700 shadow-sm"
+              className="rounded-full bg-surface-dark px-5 py-2 text-sm font-medium text-hero-fg shadow-sm"
             >
               {item}
             </span>

@@ -14,7 +14,7 @@ const avatars = [
 
 export default function Hero() {
   return (
-    <Section className="relative overflow-hidden bg-[#050505] !pb-12 !pt-8 text-white md:!pb-20 md:!pt-12">
+    <Section className="relative overflow-hidden bg-hero-bg !pb-12 !pt-8 text-hero-fg md:!pb-20 md:!pt-12">
       <div
         aria-hidden
         className="pointer-events-none absolute left-0 right-0 top-0 h-[420px] select-none bg-gradient-to-b from-red-600/10 via-transparent to-transparent blur-[100px]"

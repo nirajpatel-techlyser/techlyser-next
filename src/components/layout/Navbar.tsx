@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import BrandLogo from "@/components/brand/BrandLogo";
 
 import { navigation } from "@/data/navigation";
 import { trackConversion } from "@/lib/track-conversion";
@@ -26,25 +26,17 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#050505]">
+    <header className="sticky top-0 z-50 bg-header-bg">
       <HolidayAnnouncement />
       <HolidayHeaderDecor />
       <div className="px-3 pb-3 pt-2 md:px-4 md:pt-3">
-        <div className="mx-auto flex w-full min-w-0 max-w-5xl items-center justify-between gap-2 rounded-full border border-white/15 bg-black/60 py-2.5 pl-3 pr-2 shadow-2xl backdrop-blur-xl supports-[backdrop-filter]:bg-black/30 md:px-5 md:py-3">
+        <div className="site-header-pill mx-auto flex w-full min-w-0 max-w-5xl items-center justify-between gap-2 rounded-full border border-white/15 py-2.5 pl-3 pr-2 shadow-2xl backdrop-blur-xl md:px-5 md:py-3">
           <Link
             href="/"
             className="relative z-10 flex shrink-0 items-center"
             aria-label="Techlyser Web Solutions home"
           >
-            <Image
-              src="/images/TEXHLYSER_white_Logo.svg"
-              alt="Techlyser Web Solutions"
-              width={220}
-              height={54}
-              priority
-              unoptimized
-              className="site-logo h-10 w-auto object-contain sm:h-11 md:h-12"
-            />
+            <BrandLogo className="h-10 w-[200px] sm:h-11 md:h-12 md:w-[220px]" />
           </Link>
 
           <nav className="hidden min-w-0 items-center gap-3 xl:flex xl:gap-5">
@@ -88,7 +80,7 @@ export default function Navbar() {
         </div>
 
         {isOpen && (
-          <div className="mx-auto mt-2 max-h-[calc(100dvh-8rem)] max-w-5xl overflow-y-auto rounded-3xl border border-white/15 bg-[#0a0a0a] xl:hidden">
+          <div className="mx-auto mt-2 max-h-[calc(100dvh-8rem)] max-w-5xl overflow-y-auto rounded-3xl border border-white/15 bg-background-soft xl:hidden">
             <nav className="flex flex-col px-5 py-3">
               {navigation.map((item) => {
                 const isActive =

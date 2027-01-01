@@ -54,7 +54,7 @@ export default function FaqCard({
         isDark
           ? isOpen
             ? "border-white/10 bg-white/5"
-            : "border-white/10 bg-black"
+            : "border-white/10 bg-background"
           : isOpen
             ? "keep-light border-slate-200 bg-primary-soft"
             : "keep-light border-slate-200 bg-white"

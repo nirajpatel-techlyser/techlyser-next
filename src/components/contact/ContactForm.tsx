@@ -101,7 +101,7 @@ export default function ContactForm() {
     <Section className="bg-surface-dark">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[2fr_1fr]">
-          <div className="rounded-3xl border border-white/10 bg-black p-8 text-white lg:p-10">
+          <div className="rounded-3xl border border-white/10 bg-background p-8 text-hero-fg lg:p-10">
             <h2 className="text-3xl font-bold text-white">
               Tell us about your project
             </h2>

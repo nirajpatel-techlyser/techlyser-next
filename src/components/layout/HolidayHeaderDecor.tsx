@@ -33,7 +33,7 @@ export default function HolidayHeaderDecor() {
   if (!active) return null;
 
   return (
-    <div className="relative bg-[#050505]" aria-hidden="true">
+    <div className="relative bg-header-bg" aria-hidden="true">
       <div className="pointer-events-none flex justify-between overflow-hidden border-t border-white/20 px-3">
         {BULBS.map((bulb, index) => (
           <span

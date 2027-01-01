@@ -1,11 +1,16 @@
 import Link from "next/link";
-import { ReactNode, ButtonHTMLAttributes } from "react";
+import {
+  ReactNode,
+  ButtonHTMLAttributes,
+  MouseEventHandler,
+} from "react";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onClick"> {
   children: ReactNode;
   variant?: "primary" | "outline" | "ghost" | "bg_firstBtn" | "bg_secondBtn";
   className?: string;
   href?: string;
+  onClick?: MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
 }
 
 export default function Button({
@@ -13,6 +18,7 @@ export default function Button({
   variant = "primary",
   className = "",
   href,
+  onClick,
   ...props
 }: ButtonProps) {
   const variantClasses = {
@@ -34,14 +40,18 @@ export default function Button({
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link
+        href={href}
+        className={classes}
+        onClick={onClick as MouseEventHandler<HTMLAnchorElement> | undefined}
+      >
         {children}
       </Link>
     );
   }
 
   return (
-    <button className={classes} {...props}>
+    <button className={classes} onClick={onClick} {...props}>
       {children}
     </button>
   );

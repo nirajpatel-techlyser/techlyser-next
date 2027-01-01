@@ -132,6 +132,8 @@ export default function WebsiteGrowthAuditWizard() {
       if (!response.ok || !data.auditId) {
         throw new Error(data.error || "Could not start audit");
       }
+      const { trackConversion } = await import("@/lib/track-conversion");
+      trackConversion("audit_request", { source: "audit_wizard" });
       setModalOpen(false);
       setAuditId(data.auditId);
     } catch (err) {

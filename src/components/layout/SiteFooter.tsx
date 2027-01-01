@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import BrandLogo from "@/components/brand/BrandLogo";
 import { getSiteSettings } from "@/lib/settings";
 import { siteConfig } from "@/lib/seo";
 import { services } from "@/data/services";
@@ -56,7 +56,7 @@ export default async function SiteFooter() {
     .filter((service): service is (typeof services)[number] => Boolean(service));
 
   return (
-    <footer className="border-t border-white/10 bg-black text-slate-300">
+    <footer className="border-t border-white/10 bg-background text-slate-300">
       <div className="mx-auto max-w-7xl px-4 pb-28 pt-14 sm:px-6 md:py-14 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -65,13 +65,9 @@ export default async function SiteFooter() {
               className="inline-flex items-center"
               aria-label={`${siteConfig.legalName} home`}
             >
-              <Image
-                src="/images/TEXHLYSER_white_Logo.svg"
-                alt={siteConfig.legalName}
-                width={240}
-                height={60}
-                unoptimized
-                className="site-logo h-12 w-auto object-contain sm:h-14"
+              <BrandLogo
+                label={siteConfig.legalName}
+                className="h-12 w-[240px] sm:h-14"
               />
             </Link>
             <p className="mt-3 text-sm leading-7 text-slate-400">

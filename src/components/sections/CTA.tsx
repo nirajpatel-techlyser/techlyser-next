@@ -6,11 +6,11 @@ import {
   FaLinkedinIn,
   FaWhatsapp,
 } from "react-icons/fa";
-import { ArrowRight } from "lucide-react";
 import { cta } from "@/data/cta";
 import { getSiteSettings } from "@/lib/settings";
-import { Button, Container, Section } from "@/components/ui";
+import { Container, Section } from "@/components/ui";
 import Highlight from "@/components/ui/Highlight";
+import CtaButtons from "@/components/sections/CtaButtons";
 
 const socialConfig = [
   { key: "whatsappUrl" as const, label: "WhatsApp", Icon: FaWhatsapp },
@@ -54,17 +54,7 @@ export default async function CTA() {
               {cta.description}
             </p>
 
-            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-12 sm:flex-row sm:items-center">
-              <Button variant="primary" href={cta.primaryButton.href} className="w-full sm:w-auto">
-                {cta.primaryButton.text}
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-
-              <Button href={whatsappHref} variant="bg_secondBtn" className="w-full sm:w-auto">
-                <FaWhatsapp className="mr-2 h-5 w-5" />
-                {cta.secondaryButton.text}
-              </Button>
-            </div>
+            <CtaButtons whatsappHref={whatsappHref} />
 
             {socials.length > 0 ? (
               <div className="mt-12 flex flex-wrap items-center justify-center gap-3">

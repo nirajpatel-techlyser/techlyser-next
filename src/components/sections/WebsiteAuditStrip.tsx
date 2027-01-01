@@ -46,6 +46,8 @@ export default function WebsiteAuditStrip() {
       if (!response.ok || !data.auditId) {
         throw new Error(data.error || "Could not start audit");
       }
+      const { trackConversion } = await import("@/lib/track-conversion");
+      trackConversion("audit_request", { source: "audit_strip" });
       setModalOpen(false);
       router.push(`/website-growth-audit?id=${encodeURIComponent(data.auditId)}`);
     } catch (err) {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Geist_Mono, Nunito, Roboto } from "next/font/google";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import {
   MetaPixelNoScript,
   MetaPixelScript,
@@ -9,6 +10,7 @@ import FloatingContactButtons from "@/components/layout/FloatingContactButtons";
 import SiteConfetti from "@/components/layout/SiteConfetti";
 import SiteFooter from "@/components/layout/SiteFooter";
 import JsonLd from "@/components/seo/JsonLd";
+import { getActiveColorPalette } from "@/lib/active-color-palette";
 import { getSiteSettings } from "@/lib/settings";
 import { contactInfo } from "@/data/contact";
 import { navigation } from "@/data/navigation";
@@ -44,7 +46,7 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+const siteMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.defaultTitle,
@@ -99,10 +101,6 @@ export const metadata: Metadata = {
     description: siteConfig.defaultDescription,
     images: [siteConfig.defaultOgImage],
   },
-  icons: {
-    icon: "/images/50x50_favicon_Icon.png",
-    apple: "/images/50x50_favicon_Icon.png",
-  },
   category: "technology",
   verification: {
     ...(process.env.GOOGLE_SITE_VERIFICATION
@@ -118,6 +116,17 @@ export const metadata: Metadata = {
   },
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  const palette = getActiveColorPalette();
+  return {
+    ...siteMetadata,
+    icons: {
+      icon: palette.logos.favicon,
+      apple: palette.logos.apple,
+    },
+  };
+}
+
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -128,6 +137,7 @@ export default async function RootLayout({
   const isAdminRoute = pathname.startsWith("/admin");
 
   const settings = await getSiteSettings();
+  const palette = getActiveColorPalette();
   // Public site is always dark (light invert was turning the orange mark blue).
   const theme = isAdminRoute ? "light" : "dark";
 
@@ -142,6 +152,7 @@ export default async function RootLayout({
     <html
       lang={siteConfig.language}
       data-theme={theme}
+      data-palette={palette.id}
       className={`${nunito.variable} ${roboto.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>{!isAdminRoute ? <MetaPixelScript /> : null}</head>
@@ -155,6 +166,7 @@ export default async function RootLayout({
         }`}
       >
         {!isAdminRoute ? <MetaPixelNoScript /> : null}
+        {!isAdminRoute ? <GoogleAnalytics /> : null}
         {!isAdminRoute ? <SiteConfetti /> : null}
         {!isAdminRoute ? (
           <JsonLd
